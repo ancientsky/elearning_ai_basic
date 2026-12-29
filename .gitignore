@@ -8,3 +8,7 @@ venv/
 # Editor
 .DS_Store
 *.swp
+
+# 影片產生用的模型與暫存
+video/.model/
+video/.cache/

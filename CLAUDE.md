@@ -79,5 +79,8 @@ Do not change how `generateCertificateId` builds its input string, or issued cer
 - `certificate.html`: unlocked when all modules are complete and the exam is ≥ 80%
 - `recipes/prompt-recipes.html`: 151 templates in 12 categories (查核與代理、文書類、資料類、溝通類、其他、疫情應變、防疫衛教、檢疫檢驗、政策法規、國際合作、行政管理、專業研究). Update the count in the page, `index.html` and `README.md` when adding one
 - `resources/links.html`: regulations, courses and sources cited in the course
-- `docs/影片腳本.md`, `slides/` and the embedded YouTube videos are still the first version. Modules show them in a collapsed `.video-fold` block
-- Slides: `cd slides && uv run python generate_all.py` (python-pptx, managed by `uv`)
+- Each module opens with a `<figure class="briefing">`: local video (`video/output/moduleN.mp4`), slide PDF link and transcript. The transcript between `<!-- transcript -->` markers and `docs/影片腳本.md` are generated; edit `video/modules/moduleN.js` instead
+- Videos: scenes and narration in `video/modules/moduleN.js`, built by `video/build.py` (see `video/README.md`). Narration is synthetic (Kokoro, local); check readings with `--read` and layout with `--stills`
+- Slides: `slides/generate_moduleN.py` on top of `slides/shared.py`; build with `cd slides && uv run generate_all.py [N]`
+- Videos and slide pages must not reveal exercise answers. Answers go in slide speaker notes only, and module pages link the PDF, not the PPTX
+- When a fact in the course changes, update the module page, its case file, the slides and the video together
