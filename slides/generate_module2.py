@@ -1,484 +1,157 @@
-"""generate_module2.py — 模組 2：Prompt 四要素  (22 slides)
-
-Usage:
-    cd slides && uv run python generate_module2.py
-"""
-from shared import (
-    new_prs, blank, set_bg, txbox, rect, header_bar, save_pptx,
-    cover_slide, objectives_slide, content_slide, table_slide,
-    two_col_slide, cta_slide, alert_slide, section_divider,
-    rtfc_card_slide, code_slide,
-    PRIMARY, SECONDARY, LIGHT_BG, DARK_BG, WHITE, MUTED,
-    SUCCESS, WARNING, DANGER, ACCENT, CODE_BG, CODE_FG,
-    ROLE_C, TASK_C, FORMAT_C, CONST_C,
-    SW, Inches, PP_ALIGN,
-)
+"""模組 2　交辦的技術：從四要素到脈絡設計"""
+from shared import (BOTTOM, CW, L, MUTED, PANEL, TEAL, TEXT, TOP, WHITE, Deck)
 
 
-def build() -> None:
-    prs = new_prs()
+def build():
+    d = Deck(2, "交辦的技術：從四要素到脈絡設計", "10/20（二）")
 
-    # ── 1. Cover ─────────────────────────────────────────────────────────────
-    cover_slide(
-        prs, "2", "Prompt 四要素",
-        "角色・任務・格式・限制 — 撰寫有效 Prompt 的核心",
-        "3 分鐘",
-    )
+    d.cover("同一個工具，有人拿到能用的初稿，有人拿到空話", """
+【帶領時間】全部約 60 分鐘：講解 25 分鐘、線上演練 25 分鐘、討論 10 分鐘。
+【準備】請學員先開好模組 2 頁面。本投影片使用「教育訓練改期」當示範，和網頁演練的題目不同，避免先講到答案。
+【開場】現在是 10/20（二）早上，昨晚決定今天要通知 23 所參賽學校。先不急著寫，花幾分鐘談怎麼交代工作。""")
 
-    # ── 2. 開場對比（模糊 vs 清楚） ──────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, DARK_BG)
-    rect(sl, Inches(0), Inches(0), Inches(0.22), Inches(7.5), SECONDARY)
+    d.ask("新同事能力很好，今天第一天上班。\n你請他寫一則訓練改期通知，會說什麼？", "先寫下你會說的話，一分鐘。不用想到 AI。", """
+【操作】請每個人真的寫下來，一分鐘。再請兩三位唸出來，把提到的項目寫在白板上。
+【預期回答】會提到新的時間地點、寄給誰、什麼時候要寄。也常有人補一句「不清楚的來問我」。
+【重點】我們對新同事會自然交代這些，對 AI 卻常只給一句話。接下來把兩者放在一起比較。""")
 
-    txbox(sl, "同樣的工具，為什麼差這麼多？",
-          Inches(0.55), Inches(0.8), Inches(11.5), Inches(0.8),
-          size=28, bold=True, color=WHITE)
+    d.review("一句話交代，換來一篇客氣的空話",
+             ["請寫一則教育訓練改期的通知。"],
+             ["各位同仁您好：", "原訂之教育訓練{{因故調整時間}}，造成不便，敬請見諒。", "詳情{{請洽承辦單位}}。"],
+             ["**讀者會問**　改到哪天？在哪裡？要重新報名？", "**原因**　沒有人告訴它，它只能寫得籠統。"], """
+【操作】先只看右邊，問學員：如果你收到這封信，下一步會做什麼？
+【預期回答】打電話問承辦人。一封通知寄給 40 個人，就可能接到 40 通電話。
+【重點】問題不在文筆。請學員說出「它缺了哪些資訊」，不要評論寫得好不好。""", heads=("你交代的", "AI 寫的"))
 
-    # Left (bad)
-    rect(sl, Inches(0.55), Inches(1.8), Inches(5.8), Inches(4.0), CODE_BG)
-    txbox(sl, "模糊 Prompt",
-          Inches(0.55), Inches(1.8), Inches(5.8), Inches(0.6),
-          size=16, bold=True, color=MUTED, align=PP_ALIGN.CENTER)
-    txbox(sl, "幫我寫登革熱文宣",
-          Inches(0.75), Inches(2.5), Inches(5.4), Inches(0.5),
-          size=15, color=CODE_FG)
-    txbox(sl, "AI 輸出：空洞通用段落，格式不確定，對象不明……",
-          Inches(0.75), Inches(3.1), Inches(5.4), Inches(2.3),
-          size=14, color=MUTED)
+    d.table("四要素還能用，只是份量變了", ["四要素", "現在的份量", "怎麼調整"], [
+        ["角色", "下降", "主要影響語氣，不會讓內容變正確。一句話帶過即可"],
+        ["任務", "上升", "除了要做什麼，還要說給誰看、看完要做什麼決定"],
+        ["格式", "持平", "仍然重要。附一份你認可的範例，比描述格式更有效"],
+        ["限制", "上升", "說明為什麼不行，它能從理由推斷你沒寫到的情況"],
+    ], [0.8, 0.9, 3.6], """
+【講解】學過第一版課程的人對四要素很熟，先肯定它是很好的起點，再談份量的變化。
+【提問】你平常花最多字的是哪一項？多數人會說角色，那剛好是現在份量下降的一項。
+【銜接】四要素沒有涵蓋的還有兩項：素材（只能根據什麼寫）和不確定時怎麼辦。這兩項對付的就是昨天新聞稿的問題。""",
+            size=20, bottom="還要再補兩項：只能根據哪些素材，以及不確定時怎麼辦")
 
-    # Arrow
-    txbox(sl, "vs", Inches(6.5), Inches(3.6), Inches(0.5), Inches(0.5),
-          size=22, bold=True, color=SECONDARY, align=PP_ALIGN.CENTER)
+    sl = d.content("給太少它會猜，給太多它會分心", """
+【講解】早期的重點是找一句好用的咒語。現在模型夠聰明，瓶頸變成它看到了什麼，所以叫「脈絡設計」。
+【補充】研究發現，放入的內容增加，模型準確取用資訊的能力會下降，這個現象稱為 context rot。連結在網頁的「延伸閱讀」。
+【提問】你有沒有把整個資料夾丟進去的經驗？結果如何？
+【重點】判斷標準是一句話：少了這段資料，它會不會需要猜？不會，就不必放。""")
+    w = (CW - 0.6) / 3
+    for i, (h, b, fill, c, hc) in enumerate([
+        ("太少", ["「寫一則改期通知」", "日期、地點、對象都沒說，它只能寫得籠統，或者自己補。"], PANEL, TEXT, MUTED),
+        ("剛好", ["新的時間地點、寄給誰、對方要做什麼。", "再加一份你認可的舊通知當範例。"], TEAL, WHITE, WHITE),
+        ("太多", ["三年份的訓練公文、簽呈和報名表全部附上。", "版本不一，重點被稀釋。"], PANEL, TEXT, MUTED),
+    ]):
+        d.panel(sl, L + i * (w + 0.3), TOP, w, 3.3, h, b, fill=fill, color=c, head_color=hc, size=22, head_size=28)
+    d.text(sl, L, TOP + 3.75, CW, 0.8, "目標：用最少但足夠的資訊，讓它不需要猜", 28, bold=True)
 
-    # Right (good)
-    rect(sl, Inches(7.1), Inches(1.8), Inches(5.8), Inches(4.0), ACCENT)
-    txbox(sl, "RTFC 完整 Prompt",
-          Inches(7.1), Inches(1.8), Inches(5.8), Inches(0.6),
-          size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-    txbox(sl,
-          "你是疾管署衛教專家。\n"
-          "請撰寫登革熱預防衛教文宣，\n"
-          "分三段，民眾易懂，300字以內。",
-          Inches(7.3), Inches(2.5), Inches(5.4), Inches(1.5),
-          size=14, color=WHITE)
-    txbox(sl, "AI 輸出：精準、結構化、符合疾管署風格，直接可用",
-          Inches(7.3), Inches(4.1), Inches(5.4), Inches(1.3),
-          size=14, bold=True, color=WHITE)
+    d.steps("交代工作時，逐項想過這六件事", [
+        ("目的與讀者", "誰會看，看完要決定什麼"),
+        ("素材", "根據哪些資料，只能用這些嗎"),
+        ("產出形式", "長度、結構、欄位，最好附範例"),
+        ("邊界與理由", "什麼不能做，為什麼"),
+        ("不確定時", "標出來、留空，還是先問我"),
+        ("驗收方式", "我會怎麼檢查，請先附上我需要的東西"),
+    ], """
+【對照】拿白板上開場時寫下的項目來比對，看大家少了哪幾項。多半會少「不確定時」和「驗收方式」。
+【講解】不是每次都要寫滿六項。短的任務，前兩項加上「不確定時」就夠用。
+【提問】哪一項最花時間？通常是目的與讀者，因為要先想清楚自己要什麼。""")
 
-    txbox(sl, "差別就在於 4 個要素。掌握了，效果至少提升 3 倍。",
-          Inches(0.55), Inches(6.3), Inches(12.2), Inches(0.6),
-          size=18, bold=True, color=SECONDARY, align=PP_ALIGN.CENTER)
+    d.review("同一件事，交代清楚以後",
+             ["讀者是 40 位報名者，要決定來不來。",
+              "只用這些資料：改到 11/12 14:00，二樓訓練教室；不必重新報名；不能來的 11/9 前回信。",
+              "標題加四行。沒給的資訊標【待補】。"],
+             ["**【改期】改到 11/12，不能來請回信**", "時間地點：11/12 14:00，二樓訓練教室",
+              "已報名者不必重新報名", "不能來的人，請於 11/9 前回信", "是否自備電腦：{{【待補】}}"],
+             ["**多了三句**　讀者、素材、形式與待補的規則。", "**結果**　讀完就能行動，缺的那項也看得見。"], """
+【操作】請學員把右邊每一行連回左邊：這一行是因為哪一句交代才出現的？
+【重點】「是否自備電腦」是承辦人自己忘了講的事。它標出來，承辦人才有機會補上。如果沒有那一句，它可能替你決定。
+【提醒】AI 每次寫的不會一模一樣。示範內容為自編，現場可用署內核可的工具跑一次比較。""", heads=("你交代的", "AI 寫的"))
 
-    # ── 3. 學習目標 ───────────────────────────────────────────────────────────
-    objectives_slide(prs, [
-        "R — 設定角色，讓 AI 切換身份與專業度",
-        "T — 描述任務，精準到 AI 不會猜錯",
-        "F — 指定格式，輸出直接可用",
-    ], header="這 3 分鐘結束後，您能做到：")
+    d.compare("說「不要」的時候，把理由一起說", ("只給禁令", ["「不要寫講師姓名。」", "它寫：由**某醫院感染科主任**授課。", "姓名確實沒寫，但大家都猜得到是誰。"]),
+              ("加上理由", ["「不要寫講師姓名，因為還在邀請，對方沒有答應。」", "它寫：講師確定後另行通知。", "職稱、簡介這些你沒提到的，它也會一併避開。"]), """
+【講解】禁令只擋住你想到的那一種寫法，理由可以擋住你沒想到的。
+【提問】你最常對 AI 說的「不要」是什麼？理由是什麼？請學員把理由補上去。
+【演練】接著請學員在網頁完成「拿掉一塊，看它怎麼猜」，約 8 分鐘。請他們至少試三種組合：只有角色、只給素材不給邊界、六項全開。
+【講評重點】只有角色的版本讀起來最順，也最不能用。關掉角色，內容幾乎沒變，只少一句問候。只給素材不給邊界，它會把「有症狀」寫成「確診」，還替數字找原因。沒有「不確定時怎麼辦」，它會編出承辦人和電話，23 所學校今天就會打那支電話。""",
+              bottom="禁令擋住你想到的情況，理由擋住你沒想到的")
 
-    # ── 4. 什麼是 Prompt ──────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    header_bar(sl, "什麼是 Prompt？")
+    d.prompt("交辦單範本：把括號換成你的內容", [
+        "**目的**：【誰】要用這份【文件】決定【什麼事】。",
+        "**素材**：只用下面【資料名稱】的內容，不要補充其他資訊。",
+        "**形式**：【標題加三段／一張表，欄位依序是……】，【字數】以內。附上一份我認可的範例，只學寫法，不要沿用內容。",
+        "**邊界**：不要【某件事】，因為【理由】。",
+        "**不確定時**：我沒有提供的資訊用【待補】標出，不要自行填上。",
+        "**驗收**：我會核對【數字／日期／名稱】，請在最後列出它們各自出自哪一份資料。",
+        "開始前，如果有會明顯影響結果而我沒講清楚的地方，先問我。",
+        "【資料】（貼上，先移除個人資料）",
+    ], [
+        ("先寫目的", "它知道用途，才會決定什麼該放前面"),
+        ("素材畫出範圍", "把它「自己知道的」擋在外面"),
+        ("邊界附理由", "沒寫到的情況，它可以自己推斷"),
+        ("最後讓它發問", "你沒交代的假設，會在這裡現形"),
+    ], """
+【帶領】這一頁請學員存下來。內容和網頁的六項交辦單相同，換成可以直接貼上的寫法。
+【演練】接著請學員在網頁完成「寫一份交得出去的交辦」，約 12 分鐘：14 封學校回報信，整理成組長 15:00 要看的一張表。先自己寫，不要套範本，寫完再對照。
+【講評重點】請看三件事。一、有沒有說明這張表要用來選出三所學校。二、「大概五六個」怎麼處理，好的作法是照抄原文並標記待確認。三、有沒有區分「未提及」和「沒有」，兩者對派員的意義不同。對照版本還要求附上信件編號與合計，查核很快。""")
 
-    txbox(sl,
-          "Prompt（提示詞）= 您輸入給 AI 的指令或問題",
-          Inches(0.6), Inches(1.4), Inches(12.0), Inches(0.7),
-          size=24, bold=True, color=PRIMARY)
-    txbox(sl,
-          "Prompt 就像是您給助理的工作指示：\n\n"
-          "・指示模糊 → 助理做出不符期望的結果\n"
-          "・指示清楚具體 → 更容易得到想要的成果\n\n"
-          "Prompt 的品質，直接決定 AI 回應的品質。",
-          Inches(0.6), Inches(2.3), Inches(12.0), Inches(3.5),
-          size=20, color=PRIMARY)
+    d.table("第一版不滿意，用四種方式給意見", ["手法", "什麼時候用", "可以這樣說"], [
+        ["讓它先問你", "自己也說不清楚要什麼", "開始寫之前，先問我最多 5 個問題，附上你的假設"],
+        ["給範例", "要符合單位一貫的寫法", "這兩份好在第一句就說結論。只學寫法，不沿用內容"],
+        ["局部修改", "大致可用，少數地方要改", "只改第二段，其他一字不動。改完列出你更動了哪幾句"],
+        ["整理後重啟", "對話太長，它忘了約定", "整理一份交接摘要，讓沒看過這段對話的人也能接手"],
+    ], [0.95, 1.5, 2.9], """
+【講解】四種手法的共同點是具體：指出位置、說出標準、給出例子。
+【提問】「再專業一點」「再順一點」為什麼沒有用？預期回答：每個人對專業的解讀不同，它只會換一種空泛。
+【補充】四種手法的完整範本都在網頁「來回修改」單元，可以直接複製。""")
 
-    rect(sl, Inches(0.6), Inches(6.0), Inches(12.0), Inches(0.7), SECONDARY)
-    txbox(sl, "四要素框架：角色（R）・任務（T）・格式（F）・限制（C）",
-          Inches(0.6), Inches(6.0), Inches(12.0), Inches(0.7),
-          size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+    d.prompt("開始前、換對話時，各有一段可用的話", [
+        "**【開始之前：請它先問】**",
+        "我需要【一份給主管的一頁簡報，說明某件事】。",
+        "開始寫之前，先問我最多 5 個問題。只問會明顯改變內容的問題，並附上你目前的預設假設，我沒回答的就照假設進行。",
+        " ",
+        "**【換新對話：請它寫交接摘要】**",
+        "我們準備換一個新對話繼續。請整理一份交接摘要，包含：目標與讀者、已確定的決定與原因、試過但不採用的做法、尚未解決的問題、目前最新版本的全文。",
+    ], [
+        ("限制題數", "只問會改變內容的，避免它問一串瑣事"),
+        ("附上假設", "你沒空回答的，也知道它會怎麼做"),
+        ("寫下不採用的做法", "新對話才不會重走一次冤枉路"),
+    ], """
+【操作】現場示範第一段：請一位學員說出最近要寫的文件，把題目貼進署內核可的工具，看它問什麼。約 5 分鐘。
+【重點】它問的問題，往往就是我們以為不用說的事。
+【提醒】交接摘要也是一次檢查機會。讀一遍，看它對先前共識的理解有沒有走樣，再帶去新對話。""", size=20)
 
-    # ── 5. RTFC 四色總覽卡 ────────────────────────────────────────────────────
-    rtfc_card_slide(prs)
+    d.compare("請它挑毛病，要先給它一個立場", ("問法一", ["「這樣寫好嗎？」", "「還有什麼可以改進？」", "多半會得到稱讚，加上幾句無關痛癢的建議。模型傾向附和你。"]),
+              ("問法二", ["「你是收到這則改期通知、下午還有三場會的同仁。」", "「指出三個會讓你看錯時間，或必須打電話來問的地方。」"]), """
+【講解】指定立場、任務和數量，它才有東西可找。
+【提問】你手上的文件，最容易看錯的讀者是誰？請學員說出具體的人，例如學校護理師、櫃台志工、輪班的同仁。
+【提醒】它挑出的三點不一定都對，採不採用由承辦人決定。""", bottom="立場要具體到：他是誰、他正在忙什麼")
 
-    # ── 6. R — Role 角色 ──────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    rect(sl, Inches(0), Inches(0), SW, Inches(1.15), ROLE_C)
-    txbox(sl, "R  —  Role  角色",
-          Inches(0.4), Inches(0.2), Inches(12.5), Inches(0.75),
-          size=26, bold=True, color=WHITE)
+    d.numbers("改到第四、五輪還不滿意，就先停手", [("4-5 輪", "還不滿意，通常是交辦缺了關鍵資訊"), ("3 分鐘", "自己動筆就能完成的事"), ("10 分鐘", "花在跟它討論同一件事")],
+              "先回頭看六項交辦單缺了哪一項。都沒缺，就自己寫。", """
+【講解】數字是經驗上的提醒，不是研究結果，請學員依自己的工作調整。
+【提問】有沒有哪一次，跟 AI 來回太久，最後還是自己重寫？當時缺的是哪一項資訊？
+【重點】懂得什麼時候不用它，也是交辦能力的一部分。""", hot=0)
 
-    txbox(sl, "告訴 AI 它應該扮演什麼角色",
-          Inches(0.6), Inches(1.4), Inches(12.0), Inches(0.6),
-          size=22, color=PRIMARY)
+    d.ask("你這週會再做一次的例行文件，\n交辦時最常漏掉哪一項？", "兩人一組，五分鐘。用範本寫出六項，交給對方唸一遍，說出他還會猜什麼。", """
+【帶領】請學員選例行工作，例如週報、會議通知、回復信件。內容用虛構資料，不要貼真實個案。
+【操作】對方扮演第一天上班的同事，只能問問題，不能補充自己知道的事。
+【預期結果】最常漏掉的是讀者看完要做什麼決定，以及自己打算怎麼驗收。
+【收尾】請一兩組分享對方問了什麼。""")
 
-    # Prompt example
-    rect(sl, Inches(0.6), Inches(2.1), Inches(12.0), Inches(0.75), ROLE_C)
-    txbox(sl, "「你是疾管署的衛教專家。」",
-          Inches(0.8), Inches(2.15), Inches(11.6), Inches(0.65),
-          size=20, bold=True, color=WHITE)
-
-    txbox(sl, "設定角色可以：",
-          Inches(0.6), Inches(3.1), Inches(12.0), Inches(0.55),
-          size=19, bold=True, color=PRIMARY)
-    effects = [
-        "讓 AI 採用特定領域的專業知識與詞彙",
-        "影響回應的語氣和風格",
-        "獲得更符合實際工作需求的內容",
-    ]
-    for i, e in enumerate(effects):
-        txbox(sl, "• " + e,
-              Inches(0.9), Inches(3.75) + i * Inches(0.72),
-              Inches(11.7), Inches(0.6),
-              size=19, color=PRIMARY)
-
-    # ── 7. 角色範例表 ─────────────────────────────────────────────────────────
-    table_slide(prs, "疾管署常用角色設定",
-        ["角色設定", "適用情境"],
-        [
-            ["疾管署衛教專家",    "撰寫衛教文宣、民眾溝通"],
-            ["公共衛生專業人員",  "疫情分析、防疫策略"],
-            ["政府公文撰寫專家",  "正式公文、函文"],
-            ["會議記錄專員",     "整理會議紀錄"],
-            ["資料分析師",       "統計資料解讀、圖表說明"],
-        ],
-        col_widths=[Inches(4.0), Inches(8.1)],
-    )
-
-    # ── 8. T — Task 任務 ──────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    rect(sl, Inches(0), Inches(0), SW, Inches(1.15), TASK_C)
-    txbox(sl, "T  —  Task  任務",
-          Inches(0.4), Inches(0.2), Inches(12.5), Inches(0.75),
-          size=26, bold=True, color=WHITE)
-
-    txbox(sl, "明確說明您要 AI 做什麼事",
-          Inches(0.6), Inches(1.4), Inches(12.0), Inches(0.6),
-          size=22, color=PRIMARY)
-
-    rect(sl, Inches(0.6), Inches(2.1), Inches(12.0), Inches(0.75), TASK_C)
-    txbox(sl, "「請撰寫一份流感疫苗接種宣導文案。」",
-          Inches(0.8), Inches(2.15), Inches(11.6), Inches(0.65),
-          size=20, bold=True, color=WHITE)
-
-    txbox(sl, "任務描述的要訣：",
-          Inches(0.6), Inches(3.1), Inches(12.0), Inches(0.55),
-          size=19, bold=True, color=PRIMARY)
-    tips = [
-        "使用動詞開頭：撰寫、整理、翻譯、摘要、分析……",
-        "具體明確：不要說「幫我做事」，而是說具體要做什麼",
-        "說明目的：讓 AI 了解這項任務的用途",
-        "提供背景：必要時說明相關情境",
-    ]
-    for i, t in enumerate(tips):
-        txbox(sl, "• " + t,
-              Inches(0.9), Inches(3.75) + i * Inches(0.72),
-              Inches(11.7), Inches(0.6),
-              size=19, color=PRIMARY)
-
-    # ── 9. 疾管署常見任務類型 ─────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    header_bar(sl, "疾管署常見任務類型")
-
-    task_types = [
-        (TASK_C,   "撰寫",  "公文、衛教文宣、Email"),
-        (ACCENT,   "整理",  "會議紀錄、資料彙整"),
-        (SUCCESS,  "摘要",  "報告、期刊、週報"),
-        (PRIMARY,  "翻譯",  "英文文獻、WHO 報告"),
-        (CONST_C,  "分析",  "數據解讀、趨勢說明"),
-        (ROLE_C,   "修改",  "潤稿、格式調整"),
-    ]
-    for i, (clr, action, example) in enumerate(task_types):
-        col = i % 3
-        row = i // 3
-        left = Inches(0.45) + col * Inches(4.25)
-        top  = Inches(1.4) + row * Inches(2.5)
-        rect(sl, left, top, Inches(4.0), Inches(2.1), clr)
-        txbox(sl, action,
-              left + Inches(0.2), top + Inches(0.2),
-              Inches(3.6), Inches(0.7),
-              size=26, bold=True, color=WHITE)
-        txbox(sl, example,
-              left + Inches(0.2), top + Inches(1.0),
-              Inches(3.6), Inches(0.9),
-              size=17, color=WHITE)
-
-    # ── 10. F — Format 格式 ───────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    rect(sl, Inches(0), Inches(0), SW, Inches(1.15), FORMAT_C)
-    txbox(sl, "F  —  Format  格式",
-          Inches(0.4), Inches(0.2), Inches(12.5), Inches(0.75),
-          size=26, bold=True, color=WHITE)
-
-    txbox(sl, "指定您希望的輸出格式，讓 AI 輸出直接可用",
-          Inches(0.6), Inches(1.4), Inches(12.0), Inches(0.6),
-          size=22, color=PRIMARY)
-
-    rect(sl, Inches(0.6), Inches(2.1), Inches(12.0), Inches(0.75), FORMAT_C)
-    txbox(sl,
-          "「請分成三個段落：為什麼打疫苗、誰應優先接種、接種注意事項。」",
-          Inches(0.8), Inches(2.15), Inches(11.6), Inches(0.65),
-          size=18, bold=True, color=WHITE)
-
-    formats = [
-        "條列式：使用編號或項目符號",
-        "表格：比較、整理資料時特別有用",
-        "段落式：正式文章、報告",
-        "公文格式：主旨、說明、辦法",
-        "特定結構：如 SWOT、5W1H 等",
-    ]
-    for i, f in enumerate(formats):
-        txbox(sl, "• " + f,
-              Inches(0.9), Inches(3.1) + i * Inches(0.72),
-              Inches(11.7), Inches(0.6),
-              size=19, color=PRIMARY)
-
-    # ── 11. 格式範例表 ────────────────────────────────────────────────────────
-    table_slide(prs, "疾管署常用格式對應表",
-        ["工作類型", "建議格式"],
-        [
-            ["公文",    "主旨、說明（條列）、辦法"],
-            ["會議紀錄", "會議資訊、出席、討論、決議、待辦"],
-            ["衛教單張", "症狀、預防、就醫時機（三段式）"],
-            ["週報摘要", "本週重點、數據變化、後續關注"],
-            ["資料比較", "表格形式"],
-        ],
-        col_widths=[Inches(3.0), Inches(9.1)],
-    )
-
-    # ── 12. C — Constraint 限制 ───────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    rect(sl, Inches(0), Inches(0), SW, Inches(1.15), CONST_C)
-    txbox(sl, "C  —  Constraint  限制",
-          Inches(0.4), Inches(0.2), Inches(12.5), Inches(0.75),
-          size=26, bold=True, color=WHITE)
-
-    txbox(sl, "設定邊界條件，控制輸出品質",
-          Inches(0.6), Inches(1.4), Inches(12.0), Inches(0.6),
-          size=22, color=PRIMARY)
-
-    rect(sl, Inches(0.6), Inches(2.1), Inches(12.0), Inches(0.75), CONST_C)
-    txbox(sl, "「使用民眾易懂的語言，字數 250 字以內。」",
-          Inches(0.8), Inches(2.15), Inches(11.6), Inches(0.65),
-          size=20, bold=True, color=WHITE)
-
-    constraints = [
-        "字數限制：「300 字以內」「不超過 500 字」",
-        "語氣／風格：「正式」「親切」「專業」「活潑」",
-        "目標對象：「給一般民眾」「給醫護人員」「給長者」",
-        "排除項目：「不要使用專業術語」「不要列出參考資料」",
-        "語言：「使用繁體中文」「避免使用簡體字詞」",
-    ]
-    for i, c in enumerate(constraints):
-        txbox(sl, "• " + c,
-              Inches(0.9), Inches(3.1) + i * Inches(0.72),
-              Inches(11.7), Inches(0.6),
-              size=19, color=PRIMARY)
-
-    # ── 13. 限制範例表 ────────────────────────────────────────────────────────
-    table_slide(prs, "疾管署常用限制範例",
-        ["限制類型", "範例寫法"],
-        [
-            ["字數",  "300 字以內、約 500 字"],
-            ["語氣",  "正式公文語氣、親切易懂"],
-            ["對象",  "一般民眾、醫護人員、長者"],
-            ["用語",  "避免專業術語、使用台灣常用詞彙"],
-            ["內容",  "只討論預防措施、不涉及治療"],
-        ],
-        col_widths=[Inches(2.8), Inches(9.3)],
-    )
-
-    # ── 14. 完整 RTFC 範例（登革熱） ─────────────────────────────────────────
-    code_slide(prs, "完整 Prompt 範例：登革熱衛教文宣",
-        "【R 角色】\n"
-        "你是疾管署的衛教專家。\n\n"
-        "【T 任務】\n"
-        "請撰寫一篇登革熱預防衛教文宣。\n\n"
-        "【F 格式】\n"
-        "分為三個段落：\n"
-        "  1. 認識登革熱（什麼是登革熱、傳播方式）\n"
-        "  2. 預防措施（居家清除積水容器、個人防護）\n"
-        "  3. 就醫時機（出現哪些症狀要就醫）\n\n"
-        "【C 限制】\n"
-        "目標對象：一般民眾｜字數：300 字以內｜語氣：親切易懂｜使用繁體中文",
-        caption="四個要素都包含了 → AI 輸出精準、結構化、直接可用"
-    )
-
-    # ── 15. 另一個完整範例（流感疫苗接種通知） ──────────────────────────────
-    code_slide(prs, "完整 Prompt 範例：流感疫苗接種通知",
-        "【R 角色】\n"
-        "你是疾管署公文撰寫專家。\n\n"
-        "【T 任務】\n"
-        "請撰寫流感疫苗接種通知，發送給各單位同仁。\n\n"
-        "【F 格式】\n"
-        "公文格式：主旨、說明、辦法\n\n"
-        "【C 限制】\n"
-        "字數：200 字以內｜語氣：正式但友善",
-        caption="從模組 3 開始，您將拿到每種業務的 Prompt 食譜，直接填入即可"
-    )
-
-    # ── 16. RTFC 逐行標色解析 ─────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    header_bar(sl, "Prompt 四要素：標色解析")
-
-    lines = [
-        (ROLE_C,   "R  角色",  "你是疾管署的衛教專家。"),
-        (TASK_C,   "T  任務",  "請撰寫一份流感疫苗接種宣導文案。"),
-        (FORMAT_C, "F  格式",  "分為「為什麼要打疫苗」「誰應該優先接種」「接種注意事項」三段。"),
-        (CONST_C,  "C  限制",  "使用民眾易懂的語言，字數 250 字以內。"),
-    ]
-    for i, (clr, label, text) in enumerate(lines):
-        top = Inches(1.5) + i * Inches(1.35)
-        rect(sl, Inches(0.5), top, Inches(1.5), Inches(1.1), clr)
-        txbox(sl, label,
-              Inches(0.5), top, Inches(1.5), Inches(1.1),
-              size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-        rect(sl, Inches(2.2), top, Inches(10.6), Inches(1.1), LIGHT_BG,
-             line=clr)
-        txbox(sl, text,
-              Inches(2.4), top + Inches(0.2),
-              Inches(10.2), Inches(0.75),
-              size=18, color=PRIMARY)
-
-    txbox(sl, "四行組合在一起 = 一個完整、可直接使用的 Prompt",
-          Inches(0.5), Inches(7.0), Inches(12.3), Inches(0.3),
-          size=15, italic=True, color=MUTED, align=PP_ALIGN.CENTER)
-
-    # ── 17. 記憶口訣 ─────────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, PRIMARY)
-    txbox(sl, "記憶口訣",
-          Inches(1.5), Inches(0.8), Inches(10.3), Inches(0.7),
-          size=22, color=SECONDARY, align=PP_ALIGN.CENTER)
-    txbox(sl, "角 • 任 • 格 • 限",
-          Inches(1.0), Inches(1.7), Inches(11.3), Inches(1.8),
-          size=64, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-
-    words = [
-        (ROLE_C,   "角色\nRole"),
-        (TASK_C,   "任務\nTask"),
-        (FORMAT_C, "格式\nFormat"),
-        (CONST_C,  "限制\nConstraint"),
-    ]
-    for i, (clr, word) in enumerate(words):
-        left = Inches(0.8) + i * Inches(3.0)
-        rect(sl, left, Inches(3.8), Inches(2.7), Inches(2.0), clr)
-        txbox(sl, word, left, Inches(3.8), Inches(2.7), Inches(2.0),
-              size=22, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-
-    txbox(sl,
-          "不是每個 Prompt 都需要四個要素，視情況靈活運用。\n"
-          "但加上的要素越多，輸出越精準。",
-          Inches(1.0), Inches(6.2), Inches(11.3), Inches(0.9),
-          size=17, color=SECONDARY, align=PP_ALIGN.CENTER)
-
-    # ── 18. 好 vs 差對比 ──────────────────────────────────────────────────────
-    two_col_slide(prs, "Prompt 品質對比",
-        "✗  模糊的 Prompt", [
-            "「幫我寫衛教文章」",
-            "「整理一下這個」",
-            "「做個報告」",
-        ],
-        "✓  清楚的 Prompt（含 RTFC）", [
-            "「你是衛教專家，請撰寫流感預防文宣，條列式，300字以內，對象一般民眾」",
-            "「請將以下逐字稿整理成結構化會議紀錄，含決議與待辦」",
-            "「你是資料分析師，請摘要週報重點供署長參閱，300字，條列式」",
-        ],
-    )
-
-    # ── 19. 實際應用情境練習 ──────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    header_bar(sl, "情境練習：組合 RTFC")
-
-    txbox(sl,
-          "情境：需要撰寫一份給各縣市衛生局的流感疫苗接種通知函",
-          Inches(0.6), Inches(1.35), Inches(12.0), Inches(0.65),
-          size=20, bold=True, color=PRIMARY)
-
-    draft_lines = [
-        (ROLE_C,   "你是", "疾管署公文撰寫專家。"),
-        (TASK_C,   "請",   "撰寫流感疫苗接種通知函，發送給各縣市衛生局。"),
-        (FORMAT_C, "格式", "公文格式（主旨、說明、辦法）。"),
-        (CONST_C,  "限制", "200 字以內，正式公文語氣。"),
-    ]
-    for i, (clr, prompt_label, content) in enumerate(draft_lines):
-        top = Inches(2.2) + i * Inches(1.05)
-        rect(sl, Inches(0.5), top, Inches(1.4), Inches(0.8), clr)
-        txbox(sl, prompt_label,
-              Inches(0.5), top, Inches(1.4), Inches(0.8),
-              size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-        txbox(sl, content,
-              Inches(2.1), top + Inches(0.1),
-              Inches(10.7), Inches(0.65),
-              size=18, color=PRIMARY)
-
-    txbox(sl, "→  把四行合在一起，就是一個完整的 Prompt，直接複製貼上使用！",
-          Inches(0.6), Inches(6.55), Inches(12.0), Inches(0.65),
-          size=17, bold=True, color=ACCENT)
-
-    # ── 20. 測驗重點複習 ──────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, LIGHT_BG)
-    header_bar(sl, "模組 2 測驗重點回顧")
-
-    qa_pairs = [
-        ("Q1  Prompt 四要素是指？",
-         "A   角色、任務、格式、限制"),
-        ("Q2  「你是疾管署的衛教專家」屬於哪個要素？",
-         "A   角色（Role）"),
-        ("Q3  「請使用表格比較三種疾病」主要設定了哪個要素？",
-         "A   格式（Format）"),
-        ("Q4  「300 字以內，語氣親切，目標民眾」屬於？",
-         "A   限制（Constraint）"),
-        ("Q5  以下哪個 Prompt 四要素最完整？",
-         "A   「你是衛教專家，請撰寫流感文章，條列式，300字以內，對象民眾」"),
-    ]
-    for i, (q, a) in enumerate(qa_pairs):
-        top = Inches(1.35) + i * Inches(1.15)
-        txbox(sl, q, Inches(0.6), top, Inches(12.0), Inches(0.5),
-              size=17, bold=True, color=PRIMARY)
-        txbox(sl, a, Inches(0.9), top + Inches(0.52), Inches(11.7), Inches(0.5),
-              size=16, color=ACCENT)
-
-    # ── 21. 下一步預告 ────────────────────────────────────────────────────────
-    sl = blank(prs)
-    set_bg(sl, DARK_BG)
-    rect(sl, Inches(0), Inches(0), Inches(0.22), Inches(7.5), SECONDARY)
-    txbox(sl, "您已掌握 RTFC 框架！",
-          Inches(0.55), Inches(1.2), Inches(11.5), Inches(0.8),
-          size=28, bold=True, color=WHITE)
-    txbox(sl,
-          "接下來的模組 3 和 4，\n"
-          "您會拿到真實的疾管署業務情境 Prompt 食譜——\n"
-          "不需要從頭想，填入資料直接使用。",
-          Inches(0.55), Inches(2.2), Inches(11.5), Inches(2.5),
-          size=22, color=SECONDARY)
-    txbox(sl, "模組 3  文書處理應用",
-          Inches(0.55), Inches(5.0), Inches(5.5), Inches(0.7),
-          size=20, bold=True, color=WHITE)
-    txbox(sl, "公文・會議紀錄・Email",
-          Inches(0.55), Inches(5.75), Inches(5.5), Inches(0.5),
-          size=17, color=MUTED)
-    txbox(sl, "模組 4  資料整理應用",
-          Inches(7.0), Inches(5.0), Inches(5.5), Inches(0.7),
-          size=20, bold=True, color=WHITE)
-    txbox(sl, "Excel 公式・摘要・圖表說明",
-          Inches(7.0), Inches(5.75), Inches(5.5), Inches(0.5),
-          size=17, color=MUTED)
-
-    # ── 22. CTA ──────────────────────────────────────────────────────────────
-    cta_slide(prs,
-              "完成練習後，\n前往模組 3 拿您的第一份 Prompt 食譜！",
-              "▶  前往模組 3：文書處理應用")
-
-    save_pptx(prs, "module2_Prompt四要素.pptx")
+    d.closing("今天帶走的作法", [
+        ("說清楚給誰看", "看完要做什麼決定，比角色設定重要"),
+        ("給素材，也畫範圍", "只用這些資料，沒有的標【待補】"),
+        ("禁令要附理由", "讓它能推斷你沒寫到的情況"),
+        ("先想好怎麼驗收", "請它把你要核對的東西列出來"),
+    ], "線上演練與章節驗收請到課程網站模組 2。傍晚五點，會有一份函稿等你看。", """
+【收尾】交辦能力和用哪一個模型無關。工具換代時，這是可以帶著走的部分。
+【章節驗收講評】四題的重點：給意見要指出位置與標準；風格用兩三份挑過的範例傳達；對話太長就整理摘要重新開始；推理型模型要給目標、限制與優先順序，不必規定每一步。
+【下一步】完成章節驗收後進入模組 3，內容是公文、會議紀錄與回復信件。""")
+    return d.save()
 
 
 if __name__ == "__main__":

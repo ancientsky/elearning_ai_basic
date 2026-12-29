@@ -24,7 +24,8 @@
 - **結業評量**：20 題抽 10 題，達 80% 且完成六個模組可領取證書
 - **Prompt 食譜庫**：151 個模板、12 個分類，可搜尋、一鍵複製
 - **學習紀錄**：只存在瀏覽器的 LocalStorage，首頁可清除
-- **第一版影片與投影片**：保留在各模組的收合區塊，供複習基礎觀念
+- **行前簡報影片**：每個模組開頭一部，約 3 分鐘，有字幕與文字稿，旁白為 AI 語音合成
+- **投影片**：每個模組一份。PDF 供學員閱讀，PPTX（在 `slides/output/`）供講師使用，備忘稿含帶領方式與演練參考答案
 
 ## 快速開始
 
@@ -62,18 +63,21 @@ python -m http.server 8000
 │   ├── main.js             # 進度、導覽、搜尋、證書
 │   ├── lab.js              # 演練引擎
 │   └── cases/              # 各模組的演練內容
-├── slides/                 # 第一版投影片與產生腳本（python-pptx）
-└── docs/影片腳本.md         # 第一版影片腳本
+├── slides/                 # 投影片產生程式（python-pptx），成品在 slides/output/
+├── video/                  # 影片產生程式，成品在 video/output/，說明見 video/README.md
+└── docs/影片腳本.md         # 影片腳本（由 video/ 產生）
 ```
 
 純靜態網站，零依賴、無需建置。
 
-### 重新產生投影片（選用）
+### 重新產生投影片與影片（選用）
 
-需要先安裝 [uv](https://docs.astral.sh/uv/)。投影片目前仍是第一版內容。
+影片的作法見 [video/README.md](video/README.md)。
+
+需要先安裝 [uv](https://docs.astral.sh/uv/)。找得到 LibreOffice 時會一併輸出 PDF。只要一份時，在後面加模組編號。
 
 ```bash
-cd slides && uv run python generate_all.py
+cd slides && uv run generate_all.py
 ```
 
 ## License

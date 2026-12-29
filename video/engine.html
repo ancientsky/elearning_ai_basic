@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>影片舞台</title>
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<div id="stage">
+    <div id="head"></div>
+    <div id="cap"></div>
+</div>
+<script src="engine.js"></script>
+<script>document.write('<script src="modules/' + (new URLSearchParams(location.search).get('m') || 'module1') + '.js"><\/script>');</script>
+</body>
+</html>
