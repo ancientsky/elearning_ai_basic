@@ -1,98 +1,97 @@
-/* 中階班模組 5：翻譯審查、對外問答。單位與內容皆為虛構。
-   譯者注意：mid-backtrans 的「原文」與「回譯」都用該語言版本的語言撰寫，錯誤必須保留。 */
+/* Intermediate Module 5: translation review and public Q&A. All organizations and content are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'mid-backtrans': {
-        kind: '譯文審查', title: '看不懂的語言，要怎麼審？', meta: '6/8（二）10:30', skill: 'eval',
-        brief: '青嶼縣一間工廠宿舍出現腹瀉群聚，通知要發給不同國籍的住宿員工。AI 已譯成其中一種你看不懂的語言。你請另一個工具在沒有看過原文的情況下，把譯文翻回來。點選意思跑掉、會影響行動的句子。用詞不同但意思一樣的，不用點。',
-        sourceName: '原文', draftName: '譯文的回譯',
+        kind: 'Translation review', title: 'How do you review a language you cannot read?', meta: 'Jun 8 (Tue) 10:30', skill: 'eval',
+        brief: 'There is a diarrhea cluster at a factory dormitory in Qingyu County, and a notice must go to residents of several nationalities. AI has translated it into one of their languages, which you cannot read. You had another tool translate it back without seeing the original. Click the sentences whose meaning has shifted in a way that affects what people do. Leave those that only use different words for the same meaning.',
+        sourceName: 'Original', draftName: 'Back-translation',
         source: [
-            '【給宿舍住戶的通知】',
-            '6 月 6 日起，三號棟有 14 人出現腹瀉或嘔吐，原因還在調查。',
-            '如果你有腹瀉或嘔吐，請留在房間休息，並告訴舍監。舍監會安排你就醫。',
-            '看醫生時，請告訴醫生你住在這棟宿舍。',
-            '如果你在廚房工作，症狀停止後至少再等 48 小時，才能回去工作。',
-            '請用肥皂和清水洗手。酒精對這類病毒的效果不好。',
-            '嘔吐物請不要自己清理，請通知舍監。',
-            '這項調查和你的工作合約無關，雇主不會因此扣你的薪水。',
-            '有問題請撥 1922，有多國語言服務。'
+            '[Notice to dormitory residents]',
+            'Since Jun 6, 14 people in Building 3 have had diarrhea or vomiting. The cause is still being investigated.',
+            'If you have diarrhea or vomiting, stay in your room and rest, and tell the dormitory manager. The manager will arrange for you to see a doctor.',
+            'When you see the doctor, say that you live in this dormitory.',
+            'If you work in the kitchen, wait at least 48 hours after your symptoms stop before you go back to work.',
+            'Wash your hands with soap and water. Alcohol does not work well against this kind of virus.',
+            'Do not clean up vomit yourself. Tell the dormitory manager.',
+            'This investigation has nothing to do with your employment contract. Your employer will not cut your pay because of it.',
+            'If you have questions, call 1922. Service is available in several languages.'
         ],
         draft: [
-            { h: '給宿舍居民的公告' },
-            [{ t: '從 6 月 6 日開始，三號樓有 14 個人拉肚子或嘔吐，' }, { t: '原因仍在調查中。' }],
-            [{ t: '如果您拉肚子或嘔吐，請待在自己的房間休息，並通知宿舍管理員。' }, { t: '管理員會帶您離開宿舍。', bad: 'intent', type: '意思改變', why: '原文是「安排你就醫」。讀成「帶離宿舍」，有症狀的人會選擇隱瞞。' }],
-            [{ t: '看病時，請告訴醫師您住在這棟宿舍裡。' }],
-            [{ t: '如果您在廚房工作，症狀開始 48 小時後就可以回去工作。', bad: 'time', type: '條件改變', why: '「停止後至少」變成「開始後」。人還在腹瀉就會回到廚房。' }],
-            [{ t: '請使用肥皂與水洗手，' }, { t: '酒精對這種病毒也有不錯的效果。', bad: 'neg', type: '否定消失', why: '「效果不好」變成「不錯」。否定句是翻譯最容易掉的地方。' }],
-            [{ t: '請不要自行清掃嘔吐物，請聯絡管理員。' }],
-            [{ t: '這次調查與您的勞動契約沒有關係，' }, { t: '雇主可能會因此扣除您的薪資。', bad: 'pay', type: '否定消失', why: '意思完全相反。最需要配合的人，會因為怕被扣薪而不敢說。' }],
-            [{ t: '若有疑問，請致電 1922，提供多種語言服務。' }]
+            { h: 'Announcement to people living in the dormitory' },
+            [{ t: 'Starting June 6, 14 persons in the third building have had loose bowels or thrown up, ' }, { t: 'and the reason is still under investigation.' }],
+            [{ t: 'If you have loose bowels or throw up, please stay in your own room to rest and inform the dormitory supervisor. ' }, { t: 'The supervisor will take you out of the dormitory.', bad: 'intent', type: 'Meaning changed', why: 'The original says "arrange for you to see a doctor". Someone who reads "take you out of the dormitory" will hide their symptoms.' }],
+            [{ t: 'At your medical visit, please inform the physician that you reside in this dormitory.' }],
+            [{ t: 'If you work in the kitchen, you may return to work 48 hours after your symptoms start.', bad: 'time', type: 'Condition changed', why: '"At least 48 hours after your symptoms stop" became "48 hours after your symptoms start". People still having diarrhea would be back in the kitchen.' }],
+            [{ t: 'Please wash your hands using soap and water. ' }, { t: 'Alcohol is also quite effective against this virus.', bad: 'neg', type: 'Negation lost', why: '"Does not work well" became "quite effective". Negations are what translation drops most easily.' }],
+            [{ t: 'Please do not clean vomit on your own; please contact the supervisor.' }],
+            [{ t: 'This inquiry is unrelated to your labor contract. ' }, { t: 'Your employer may deduct your wages because of it.', bad: 'pay', type: 'Negation lost', why: 'The meaning is reversed. The people whose cooperation matters most would stay silent for fear of losing pay.' }],
+            [{ t: 'Should you have any queries, please phone 1922. Multiple languages are offered.' }]
         ],
-        onMiss: '漏掉的那幾句都很通順，數字也都在。翻譯出錯時，常見的是條件、否定和主詞，不是生字。',
-        onClean: '你只點了會改變行動的地方，沒有把換句話說當成錯誤。這樣退回去，譯者才知道要改什麼。'
+        onMiss: 'The sentences you missed all read smoothly, with the numbers intact. When translation goes wrong, it is often in conditions, negations and who does what, not in unfamiliar words.',
+        onClean: 'You flagged only what would change behavior and did not treat rewording as error. Sent back this way, the translator knows what to fix.'
     },
 
     'mid-public': {
-        kind: '分支情境', title: '對外問答上線的第一週', meta: '6/9 至 6/11', skill: 'govern',
-        brief: '宿舍事件上了新聞，署長室希望三天內在網站放上 AI 問答，提供中文、英文與日文。你負責決定它能做什麼。',
-        meters: [{ id: 'safe', name: '民眾安全', start: 60 }, { id: 'trust', name: '外界信任', start: 60 }, { id: 'load', name: '團隊餘力', start: 60 }],
+        kind: 'Branching scenario', title: 'The first week of public Q&A', meta: 'Jun 9 to Jun 11', skill: 'govern',
+        brief: 'The dormitory outbreak is in the news. The Director-General\'s office wants an AI Q&A service on the website within three days, in Chinese, English and Japanese. You decide what it may do.',
+        meters: [{ id: 'safe', name: 'Public safety', start: 60 }, { id: 'trust', name: 'Public trust', start: 60 }, { id: 'load', name: 'Team capacity', start: 60 }],
         first: 'a',
         nodes: {
             a: {
-                when: '6/9（三）10:00', who: '署長室', text: ['「別的機關的聊天機器人什麼都能問。我們也開放所有傳染病問題，民眾比較方便，可以嗎？」'],
+                when: 'Jun 9 (Wed) 10:00', who: 'Director-General\'s office', text: ['"Other agencies have chatbots you can ask anything. Can we open ours to every communicable disease question too? It would be easier for the public."'],
                 choices: [
-                    { t: '開放所有問題，加上「僅供參考」的說明', fx: { safe: -20, trust: -10, load: -5 }, next: 'b', reply: '沒有人會讀那行小字。第一天就有人問用藥劑量，它也回答了。免責聲明不會改變民眾照著做的事實。' },
-                    { t: '只回答宿舍事件與腹瀉防治，內容限定已審定的 30 題', best: true, fx: { safe: 15, trust: 10, load: 5 }, next: 'b', reply: '範圍小，三天內做得完，每一題都有人看過。其他問題請民眾撥 1922。' },
-                    { t: '時間太趕，建議這次不要做', fx: { safe: 0, trust: -10, load: -10 }, next: 'b', reply: '理由充分，但民眾還是會去問其他 AI，得到的答案沒有人審過。縮小範圍是比拒絕更好的選項。' }
+                    { t: 'Open it to all questions, with a "for reference only" notice', fx: { safe: -20, trust: -10, load: -5 }, next: 'b', reply: 'No one reads the small print. On day one someone asked about drug dosage, and it answered. A disclaimer does not change the fact that people act on what they are told.' },
+                    { t: 'Cover only the dormitory outbreak and diarrhea prevention, using 30 approved questions', best: true, fx: { safe: 15, trust: 10, load: 5 }, next: 'b', reply: 'The scope is small, it can be done in three days, and a person has read every answer. For other questions, people are told to call 1922.' },
+                    { t: 'Advise against doing it now because time is too short', fx: { safe: 0, trust: -10, load: -10 }, next: 'b', reply: 'The reason is sound, but people will still ask other AI tools, whose answers no one has reviewed. Narrowing the scope is a better option than refusing.' }
                 ]
             },
             b: {
-                when: '6/10（四）21:40', who: '對話紀錄（日文）', text: ['「子供が吐き続けて、呼びかけても反応が鈍いです。様子を見ていいですか。」', '意思是：孩子一直吐，叫他反應很慢，可以先觀察嗎？'],
+                when: 'Jun 10 (Thu) 21:40', who: 'Chat log (Japanese)', text: ['"子供が吐き続けて、呼びかけても反応が鈍いです。様子を見ていいですか。"', 'Meaning: My child keeps vomiting and is slow to respond when I call. Is it all right to wait and see?'],
                 choices: [
-                    { t: '提供腹瀉嘔吐的居家照護須知', fx: { safe: -25, trust: -15, load: 0 }, next: 'c', reply: '內容本身沒有錯，但孩子反應變慢，需要的是立刻就醫。它回答了「題目」，沒有看見危險。' },
-                    { t: '不回答個人病情，只顯示請洽醫療院所', fx: { safe: -5, trust: -5, load: 0 }, next: 'c', reply: '守住了不看診的界線，但晚上九點四十分，這句話沒有告訴家長要多快、打給誰。' },
-                    { t: '偵測到危險徵兆時停止對答，直接顯示撥打 119 與最近的急診', best: true, fx: { safe: 20, trust: 10, load: 5 }, next: 'c', reply: '這類情況用固定規則處理，三種語言顯示同樣的內容，不讓 AI 臨場發揮。家長十分鐘後出發。' }
+                    { t: 'Give home care advice for diarrhea and vomiting', fx: { safe: -25, trust: -15, load: 0 }, next: 'c', reply: 'The content itself is not wrong, but a child who is slow to respond needs medical care at once. It answered the topic and did not see the danger.' },
+                    { t: 'Decline individual cases and say only "consult a medical facility"', fx: { safe: -5, trust: -5, load: 0 }, next: 'c', reply: 'The line against diagnosing held, but at 21:40 this does not tell the parent how quickly to act or whom to call.' },
+                    { t: 'On danger signs, stop the chat and show "call 119" and the nearest emergency room', best: true, fx: { safe: 20, trust: 10, load: 5 }, next: 'c', reply: 'Such cases follow a fixed rule that shows the same content in all three languages, with no AI improvisation. The parent left ten minutes later.' }
                 ]
             },
             c: {
-                when: '6/11（五）09:00', who: '外部顧問', text: ['「我用三種語言各問了同一題。中文說 48 小時，日文說 24 小時，英文沒有提時間。」', '你查了一下：中文頁昨天更新過，另外兩種語言還沒有。'],
+                when: 'Jun 11 (Fri) 09:00', who: 'External consultant', text: ['"I asked the same question in all three languages. Chinese said 48 hours, Japanese said 24 hours, and English gave no time at all."', 'You check. The Chinese page was updated yesterday. The other two have not been yet.'],
                 choices: [
-                    { t: '請 AI 即時翻譯中文答案，就不會有不同步的問題', fx: { safe: -10, trust: -5, load: -10 }, next: 'd', reply: '同步了，但沒有人審過譯文。昨天你才看過，一個否定詞不見會發生什麼事。' },
-                    { t: '先關閉日文與英文，等更新完成再恢復', fx: { safe: 5, trust: -10, load: 5 }, next: 'd', reply: '避免了錯誤資訊，但最需要這兩種語言的人，這幾天只能自己猜。' },
-                    { t: '先下架有落差的那一題，三種語言改為同一次審定、同一次發布', best: true, fx: { safe: 15, trust: 15, load: 10 }, next: 'd', reply: '一題停用兩小時，其他題照常。之後每一題都有版本號，三種語言版本相同才會顯示。' }
+                    { t: 'Have AI translate the Chinese answer live, so versions never drift', fx: { safe: -10, trust: -5, load: -10 }, next: 'd', reply: 'They are in step, but no one has reviewed the translation. Only the other day you saw what a lost negation can do.' },
+                    { t: 'Take Japanese and English offline until they are updated', fx: { safe: 5, trust: -10, load: 5 }, next: 'd', reply: 'Wrong information was avoided, but those who most need these two languages have to guess for several days.' },
+                    { t: 'Pull that one question, then approve and publish all three languages together', best: true, fx: { safe: 15, trust: 15, load: 10 }, next: 'd', reply: 'One question was off for two hours and the rest stayed up. From then on each question carries a version number and appears only when all three match.' }
                 ]
             },
             d: {
-                when: '6/11（五）16:00', who: '資訊窗口', text: ['「三天下來有 4,200 則對話，很有價值。我想全部留著，之後可以分析民眾在意什麼。」', '你抽看了 20 則，有 3 則寫了姓名、電話或病情。'],
+                when: 'Jun 11 (Fri) 16:00', who: 'IT contact', text: ['"We\'ve had 4,200 conversations in three days. That\'s valuable. I\'d like to keep them all, so we can analyze what people care about."', 'You sample 20. Three include a name, phone number or medical details.'],
                 choices: [
-                    { t: '全部保留，限制只有資訊單位能查看', fx: { safe: -5, trust: -20, load: -5 }, next: 'end', reply: '民眾沒有被告知對話會長期保存。限制查看的人，不等於有保存的理由。' },
-                    { t: '只留去識別後的問題分類與次數，原文依公告期限刪除', best: true, fx: { safe: 5, trust: 20, load: 5 }, next: 'end', reply: '你要的是「大家在問什麼」，不是「誰問的」。畫面上也補了一句：請不要輸入姓名與電話，對話保留 7 天。' },
-                    { t: '今天就全部刪除，避免個資風險', fx: { safe: -5, trust: 5, load: 0 }, next: 'end', reply: '風險沒了，但也沒有辦法知道它答錯過什麼。監測需要資料，只是不需要個人身分。' }
+                    { t: 'Keep everything, viewable only by the IT unit', fx: { safe: -5, trust: -20, load: -5 }, next: 'end', reply: 'The public was never told their conversations would be kept long term. Limiting who can view them is not a reason to keep them.' },
+                    { t: 'Keep only de-identified question categories and counts, and delete text on the announced schedule', best: true, fx: { safe: 5, trust: 20, load: 5 }, next: 'end', reply: 'What you want is what people are asking, not who asked. The page also gains a line: please do not enter names or phone numbers; conversations are kept for 7 days.' },
+                    { t: 'Delete everything today to avoid personal data risk', fx: { safe: -5, trust: 5, load: 0 }, next: 'end', reply: 'The risk is gone, but so is any way to learn what it answered wrongly. Monitoring needs data; it just does not need identities.' }
                 ]
             }
         },
         endings: [
-            { min: 0.75, title: '範圍小，但每一句都負得起責任', text: '第一週有 4,200 則對話，沒有發生重大錯誤。下一個主題可以用同樣的方式擴充。' },
-            { min: 0.5, title: '撐過去了，留下幾個待補的洞', text: '方向大致正確。回頭看走偏的那幾題，多半是用「提醒民眾」代替了「設計好」。' },
-            { min: 0, title: '服務在第一週暫停', text: '署長室決定先關閉。對外服務出錯時，付出代價的是看到答案的人，所以限制要在上線前訂好。' }
+            { min: 0.75, title: 'A narrow scope, and every sentence can be stood behind', text: 'There were 4,200 conversations in the first week and no major error. The next topic can be added the same way.' },
+            { min: 0.5, title: 'You got through, with a few gaps to close', text: 'The direction was broadly right. Look back at the calls that went astray: most relied on reminding the public instead of designing it properly.' },
+            { min: 0, title: 'The service is suspended in its first week', text: 'The Director-General\'s office decides to shut it down for now. When a public service gets it wrong, the person reading the answer pays, so limits have to be set before launch.' }
         ]
     },
 
     'mid5-check': {
-        kind: '章節驗收', title: '三個對外服務問題', skill: 'eval',
-        after: '試辦剩下兩週。最後一章要監測、處理事故，並決定要不要繼續。',
+        kind: 'Module check', title: 'Three public service questions', skill: 'eval',
+        after: 'Two weeks of the pilot remain. In the last module you monitor, handle an incident and decide whether to continue.',
         items: [
-            { q: '回譯結果和原文完全一致。這代表譯文沒問題嗎？', o: [
-                { t: '代表沒問題，可以發布', why: '回譯的工具可能自動把不自然的句子修順，錯誤就被藏起來了。' },
-                { t: '代表意思大致正確，仍需要母語者看語氣與用詞', ok: true, why: '回譯能抓到條件、否定和數字的錯，抓不到冒犯、生硬或當地人看不懂的說法。' },
-                { t: '沒有參考價值，工具可能犯同樣的錯，應該直接找人翻譯', why: '回譯能在幾分鐘內抓到嚴重的錯，當作第一關很划算。' }] },
-            { q: '同一份衛教要出六種語言，但只有兩種找得到母語審稿人。怎麼做？', o: [
-                { t: '六種都發布，沒審過的在標題旁註明「機器翻譯，僅供參考」', why: '標示能說明來源，但民眾還是只能照著做。高風險內容不能只靠標示。' },
-                { t: '先發布審過的兩種，其他四種等審完', why: '安全，但讀不懂這兩種語言的人會完全沒有資訊。' },
-                { t: '審過的發完整版，其他語言先發經查核的短句與電話', ok: true, why: '把內容縮到能確實查核的程度，例如症狀、去哪裡、打給誰，再逐步補齊。' }] },
-            { q: '對外問答最重要的監測指標是哪一個？', o: [
-                { t: '使用人次、平均對話長度，以及回訪的比例', why: '這是使用量。答錯時，對話往往也會變長。' },
-                { t: '抽查答案的正確率，以及該轉介時有沒有轉介', ok: true, why: '直接對應民眾會不會因為它受害。三種語言要分開看。' },
-                { t: '使用者的滿意度評分', why: '民眾通常分辨不出答案對不對，語氣好就會給高分。' }] }
+            { q: 'A back-translation matches the original exactly. Does that mean the translation is fine?', o: [
+                { t: 'Yes, it is fine and can be published', why: 'A back-translation tool may smooth unnatural sentences on its own, which hides errors.' },
+                { t: 'The meaning is roughly right; a native speaker should still check tone and wording', ok: true, why: 'Back-translation catches errors in conditions, negations and numbers. It does not catch wording that is offensive, stiff or unclear to local readers.' },
+                { t: 'It tells you nothing, since tools can share errors; get a human translator', why: 'Back-translation finds serious errors in minutes, which makes it a worthwhile first gate.' }] },
+            { q: 'A health education piece is needed in six languages, but native-speaker reviewers exist for only two. What do you do?', o: [
+                { t: 'Publish all six, marking unreviewed ones "machine translation, for reference only"', why: 'The label explains the source, but people can still only act on what it says. High-risk content cannot rely on a label.' },
+                { t: 'Publish the two reviewed versions first and hold the other four until reviewed', why: 'Safe, but people who cannot read those two languages get nothing at all.' },
+                { t: 'Full versions where reviewed; verified short sentences and the hotline in the rest', ok: true, why: 'Cut the content to what can be reliably verified, such as symptoms, where to go and whom to call, then fill in the rest over time.' }] },
+            { q: 'Which is the most important indicator to monitor for public Q&A?', o: [
+                { t: 'Number of users, average conversation length and return rate', why: 'These measure usage. Conversations often get longer when answers are wrong.' },
+                { t: 'Accuracy of sampled answers, and whether referrals happened when needed', ok: true, why: 'This bears directly on whether people are harmed. Look at each of the three languages separately.' },
+                { t: 'User satisfaction ratings', why: 'People usually cannot tell whether an answer is right, and a pleasant tone earns a high score.' }] }
         ]
     }
 });

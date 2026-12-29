@@ -20,8 +20,15 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 OUT = Path(__file__).parent / "output"
-FONT = "Microsoft JhengHei"
-SOURCE_NOTE = "演習情境，人物、單位與數字皆為虛構"
+# 各語言的字型與固定文字。course：basic 基礎班、mid 中階班
+LANGS = {
+    "zh": dict(tag="zh-TW", font="Microsoft JhengHei", note="演習情境，人物、單位與數字皆為虛構", module="模組 {n}", sep="　",
+               basic="AI 應用基礎班", mid="AI 應用中階班", org="疾病管制署", kind="教學投影片", heads=("來源", "AI 草稿")),
+    "en": dict(tag="en-US", font="Arial", note="Exercise scenario. People, organizations and figures are fictional", module="Module {n}", sep="   ",
+               basic="AI in Practice: Foundation Course", mid="AI in Practice: Intermediate Course", org="Taiwan CDC", kind="Course slides", heads=("Source", "AI draft")),
+    "ja": dict(tag="ja-JP", font="Yu Gothic", note="演習シナリオです。人物・組織・数値はすべて架空です", module="モジュール{n}", sep="　",
+               basic="AI活用 基礎コース", mid="AI活用 中級コース", org="台湾CDC", kind="講義スライド", heads=("情報源", "AIの下書き")),
+}
 
 # 主題色：在 PowerPoint 換佈景主題即可整份換色
 THEME = {
@@ -40,14 +47,16 @@ BOTTOM = 6.75                      # 內容終點
 
 
 class Deck:
-    def __init__(self, num: int, title: str, when: str):
+    def __init__(self, num: int, title: str, when: str, lang: str = "zh", course: str = "basic"):
         self.num, self.title, self.when = num, title, when
+        self.lang, self.course, self.l = lang, course, LANGS[lang]
+        self.module = self.l["module"].format(n=num)
         self.p = Presentation()
         self.p.slide_width, self.p.slide_height = Inches(W), Inches(H)
         self._master()
         cp = self.p.core_properties
-        cp.title, cp.author, cp.subject = f"模組 {num}　{title}", "疾病管制署 AI 應用基礎班", "教學投影片"
-        cp.language = "zh-TW"
+        cp.title, cp.author, cp.subject = f"{self.module}{self.l['sep']}{title}", f"{self.l['org']} {self.l[course]}", self.l["kind"]
+        cp.language = self.l["tag"]
 
     # ── 母片與版面 ────────────────────────────────────────────────────────
     def _master(self) -> None:
@@ -57,8 +66,8 @@ class Deck:
         for k, v in THEME.items():
             x = re.sub(rf"(<a:{k}>).*?(</a:{k}>)", rf'\g<1><a:srgbClr val="{v}"/>\2', x, flags=re.S)
         x = re.sub(r'(<a:(?:major|minor)Font>\s*)<a:latin [^>]*/>\s*<a:ea [^>]*/>',
-                   rf'\1<a:latin typeface="{FONT}"/><a:ea typeface="{FONT}"/>', x)
-        theme._blob = x.replace('name="Office Theme"', 'name="AI 應用基礎班"').encode("utf8")
+                   rf'\1<a:latin typeface="{self.l["font"]}"/><a:ea typeface="{self.l["font"]}"/>', x)
+        theme._blob = x.replace('name="Office Theme"', f'name="{self.l[self.course]}"').encode("utf8")
 
         keep = {"Title Slide": "封面", "Section Header": "提問", "Title Only": "標題與內容"}
         for lay in list(self.p.slide_layouts):
@@ -130,7 +139,7 @@ class Deck:
             r.font.size = Pt(size)
             r.font.bold = bold or hot or part.startswith("**")
             r.font.color.theme_color = RED if hot else color
-            r._r.get_or_add_rPr().set("lang", "zh-TW")
+            r._r.get_or_add_rPr().set("lang", self.l["tag"])
 
     def text(self, sl, x, y, w, h, text, size=20, color=TEXT, bold=False, align=PP_ALIGN.LEFT,
              anchor=MSO_ANCHOR.TOP, gap=6, line=1.2):
@@ -183,12 +192,11 @@ class Deck:
     def height(self, texts: list[str], size: float, w: float, gap=8, line=1.2) -> float:
         return (self.lines(texts, size, w) * size * line * 1.22 + (len(texts) - 1) * gap) / 72
 
-    @staticmethod
-    def put(ph, text: str):
+    def put(self, ph, text: str):
         """填入版面配置區。\\n 為同一段內換行。"""
         ph.text_frame.text = text.replace("\n", "\v")
         for r in ph.text_frame.paragraphs[0].runs:
-            r._r.get_or_add_rPr().set("lang", "zh-TW")
+            r._r.get_or_add_rPr().set("lang", self.l["tag"])
 
     def content(self, title: str, notes: str, src: str = ""):
         """空白內容頁：只有標題，其餘自行擺放。"""
@@ -201,7 +209,7 @@ class Deck:
 
     def _foot(self, sl, src=""):
         n = len(self.p.slides)
-        self.text(sl, L, 6.98, CW - 1.2, 0.3, src or f"模組 {self.num}　{self.when}　{SOURCE_NOTE}", 14, MUTED, line=1.0)
+        self.text(sl, L, 6.98, CW - 1.2, 0.3, src or self.l["sep"].join((self.module, self.when, self.l["note"])), 14, MUTED, line=1.0)
         self.text(sl, W - R - 1, 6.98, 1, 0.3, str(n), 14, MUTED, align=PP_ALIGN.RIGHT, line=1.0)
 
     def _notes(self, sl, notes: str):
@@ -209,14 +217,15 @@ class Deck:
         sl.notes_slide.notes_text_frame.text = notes.strip()
 
     # ── 版型 ────────────────────────────────────────────────────────────
-    def cover(self, hook: str, notes: str):
+    def cover(self, hook: str, notes: str, days_on: list[str] | None = None):
         sl = self.p.slides.add_slide(self.lay["封面"])
-        self.put(sl.shapes.title, self.title.replace("：", "\n"))
+        self.put(sl.shapes.title, re.sub(r"：|: ", "\n", self.title))
         self.put(sl.placeholders[1], hook)
-        self.text(sl, L, 0.7, 9, 0.5, f"AI 應用基礎班　模組 {self.num}", 20, WHITE, bold=True)
-        days = ["10/19", "10/20", "10/21", "10/22", "10/23"]
+        self.text(sl, L, 0.7, 9, 0.5, f"{self.l[self.course]}{self.l['sep']}{self.module}", 20, WHITE, bold=True)
+        # 日程：基礎班五天，中階班八週（days_on 為本章所在的日期）
+        days = ["10/19", "10/20", "10/21", "10/22", "10/23"] if self.course == "basic" else ["5/3", "5/10", "5/17", "5/24", "5/31", "6/7", "6/14", "6/21"]
         for i, d in enumerate(days):
-            on = d in self.when
+            on = d in (days_on or re.findall(r"\d+/\d+", self.when))
             s = self.box(sl, L + i * 1.3, 6.3, 1.18, 0.5, RED if on else INK, "日程")
             self.fill_text(s.text_frame, d, 16, WHITE, bold=on, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, line=1.0)
         self._notes(sl, notes)
@@ -291,10 +300,11 @@ class Deck:
         return sl
 
     def review(self, title: str, source: list[str], draft: list[str], marks: list[str], notes: str,
-               heads=("來源", "AI 草稿"), src=""):
+               heads=None, src=""):
         """來源與草稿並排，{{}} 標出有問題的字；marks 為下方的說明。"""
         sl = self.content(title, notes, src)
         w = (CW - 0.4) / 2
+        heads = heads or self.l["heads"]
         size = 22
         h = max(self.height([heads[0]] + x, size, w - 0.6) for x in (source, draft)) + 0.5
         if h > 3.2:
@@ -345,7 +355,7 @@ class Deck:
         ct = {("col", True): XL_CHART_TYPE.COLUMN_STACKED, ("col", False): XL_CHART_TYPE.COLUMN_CLUSTERED,
               ("bar", True): XL_CHART_TYPE.BAR_STACKED, ("bar", False): XL_CHART_TYPE.BAR_CLUSTERED}[(kind, stacked)]
         ch = sl.shapes.add_chart(ct, Inches(L - 0.1), Inches(TOP), Inches(7.6), Inches(BOTTOM - TOP), cd).chart
-        ch.font.size, ch.font.name = Pt(16), FONT
+        ch.font.size, ch.font.name = Pt(16), self.l["font"]
         ch.font.color.theme_color = TEXT
         ch.has_title = False
         ch.has_legend = len(series) > 1
@@ -398,16 +408,19 @@ class Deck:
         return sl
 
     def save(self) -> Path:
-        OUT.mkdir(exist_ok=True)
-        f = OUT / f"module{self.num}_{self.title.split('：')[0].replace(' ', '')}.pptx"
+        stem = ("module" if self.course == "basic" else "mid") + str(self.num)
+        out = OUT if self.lang == "zh" else OUT / self.lang
+        out.mkdir(parents=True, exist_ok=True)
+        f = out / (f"{stem}_{self.title.split('：')[0].replace(' ', '')}.pptx" if self.lang == "zh" else f"{stem}.pptx")
         self.p.save(f)
-        # LibreOffice 會自動在中英文之間加空隙，轉 PDF 用的版本先拿掉手打的空格
-        pdf = OUT / "pdf"; pdf.mkdir(exist_ok=True)
-        cjk = r"[\u3000-\u9fff\uff00-\uffef]"
-        for sl in self.p.slides:
-            for t in sl._element.iter(qn("a:t")):
-                if t.text:
-                    t.text = re.sub(rf"(?<={cjk}) (?=[!-~])|(?<=[!-~]) (?={cjk})", "", t.text)
-        self.p.save(pdf / f.name)
-        print(f"{f.name}  {len(self.p.slides)} 頁")
+        # 轉 PDF 用的版本。LibreOffice 會自動在中英文之間加空隙，先拿掉手打的空格
+        tmp = OUT / "tmp" / self.lang; tmp.mkdir(parents=True, exist_ok=True)
+        if self.lang != "en":
+            cjk = r"[\u3000-\u9fff\uff00-\uffef]"
+            for sl in self.p.slides:
+                for t in sl._element.iter(qn("a:t")):
+                    if t.text:
+                        t.text = re.sub(rf"(?<={cjk}) (?=[!-~])|(?<=[!-~]) (?={cjk})", "", t.text)
+        self.p.save(tmp / f.name)
+        print(f"{f.relative_to(OUT)}  {len(self.p.slides)} 頁")
         return f

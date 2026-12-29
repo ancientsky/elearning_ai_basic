@@ -5,6 +5,8 @@
     const ease = x => 1 - Math.pow(1 - x, 3);
     const clamp = x => Math.max(0, Math.min(1, x));
     let V, TL, nodes = [];
+    // 語言由檔案所在目錄決定：modules/en/、modules/ja/，其餘為繁體中文
+    const NOTE = { en: 'Exercise scenario. People and figures are fictional', ja: '演習シナリオです。人物と数値はすべて架空です' }[document.documentElement.lang] || '演習情境，人物與數字皆為虛構';
 
     // 供 modules/*.js 使用：以方格堆疊的流行曲線。late 為後來才補上的例數，lateAt 為出現的 cue
     window.epi = (days, vals, o = {}) => '<div class="epi">' + days.map((d, i) => {
@@ -18,10 +20,13 @@
     // 封面用：五天日程，on 為今天（可多天）
     window.days = (...on) => '<div class="days">' + ['10/19', '10/20', '10/21', '10/22', '10/23'].map(d => `<span class="${on.includes(d) ? 'on' : ''}">${d}</span>`).join('') + '</div>';
 
+    // 中階班封面用：八週日程，on 為本章所在的週次（1 到 8）
+    window.weeks = (...on) => '<div class="days">' + ['5/3', '5/10', '5/17', '5/24', '5/31', '6/7', '6/14', '6/21'].map((d, i) => `<span class="${on.includes(i + 1) ? 'on' : ''}">${d}</span>`).join('') + '</div>';
+
     function build() {
         V = window.VIDEO;
         const stage = document.getElementById('stage');
-        document.getElementById('head').innerHTML = `<span>${V.head}</span><span>演習情境，人物與數字皆為虛構</span>`;
+        document.getElementById('head').innerHTML = `<span>${V.head}</span><span>${NOTE}</span>`;
         V.scenes.forEach((s, i) => {
             const el = document.createElement('section');
             el.className = 'scene ' + (s.cls || '');

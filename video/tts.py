@@ -1,4 +1,4 @@
-"""旁白語音：Kokoro-82M v1.1-zh（Apache-2.0），在本機以 CPU 合成。
+"""旁白語音：在本機以 CPU 合成。中文用 Kokoro-82M v1.1-zh，英文與日文用 Kokoro-82M v1.0（皆為 Apache-2.0）。
 
 文字先轉成簡體供斷詞與注音，再以同音字換成台灣讀音。字幕仍使用原本的繁體文字。
 """
@@ -21,6 +21,13 @@ VOICES = {
     "記者": ("zf_078", 1.12),
     "來電": ("zm_031", 1.08),
 }
+
+# 英文、日文的聲音。who 仍用中文名稱當代號，畫面上的稱呼寫在 label
+VOICES_L10N = {
+    "en": {"旁白": ("af_heart", 1.0), "組長": ("am_michael", 1.0), "同事": ("af_bella", 1.05), "記者": ("af_sarah", 1.1), "來電": ("am_fenrir", 1.05)},
+    "ja": {"旁白": ("jf_alpha", 1.0), "組長": ("jm_kumo", 1.0), "同事": ("jf_tebukuro", 1.05), "記者": ("jf_gongitsune", 1.1), "來電": ("jm_kumo", 1.1)},
+}
+MONTHS = "January February March April May June July August September October November December".split()
 
 # 台灣讀音（以同音字代換；左為簡體）
 TW = [
@@ -61,7 +68,31 @@ def _g2p():
     return zh.ZHG2P(version="1.1", en_callable=_en), OpenCC("t2s")
 
 
-def phonemes(text: str) -> str:
+def _english(text: str) -> str:
+    """日期與時間改成口語，其餘交給模型自己的斷詞。"""
+    t = re.sub(r"\b(\d{1,2})/(\d{1,2})\b", lambda m: f"{MONTHS[int(m[1]) - 1]} {int(m[2])}" if 1 <= int(m[1]) <= 12 else m[0], text)
+    t = re.sub(r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{(int(m[1]) - 1) % 12 + 1}{'' if m[2] == '00' else ':' + m[2]} {'a.m.' if int(m[1]) < 12 else 'p.m.'}", t)
+    return re.sub(r"\b1922\b", "one nine two two", t)
+
+
+@functools.lru_cache
+def _ja():
+    from misaki import ja
+    return ja.JAG2P(version="pyopenjtalk")
+
+
+def _japanese(text: str) -> str:
+    t = re.sub(r"\b1922\b|(?<!\d)1922(?!\d)", "いちきゅうにいにい", text)
+    t = re.sub(r"(\d{1,2})/(\d{1,2})", r"\1月\2日", t)
+    t = re.sub(r"(\d{1,2}):00", r"\1時", t)
+    t = re.sub(r"(\d{1,2}):0?(\d{1,2})", r"\1時\2分", t)
+    r = _ja()(t)[0]
+    return r[: len(r) // 2].replace("g", "ɡ").replace("ᶄ", "kʲ")      # 後半是音高標記，模型不使用
+
+
+def phonemes(text: str, lang: str = "zh") -> str:
+    if lang != "zh":
+        return _english(text) if lang == "en" else _japanese(text)
     g2p, cc = _g2p()
     t = re.sub(r"(\d{4})(?= ?年)", lambda m: "".join(DIGIT[c] for c in m[1]), text)
     t = re.sub(r"\b1922\b", "一九二二", t)
@@ -77,22 +108,25 @@ def phonemes(text: str) -> str:
 
 
 @functools.lru_cache
-def _model():
+def _model(lang: str = "zh"):
     from kokoro_onnx import Kokoro
+    if lang != "zh":
+        return Kokoro(str(MODEL_DIR / "kokoro-v1.0.onnx"), str(MODEL_DIR / "voices-v1.0.bin"))
     return Kokoro(str(MODEL_DIR / "kokoro-v1.1-zh.onnx"), str(MODEL_DIR / "voices-v1.1-zh.bin"),
                   vocab_config=str(MODEL_DIR / "config.json"))
 
 
-def synth(text: str, who: str = "旁白") -> tuple[Path, float]:
+def synth(text: str, who: str = "旁白", lang: str = "zh") -> tuple[Path, float]:
     """合成一句，回傳 wav 路徑與秒數。相同內容會使用快取。"""
     import numpy as np
     import soundfile as sf
-    voice, speed = VOICES[who]
-    ph = phonemes(text)
+    voice, speed = (VOICES if lang == "zh" else VOICES_L10N[lang])[who]
+    ph = phonemes(text, lang)
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.sha1(f"{ph}|{voice}|{speed}|2".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
-        a, sr = _model().create(ph, voice=voice, speed=speed, is_phonemes=True)
+        a, sr = (_model("en").create(ph, voice=voice, speed=speed, lang="en-us") if lang == "en"
+                 else _model("zh" if lang == "zh" else "en").create(ph, voice=voice, speed=speed, is_phonemes=True))
         loud = np.where(np.abs(a) > 0.01)[0]                       # 去頭尾靜音
         a = a[max(0, loud[0] - 600): loud[-1] + 1800]
         rms = np.sqrt((a[np.abs(a) > 0.01] ** 2).mean())           # 各聲音音量一致
@@ -101,6 +135,8 @@ def synth(text: str, who: str = "旁白") -> tuple[Path, float]:
     return f, sf.info(f).duration
 
 
-def estimate(text: str) -> float:
+def estimate(text: str, lang: str = "zh") -> float:
     """不合成時的估計秒數，供預覽使用。"""
-    return max(1.0, len(re.sub(r"[^\w]", "", text)) * 0.142 + len(re.findall(r"[，。；：？！]", text)) * 0.15)
+    if lang == "en":
+        return max(1.0, len(text) * 0.088)
+    return max(1.0, len(re.sub(r"[^\w]", "", text)) * (0.215 if lang == "ja" else 0.142) + len(re.findall(r"[，。；：？！]", text)) * 0.15)

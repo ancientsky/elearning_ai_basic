@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>模組 1：選題與基準：先決定什麼值得做 | 疾管署 AI 應用中階班</title>
+    <title>Module 1: Scoping and baselines | Taiwan CDC AI in Practice: Intermediate Course</title>
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/lab.css">
 </head>
@@ -14,17 +14,17 @@
                 <div class="logo">
                     <div class="logo-icon">AI</div>
                     <div>
-                        <h1>AI 應用中階班</h1>
-                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                        <h1>AI in Practice: Intermediate Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 2 Intermediate</span>
                     </div>
                 </div>
                 <button class="mobile-menu-btn">☰</button>
                 <nav>
                     <ul>
-                        <li><a href="../index.html">基礎班</a></li>
-                        <li><a href="index.html" class="active">中階班</a></li>
-                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
-                        <li><a href="../resources/links.html">學習資源</a></li>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="index.html" class="active">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
                     </ul>
                 </nav>
             </div>
@@ -32,10 +32,10 @@
 
         <section class="chapter-head">
             <div class="container">
-                <p class="when">中階班模組 1　第 1 週　2027/5/3 至 5/7</p>
-                <h2>選題與基準：先決定什麼值得做</h2>
-                <p>你帶了一年 AI 工具，組長要你把經驗變成團隊的流程。八週試辦，第一週決定做什麼，以及怎樣才算成功。</p>
-                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+                <p class="when">Intermediate Module 1 · Week 1 · May 3 to May 7, 2027</p>
+                <h2>Scoping and baselines: first decide what is worth doing</h2>
+                <p>You have used AI tools for a year, and the chief wants you to turn that experience into a team workflow. In an eight-week pilot, week one decides what to do and what counts as success.</p>
+                <p class="drill-note">This is an exercise. All counties, units, people, and figures are fictional.</p>
             </div>
         </section>
 
@@ -43,149 +43,149 @@
             <div class="container">
                 <div class="module-layout" data-module="mid1">
                     <aside class="module-sidebar">
-                        <nav class="module-nav" aria-label="單元導覽">
-                            <h4>單元導覽</h4>
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
                             <ul class="module-nav-list">
                             <li class="module-nav-item">
-                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>挑選題目</a>
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Picking the topic</a>
                             </li>
                             <li class="module-nav-item">
-                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>量基準</a>
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Measuring the baseline</a>
                             </li>
                             <li class="module-nav-item">
-                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>成功與停止條件</a>
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Success and stop conditions</a>
                             </li>
                             <li class="module-nav-item">
-                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
                             </li>
                             </ul>
                         </nav>
                     </aside>
 
                     <div class="module-content">
-                    <!-- 單元 1.1 -->
+                    <!-- Unit 1.1 -->
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
-    <video controls preload="none" playsinline poster="../../video/output/en/mid1.jpg" src="../../video/output/en/mid1.mp4" aria-label="中階班模組 1 行前簡報影片"></video>
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/mid1.jpg" src="../../video/output/en/mid1.mp4" aria-label="Intermediate Module 1 briefing video"></video>
     <div class="briefing-more">
-        <a href="../../slides/output/en/mid1.pdf" target="_blank" rel="noopener">投影片 PDF</a>
-        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+        <a href="../../slides/output/en/mid1.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
     </div>
 </figure>
-<h3>挑選題目：八個提案，只能做幾個</h3>
-<p>基礎班處理的是「這一份產出能不能用」。中階班處理的是「每週六十份、由不同人經手，能不能持續可靠」。你是試辦負責人，手上有一位資訊窗口、兩位承辦同仁和八週。</p>
-<p>第一個決定影響最大。題目選錯，後面做得再好也說不出成效。</p>
+<h3>Picking the topic: eight proposals, only a few can be done</h3>
+<p>The Foundation course asked whether one piece of output can be used. The Intermediate course asks whether sixty a week, handled by different people, stay reliable. You are the pilot lead, with one IT contact, two case officers, and eight weeks.</p>
+<p>The first decision matters most. With the wrong topic, no amount of good work later will show a benefit.</p>
 
 <section class="lab" data-lab="portfolio" data-case="mid-portfolio"></section>
 
-<h4>四個問題，決定適不適合試辦</h4>
+<h4>Four questions that decide whether a task suits a pilot</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>問題</th><th>適合</th><th>先不要</th></tr></thead>
+<thead><tr><th>Question</th><th>Suitable</th><th>Not yet</th></tr></thead>
 <tbody>
-<tr><td>多久做一次？</td><td>每天或每週都有</td><td>一年一次，試辦期間碰不到</td></tr>
-<tr><td>有答案可以比嗎？</td><td>留有舊資料與人工整理的結果</td><td>對錯要等很久，或每個人看法不同</td></tr>
-<tr><td>出錯時誰會看到？</td><td>下一個經手的人對照原件就知道</td><td>直接送到民眾手上，或沒有人再打開</td></tr>
-<tr><td>來得及改嗎？</td><td>內部草稿、彙整表</td><td>已結案、已寄出、已公布</td></tr>
+<tr><td>How often is it done?</td><td>Daily or weekly</td><td>Once a year, never during the pilot</td></tr>
+<tr><td>Is there an answer to compare with?</td><td>Old data and hand-compiled results are on file</td><td>Takes long to know, or people disagree</td></tr>
+<tr><td>Who sees an error?</td><td>The next person can tell from the original</td><td>Goes straight to the public, or is never reopened</td></tr>
+<tr><td>Is there time to fix it?</td><td>Internal drafts, summary tables</td><td>Closed, sent, or published</td></tr>
 </tbody></table></div>
-<p>規則固定的工作值得自動化，但不一定要用 AI。能寫成程式規則的，用程式做，結果每次相同。</p>
+<p>Work with fixed rules is worth automating, but not necessarily with AI. If the rules can be written as code, use code and get the same result every time.</p>
                         </div>
                     </div>
 
-                    <!-- 單元 1.2 -->
+                    <!-- Unit 1.2 -->
                     <div class="unit-container" data-unit-index="1">
                         <div class="content-section">
-<h3>量基準：沒有「之前」，就沒有「改善」</h3>
-<p>你選了縣市群聚通報彙整。目前兩位同仁每週各花大約六小時，把 60 件格式不一的來件整理成一張表。這是大家的說法。實際上是多少，要量了才知道。</p>
+<h3>Measuring the baseline: without a “before,” there is no “improvement”</h3>
+<p>You chose compiling county cluster reports. Two colleagues now each spend about six hours a week turning 60 reports in varying formats into one table. That is what people say. To know the real figure, you have to measure.</p>
 
 <section class="lab" data-lab="calibrate" data-case="mid-baseline"></section>
 
-<h4>這次試辦量到的基準</h4>
+<h4>Baseline measured for this pilot</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>量測方式</th><th>結果</th></tr></thead>
+<thead><tr><th>Item</th><th>Method</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>人工時間</td><td>兩位同仁連續記錄一週</td><td>12 小時／週（60 件，每件約 12 分鐘）</td></tr>
-<tr><td>錯誤率</td><td>隨機抽 50 件舊資料，由第三人重新核對</td><td>4%（2 件）</td></tr>
-<tr><td>該追查而漏掉的</td><td>回顧去年一整年</td><td>3 件，平均晚 5 天發現</td></tr>
+<tr><td>Manual time</td><td>Both colleagues log one full week</td><td>12 hours a week (60 reports, about 12 minutes each)</td></tr>
+<tr><td>Error rate</td><td>A third person rechecks 50 random old records</td><td>4% (2 records)</td></tr>
+<tr><td>Missed follow-ups</td><td>Review of all of last year</td><td>3 events, found 5 days late on average</td></tr>
 </tbody></table></div>
-<p>人工也會錯。這個數字很重要：它讓你在 AI 出錯時能公平比較，也避免訂出人自己都做不到的標準。</p>
+<p>Manual work makes errors too. This figure matters: it lets you compare fairly when the AI errs, and keeps you from setting a standard that people cannot meet either.</p>
                         </div>
                     </div>
 
-                    <!-- 單元 1.3 -->
+                    <!-- Unit 1.3 -->
                     <div class="unit-container" data-unit-index="2">
                         <div class="content-section">
-<h3>成功與停止條件：先寫下來，再開始</h3>
-<p>條件要在看到成果之前訂好。八週後，每個人都會有理由希望它繼續。</p>
+<h3>Success and stop conditions: write them down, then start</h3>
+<p>Set the conditions before you see any results. After eight weeks, everyone will have a reason to want it to continue.</p>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>條件</th><th>誰來看</th></tr></thead>
+<thead><tr><th></th><th>Condition</th><th>Who checks</th></tr></thead>
 <tbody>
-<tr><td><strong>成功</strong></td><td>每週人工時間降到 8 小時以下，含覆核與維護</td><td>試辦負責人，每週五</td></tr>
-<tr><td><strong>成功</strong></td><td>欄位錯誤率不高於 4%</td><td>由未參與的同仁抽查</td></tr>
-<tr><td><strong>停止</strong></td><td>該追查的事件漏掉一件，而且沒有被任何防線攔下</td><td>當天暫停並檢討</td></tr>
-<tr><td><strong>停止</strong></td><td>個資寄錯或外流</td><td>停用相關功能，通報資安與個資窗口</td></tr>
-<tr><td><strong>停止</strong></td><td>連續兩週沒有省下時間</td><td>回報組長，討論是否結束</td></tr>
+<tr><td><strong>Success</strong></td><td>Weekly manual time falls to 8 hours or less, including review and maintenance</td><td>Pilot lead, every Friday</td></tr>
+<tr><td><strong>Success</strong></td><td>Field error rate no higher than 4%</td><td>Spot check by a colleague not involved</td></tr>
+<tr><td><strong>Stop</strong></td><td>One event needing follow-up is missed and no safeguard catches it</td><td>Pause that day and review</td></tr>
+<tr><td><strong>Stop</strong></td><td>Personal data is misdirected or leaked</td><td>Disable the function, notify the security and privacy contacts</td></tr>
+<tr><td><strong>Stop</strong></td><td>No time saved for two weeks running</td><td>Report to the chief, discuss ending</td></tr>
 </tbody></table></div>
-<h4>兩個可以直接用的模板</h4>
+<h4>Two templates you can use as they are</h4>
 <div class="recipe-grid">
 <div class="recipe-card">
-    <div class="recipe-header"><span class="recipe-title">試辦題目評估</span></div>
+    <div class="recipe-header"><span class="recipe-title">Assessing pilot topics</span></div>
     <div class="recipe-body">
-        <div class="recipe-tags"><span class="recipe-tag">選題</span><span class="recipe-tag">比較</span></div>
-        <div class="recipe-content" id="mid1-pick">我們單位有以下幾項工作想用 AI 協助，請幫我比較哪些適合在八週內試辦。
+        <div class="recipe-tags"><span class="recipe-tag">Scoping</span><span class="recipe-tag">Comparison</span></div>
+        <div class="recipe-content" id="mid1-pick">Our unit would like AI help with the tasks below. Compare which are suitable for an eight-week pilot.
 
-【工作清單】
-[逐項列出：工作內容、多久做一次、目前花多少時間、錯了會怎樣]
+[Task list]
+[For each: what the work is, how often, time it takes now, what happens if it goes wrong]
 
-請做成表格，每項工作評估：
-1. 八週內會發生幾次，夠不夠累積證據
-2. 有沒有舊資料與正確結果可以比對
-3. 出錯時誰會發現，來不來得及修正
-4. 是否用一般程式或試算表就能解決
+Present a table that assesses each task on:
+1. How many times it will occur in eight weeks, and whether that gives enough evidence
+2. Whether old data and correct results exist for comparison
+3. Who would notice an error, and whether there is time to fix it
+4. Whether ordinary code or a spreadsheet would solve it
 
-資訊不足的地方寫「待確認」，並列出我該去問誰。
-最後只推薦一到兩項，說明理由，也說明沒有推薦的那幾項為什麼。</div>
+Where information is missing, write "to be confirmed" and list whom I should ask.
+Finally, recommend only one or two tasks with reasons, and explain why the others are not recommended.</div>
     </div>
-    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid1-pick">複製</button></div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid1-pick">Copy</button></div>
 </div>
 <div class="recipe-card">
-    <div class="recipe-header"><span class="recipe-title">基準紀錄表</span></div>
+    <div class="recipe-header"><span class="recipe-title">Baseline log sheet</span></div>
     <div class="recipe-body">
-        <div class="recipe-tags"><span class="recipe-tag">量測</span><span class="recipe-tag">一週</span></div>
-        <div class="recipe-content" id="mid1-base">請設計一張讓同仁記錄一週工作時間的簡單表格。
+        <div class="recipe-tags"><span class="recipe-tag">Measurement</span><span class="recipe-tag">One week</span></div>
+        <div class="recipe-content" id="mid1-base">Design a simple form for colleagues to log their working time for one week.
 
-【工作】[例如：縣市群聚通報彙整]
-【步驟】[收件、讀取內容、打電話補資料、填表、核對]
+[Task] [for example: compiling county cluster reports]
+[Steps] [receiving, reading, phoning for missing information, filling in the table, checking]
 
-要求：
-- 每處理一件只需要 15 秒填寫
-- 把「等待」和「實際動手」分開
-- 有一欄記錄「這件為什麼特別久」
-- 最後附上一週後要計算的三個數字，以及計算方式
+Requirements:
+- No more than 15 seconds to fill in per report
+- Keep "waiting" separate from "hands-on work"
+- One column for "why this one took unusually long"
+- At the end, give the three numbers to calculate after the week and how to calculate them
 
-不要設計成績效考核的樣子，填表說明請寫清楚資料只用來評估流程。</div>
+Do not make it look like a performance appraisal. State clearly in the instructions that the data is used only to assess the workflow.</div>
     </div>
-    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid1-base">複製</button></div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid1-base">Copy</button></div>
 </div>
 </div>
                         </div>
                     </div>
 
-                    <!-- 單元 1.4 -->
+                    <!-- Unit 1.4 -->
                     <div class="unit-container" data-unit-index="3">
                         <div class="content-section">
-<h3>章節驗收</h3>
+<h3>Module check</h3>
 <section class="lab" data-lab="check" data-case="mid1-check"></section>
 
-<p>題目、基準和條件都寫好了，組長簽了名。下週開始把文件交給系統讀。</p>
+<p>The topic, baseline, and conditions are written down, and the chief has signed. Next week the system starts reading the documents.</p>
                         </div>
                     </div>
 
                         <div class="nav-buttons">
-                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
-                            <button class="btn btn-primary next-unit">完成，下一單元</button>
-                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">進入模組 2</a>
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">Go to Module 2</a>
                         </div>
                     </div>
                 </div>
@@ -194,7 +194,7 @@
 
         <footer>
             <div class="container">
-                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+                <p>Self-study platform for AI in Practice: Intermediate Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
             </div>
         </footer>
     </div>

@@ -27,7 +27,7 @@ const FPS = 25;
         for (let i = 0; i < T.scenes.length; i++) {
             const s = T.scenes[i];
             await p.evaluate(t => seek(t), s.end - 0.05);
-            await shot(`${mod}-s${String(i).padStart(2, '0')}.jpg`);
+            await shot(`${mod.replace('/', '-')}-s${String(i).padStart(2, '0')}.jpg`);
         }
         console.log(bad.length ? '版面問題：\n' + bad.map(x => '  ' + JSON.stringify(x)).join('\n') : '版面檢查通過');
         return b.close();
