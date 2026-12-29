@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール1：生成AIを知る：能力、誤り、限界 | 台湾CDC AI活用 基礎コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 基礎コース</h1>
+                        <span class="logo-subtitle">台湾CDC 1年目 基礎コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">モジュール1　10/19（月）午後</p>
+                <h2>生成AIを知る：能力、誤り、限界</h2>
+                <p>処理することは3つです。手元のツールに何ができるのかを把握する、問題のある報道発表を止める、聞き取り記録をAIに渡せる状態にする。</p>
+                <p class="drill-note">演習シナリオです。青嶼県および登場する人物、組織、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module1">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>3年間で何が変わったか</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>答えはどう作られるか</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>報道発表の確認</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>データの境界線</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/module1.jpg" src="../../video/output/ja/module1.mp4" aria-label="モジュール1 事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/module1.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>3年間で何が変わったか</h3>
+<p>AIの印象が、2023年に初めて試したときのまま止まっている人は少なくありません。よく聞く言い方と、現在の状況を並べます。</p>
+<div class="then-now">
+    <div><s>AIの知識には締め切り日があり、最近のことは知らない</s><p>主流のツールの多くは、自分でウェブ検索をします。締め切り日は今もありますが、調べに行くようになった点が違います。確認すべきは、<strong>今回実際に調べたか</strong>、そして何を参照したかです。</p></div>
+    <div><s>AIは計算ができない</s><p>数字を直接読んで見積もると今も間違えますが、多くのツールはプログラムを書いて実行できます。コードを出させれば検算できます。</p></div>
+    <div><s>AIは文字しか扱えない</s><p>今は写真、スキャン画像、図表、録音、動画を読め、そうしたものを作ることもできます。裏を返せば、写真や声はもう本人の証拠になりません。</p></div>
+    <div><s>一度に数ページしか処理できない</s><p>数百ページの文書を入れられます。ただし、入ることと丁寧に読むことは別で、内容が多いほど細部を落とす可能性は高くなります。</p></div>
+    <div><s>答えるだけで、手は動かさない</s><p>エージェントはメールを読み、ファイルを直し、フォームに入力し、メールを送れます。誤りの結果は「間違った文章」から「間違って実行された操作」に変わります。</p></div>
+    <div><s>新しいモデルはハルシネーションを起こさない</s><p>割合は確かに下がりましたが、なくなってはいません。しかも誤りはより本物らしくなり、感覚で気づくのは難しくなっています。</p></div>
+</div>
+
+<h4>推論するモデル</h4>
+<p>現在の主流モデルの多くは推論の機能を備えています。答える前に時間をかけて問題を分解し、試し、点検します。複数の手順が必要な問題では明らかに正確になり、その分遅くなります。短いメールを書くのには要りませんが、制約が10個ある勤務表を組むときには大いに役立ちます。</p>
+<p>注意したいのは、表示される「思考過程」も生成された文章だということです。答えが出た本当の理由とは限らないため、判断の根拠にはできません。</p>
+
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>答えはどう作られるか</h3>
+<p>言語モデルは「次に何が来る可能性が最も高いか」に基づいて、短い文字列を少しずつ出力します。事実を調べてから書いているのではありません。たいていは最も可能性の高い言い方が正しいので、とても役に立ちます。しかしデータがないときも、最も答えらしく見えるものを出してきます。</p>
+
+<section class="lab" data-lab="tokens" data-case="tokens"></section>
+
+<h4>なぜ「わかりません」と言わないのか</h4>
+<p>OpenAIが2025年9月に発表した研究は、一般的な訓練と評価の方法が推測を後押ししていると指摘しています。推測が当たれば点が入り、知らないと認めれば0点です。そのためモデルは、確信がなくても答えを出すことを学びます。<a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">研究の解説</a></p>
+<p>このことは、実務で2つの形で役立ちます。</p>
+<ul>
+    <li>「わからなければ、わからないと書く」とはっきり指示すると、認めやすくなります。モジュール2で練習します。</li>
+    <li>珍しい事柄や細かすぎる情報ほど疑ってください。たとえば条番号、文書番号、日付、ページ番号、電話番号です。</li>
+</ul>
+
+<h4>実際に起きたこと</h4>
+<p>2025年10月、デロイトのオーストラリア法人は、オーストラリア政府向けの44万豪ドルの報告書について、代金の一部を返すことに同意しました。237ページの報告書には、実在しない学術文献と、捏造された裁判官の発言が引用されていました。気づいたのは委託した省庁ではなく、大学の研究者でした。作成過程で生成AIを使ったことは、修正版で初めて説明されました。<a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/" target="_blank" rel="noopener">関連報道</a></p>
+<p>この報告書は、専門家チーム、社内審査、発注機関の検収を通っていました。どの段階でも、前の段階が確認したと思っていました。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>確認：すべての文に出どころがあるか</h3>
+<p>午後5時20分、報道発表の案があなたの机に届きました。</p>
+
+<section class="lab" data-lab="hunt" data-case="press"></section>
+
+<h4>持ち帰る方法：人を傷つける誤りから調べる</h4>
+<p>時間がないときは、最初の一字から最後まで順に読まないでください。誤った場合の影響が大きい順に調べます。</p>
+<ol>
+    <li><strong>名指しや責任の所在を述べる文。</strong>何が感染源か、誰に責任があるか。誤れば、抗議する人が現れます。</li>
+    <li><strong>住民に行動を求める指示。</strong>消毒の方法、自宅待機の日数、受診の目安。</li>
+    <li><strong>数字とその単位。</strong>分子、分母、集計の時点、「有症状」か「確定」か。</li>
+    <li><strong>根拠。</strong>条文、文書番号、文献。原本のあるシステムで確かめて、初めて確認したことになります。</li>
+    <li>言い回しと誤字は最後です。</li>
+</ol>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>データの境界線：渡してよいもの、いけないもの</h3>
+<p>18時05分。聞き取り記録の整理をAIに手伝わせたいと考えています。手元にあるのは症例17の記録です。</p>
+
+<section class="lab" data-lab="redact" data-case="redact"></section>
+
+<h4>知っておくべき規定</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>根拠</th><th>あなたに関係する内容</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2" target="_blank" rel="noopener">行政院及び所属機関（構）における生成AI利用の参考指針</a><br>2023年</td><td>秘密文書は担当者が自ら作成し、生成AIを使ってはならない。秘密とすべき情報、個人に関する情報、公開の同意を得ていない情報は提供してはならない。成果物は担当者が最終判断し、未確認の内容を公務の意思決定の唯一の根拠にしてはならない。利用時には適切に開示する。</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">人工智慧基本法（AI基本法）</a><br>2026年1月14日公布・施行</td><td>第4条で、人間の自律、プライバシー保護とデータガバナンス、透明性と説明可能性、説明責任を含む7つの原則を掲げる。第19条は、政府がAIを利用する際にリスク評価を行い、対応策を計画し、利用規範または内部統制の仕組みを定めることを求めている。</td></tr>
+<tr><td><a href="https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR" target="_blank" rel="noopener">AIリスク分類の枠組み</a><br>数位発展部、2026年7月</td><td>リスクを3つの大分類と20の小分類に整理し、状況の洗い出し、特定、評価、対応の4段階で管理することを推奨している。衛生福利部は最初に取り組む省庁の1つ。</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">個人資料保護法</a></td><td>病歴、医療、遺伝子、性生活、健康診断、犯罪前科は特別な種類の個人情報にあたり（第6条）、原則として収集、処理、利用ができない。例外には法定の要件を満たす必要がある。防疫業務で扱う情報のほとんどがこの範囲に入る。</td></tr>
+<tr><td><a href="https://moda.gov.tw/digital-affairs/digital-service/ai-resource/18248" target="_blank" rel="noopener">公的部門向けAI活用の参考手引き</a><br>2026年2月改訂</td><td>機関がAIの事業を導入するときの進め方を示す。システムの計画や外部委託を担当する職員に参考になる。</td></tr>
+</tbody></table></div>
+
+<p>以上は要点のまとめです。実際の適用は、法令の原文と署内規定に従ってください。</p>
+
+<h4>送信する前の3つの問い</h4>
+<ol>
+    <li><strong>この仕事にこの項目は必要か。</strong>不要なら削除します。機微かどうかを議論するまでもありません。</li>
+    <li><strong>本人の同僚が見たら、誰だかわかるか。</strong>わかるなら、まだ個人情報です。</li>
+    <li><strong>このツールには、この区分のデータを入れてよいか。</strong>答えがわからないときの答えは「いけない」です。</li>
+</ol>
+<div class="alert alert-danger">
+    <strong>誤ってデータを入れてしまったら</strong>
+    <p>まず報告し、それから対処します。日時、ツール名、内容の記録を残し、署内の手順に従って情報セキュリティと個人情報の窓口に連絡してください。会話をすぐに削除すると、機関が影響を評価する機会を失います。</p>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="check1"></section>
+
+<p>1日目が終わりました。明日の朝は、23校があなたからの通知を待っています。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">モジュール2へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 基礎コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m1.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>

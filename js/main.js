@@ -1,8 +1,23 @@
 /**
- * 疾管署 AI 應用基礎班 — 核心功能
- * 進度、單元導覽、分頁、複製、檢核表、證書資格。
- * 情境模擬元件在 js/lab.js，各章劇情資料在 js/cases/*.js。
+ * 疾管署 AI 應用課程 — 核心功能
+ * 語言、進度、單元導覽、分頁、複製、檢核表、證書資格。
+ * 情境模擬元件在 js/lab.js 與 js/lab-mid.js，各章劇情資料在 js/cases/*.js。
  */
+
+// ==================== Language ====================
+// 繁體中文是原稿，放在網站根目錄；英文與日文是同樣結構的 en/、ja/ 目錄。
+// 介面字串以中文原文當鍵，譯文在 js/ui/en.js、js/ui/ja.js。
+const LANGS = { zh: '繁體中文', en: 'English', ja: '日本語' };
+const LANG = { en: 'en', ja: 'ja' }[document.documentElement.lang.slice(0, 2)] || 'zh';
+const ROOT = document.currentScript.src.replace(/js\/main\.js.*$/, '');
+const BASE = ROOT + (LANG === 'zh' ? '' : LANG + '/');
+
+/** 取得目前語言的字串。{名稱} 會換成 vars 裡的值 */
+function T(text, vars) {
+    // 同一個詞在不同地方譯法不同時，鍵的結尾加（註記），中文顯示時拿掉
+    const out = (window.UI || {})[text] || text.replace(/（證書）$/, '');
+    return vars ? out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : out;
+}
 
 // ==================== Course Structure ====================
 // 單元數變動時只需要改這裡（首頁進度依此計算）
@@ -12,18 +27,42 @@ const MODULES = {
     module2: { title: '交辦的技術', units: 5 },
     module3: { title: '文書處理', units: 5 },
     module4: { title: '資料與證據', units: 5 },
-    module5: { title: '代理人時代', units: 5 }
+    module5: { title: '代理人時代', units: 5 },
+    mid1: { title: '選題與基準', units: 4 },
+    mid2: { title: '脈絡與知識庫', units: 4 },
+    mid3: { title: '測試與評估', units: 4 },
+    mid4: { title: '流程與自動化', units: 4 },
+    mid5: { title: '多語與對外服務', units: 4 },
+    mid6: { title: '治理與決策', units: 5 }
 };
+
+const COURSES = {
+    basic: {
+        ids: ['module0', 'module1', 'module2', 'module3', 'module4', 'module5'],
+        dir: 'modules/', exam: 'cdc_exam_best', cert: 'certificate.html', start: '開始值勤'
+    },
+    mid: {
+        ids: ['mid1', 'mid2', 'mid3', 'mid4', 'mid5', 'mid6'],
+        dir: 'intermediate/', exam: 'cdc_exam_mid', cert: 'certificate.html?course=mid', start: '開始試辦'
+    }
+};
+const courseOf = id => (id.startsWith('mid') ? 'mid' : 'basic');
+const pageCourse = () => document.body.dataset.course || 'basic';
+const moduleUrl = id => BASE + COURSES[courseOf(id)].dir + 'module' + id.slice(-1) + '.html';
 
 const STORAGE_KEYS = {
     PROGRESS: 'cdc_learning_progress',
     QUIZ_RESULTS: 'cdc_quiz_results',   // 第一版結業測驗紀錄，仍承認其成績
     CHECKLIST: 'cdc_checklist',
     LAB_RESULTS: 'cdc_lab_results',     // 情境演練結果
-    EXAM: 'cdc_exam_best',              // 結業評量最佳成績
+    EXAM: 'cdc_exam_best',              // 基礎班結業評量最佳成績
+    EXAM_MID: 'cdc_exam_mid',           // 中階班結業評量最佳成績
     PLAN: 'cdc_ai_plan',                // 學員自訂的工作流程
-    BRIEF: 'cdc_brief_draft'            // 模組 2 實作的草稿
+    MID_PLAN: 'cdc_mid_plan',           // 中階班的試辦提案
+    BRIEF: 'cdc_brief_draft'            // 基礎班模組 2 實作的草稿
 };
+// 進度、成績與演練結果三種語言共用；學員自己寫的文字各語言分開存
+const textKey = key => (LANG === 'zh' ? key : key + '_' + LANG);
 
 const APP_STATE = { progress: {}, currentModule: null, currentUnit: 0 };
 
@@ -48,6 +87,7 @@ function writeStore(key, value) {
 // ==================== Initialization ====================
 document.addEventListener('DOMContentLoaded', () => {
     loadProgress();
+    initLanguageSwitch();
     initMobileMenu();
     initTabs();
     initRecipeSearch();
@@ -96,8 +136,8 @@ function getModuleProgress(moduleId) {
     return Math.round((completedUnitCount(moduleId) / MODULES[moduleId].units) * 100);
 }
 
-function getOverallProgress() {
-    const ids = Object.keys(MODULES);
+function getOverallProgress(course) {
+    const ids = COURSES[course || 'basic'].ids;
     return Math.round(ids.reduce((sum, id) => sum + getModuleProgress(id), 0) / ids.length);
 }
 
@@ -108,23 +148,25 @@ function updateProgressDisplay() {
         const fill = card.querySelector('.progress-fill');
         const text = card.querySelector('.progress-text');
         if (fill) fill.style.width = pct + '%';
-        if (text) text.textContent = pct === 100 ? '已完成' : pct === 0 ? '尚未開始' : `完成 ${pct}%`;
+        if (text) text.textContent = pct === 100 ? T('已完成') : pct === 0 ? T('尚未開始') : T('完成 {pct}%', { pct });
         card.classList.toggle('completed', pct === 100);
     });
 
-    const overall = document.querySelector('[data-overall]');
-    if (overall) overall.textContent = getOverallProgress() + '%';
+    document.querySelectorAll('[data-overall]').forEach(el => {
+        el.textContent = getOverallProgress(el.dataset.overall || pageCourse()) + '%';
+    });
 
     const resume = document.querySelector('[data-resume]');
     if (resume) {
-        const next = Object.keys(MODULES).find(id => getModuleProgress(id) < 100);
-        const started = getOverallProgress() > 0;
+        const course = COURSES[pageCourse()];
+        const next = course.ids.find(id => getModuleProgress(id) < 100);
+        const started = getOverallProgress(pageCourse()) > 0;
         if (!next) {
-            resume.href = 'certificate.html';
-            resume.textContent = '領取結業證書';
+            resume.href = BASE + course.cert;
+            resume.textContent = T('領取結業證書');
         } else {
-            resume.href = `modules/${next}.html`;
-            resume.textContent = started ? `繼續：模組 ${next.slice(-1)} ${MODULES[next].title}` : '開始值勤';
+            resume.href = moduleUrl(next);
+            resume.textContent = started ? T('繼續：模組 {n} {title}', { n: next.slice(-1), title: T(MODULES[next].title) }) : T(course.start);
         }
     }
 
@@ -136,12 +178,34 @@ function updateProgressDisplay() {
     }
 }
 
+// ==================== Language Switch ====================
+/** 在頁首加上語言切換，連到同一頁、同一單元的其他語言版本 */
+function initLanguageSwitch() {
+    const head = document.querySelector('.header-content');
+    if (!head) return;
+    const box = document.createElement('div');
+    box.className = 'lang-switch';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Language');
+    const page = location.href.split('#')[0].slice(BASE.length);
+    Object.entries(LANGS).forEach(([code, name]) => {
+        const a = document.createElement('a');
+        a.href = ROOT + (code === 'zh' ? '' : code + '/') + page;
+        a.textContent = name;
+        a.lang = code === 'zh' ? 'zh-TW' : code;
+        if (code === LANG) a.setAttribute('aria-current', 'true');
+        a.addEventListener('click', () => { a.href = a.href.split('#')[0] + location.hash; });
+        box.append(a);
+    });
+    head.insertBefore(box, head.querySelector('.mobile-menu-btn'));
+}
+
 // ==================== Mobile Menu ====================
 function initMobileMenu() {
     const btn = document.querySelector('.mobile-menu-btn');
     const nav = document.querySelector('header nav');
     if (!btn || !nav) return;
-    btn.setAttribute('aria-label', '開啟選單');
+    btn.setAttribute('aria-label', T('開啟選單'));
     btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', () => {
         btn.setAttribute('aria-expanded', String(nav.classList.toggle('show')));
@@ -186,7 +250,7 @@ function initRecipeSearch() {
             p.el.classList.toggle('active', words.length ? hits > 0 : p.el.id === active);
         });
         tabs.hidden = words.length > 0;
-        status.textContent = !words.length ? '' : total ? `找到 ${total} 個模板` : '沒有符合的模板，換個關鍵字試試';
+        status.textContent = !words.length ? '' : total ? T('找到 {n} 個模板', { n: total }) : T('沒有符合的模板，換個關鍵字試試');
     };
     input.addEventListener('input', run);
 }
@@ -258,7 +322,7 @@ function initCopyButtons() {
             const target = document.getElementById(btn.dataset.copyTarget);
             if (!target) return;
             await copyText(target.textContent.trim());
-            btn.textContent = '已複製';
+            btn.textContent = T('已複製');
             btn.classList.add('copied');
             setTimeout(() => {
                 btn.textContent = label;
@@ -388,13 +452,24 @@ function renderRecord() {
     const grid = document.querySelector('.record-grid');
     if (!grid) return;
     const skills = {
-        verify: ['查核判讀', '看出錯誤、追到來源'],
-        data: ['資料界線', '什麼能放進去，放到什麼程度'],
-        brief: ['交辦設計', '讓 AI 不需要猜'],
-        govern: ['授權與責任', '決定它能走到哪一步']
-    };
-    const results = Object.values(getLabResults()).filter(r => r.max > 0);
-    Object.entries(skills).forEach(([key, [name, desc]]) => {
+        basic: {
+            verify: ['查核判讀', '看出錯誤、追到來源'],
+            data: ['資料界線', '什麼能放進去，放到什麼程度'],
+            brief: ['交辦設計', '讓 AI 不需要猜'],
+            govern: ['授權與責任', '決定它能走到哪一步']
+        },
+        mid: {
+            scope: ['選題與基準', '挑對工作、量得出改善'],
+            build: ['知識與流程', '讓系統拿到對的資料、停在對的地方'],
+            eval: ['測試與監測', '在別人發現之前先發現'],
+            govern: ['治理與應變', '出事時知道誰做什麼']
+        }
+    }[pageCourse()];
+    // 中階班的演練代號以 mid- 開頭
+    const results = Object.entries(getLabResults())
+        .filter(([id, r]) => r.max > 0 && (id.startsWith('mid-') ? 'mid' : 'basic') === pageCourse()).map(([, r]) => r);
+    Object.entries(skills).forEach(([key, words]) => {
+        const [name, desc] = words.map(w => T(w));
         const mine = results.filter(r => r.skill === key);
         const got = mine.reduce((sum, r) => sum + r.score, 0);
         const max = mine.reduce((sum, r) => sum + r.max, 0);
@@ -404,23 +479,28 @@ function renderRecord() {
         title.textContent = name;
         const big = document.createElement('div');
         big.className = 'big' + (mine.length ? '' : ' none');
-        big.textContent = mine.length ? Math.round(got / max * 100) + '%' : '未演練';
+        big.textContent = mine.length ? Math.round(got / max * 100) + '%' : T('未演練');
         const note = document.createElement('p');
-        note.textContent = mine.length ? `${desc}。已完成 ${mine.length} 項演練。` : desc + '。';
+        note.textContent = mine.length ? T('{desc}。已完成 {n} 項演練。', { desc, n: mine.length }) : T('{desc}。', { desc });
         item.append(title, big, note);
         grid.append(item);
     });
 }
 
 // ==================== Certificate ====================
-function saveExamScore(correct, total) {
-    const best = readStore(STORAGE_KEYS.EXAM, null);
+function saveExamScore(correct, total, course) {
+    const key = COURSES[course || 'basic'].exam;
+    const best = readStore(key, null);
     if (!best || correct / total > best.correct / best.total) {
-        writeStore(STORAGE_KEYS.EXAM, { correct, total, at: Date.now() });
+        writeStore(key, { correct, total, at: Date.now() });
     }
 }
 
-function getFinalExamScore() {
+function getFinalExamScore(course) {
+    if (course === 'mid') {
+        const best = readStore(STORAGE_KEYS.EXAM_MID, { correct: 0, total: 10 });
+        return { correct: best.correct, total: best.total, percentage: Math.round((best.correct / best.total) * 100) };
+    }
     const legacy = readStore(STORAGE_KEYS.QUIZ_RESULTS, {}).module5 || {};
     let correct = 0;
     for (let i = 1; i <= 10; i++) if (legacy['final-' + i] === true) correct++;
@@ -435,15 +515,17 @@ function getFinalExamScore() {
     return { correct, total, percentage: Math.round((correct / total) * 100) };
 }
 
-function isCertificateEligible() {
-    const examScore = getFinalExamScore();
+function isCertificateEligible(course) {
+    const ids = COURSES[course || 'basic'].ids;
+    const last = ids[ids.length - 1];
+    const examScore = getFinalExamScore(course);
     const examPassed = examScore.percentage >= 80;
-    if (examPassed && !APP_STATE.progress.module5.completed) {
-        APP_STATE.progress.module5.completed = true;
+    if (examPassed && !APP_STATE.progress[last].completed) {
+        APP_STATE.progress[last].completed = true;
         saveProgress();
     }
-    const modules = Object.keys(MODULES).map(id => ({
-        id, title: MODULES[id].title, completed: APP_STATE.progress[id].completed
+    const modules = ids.map(id => ({
+        id, title: T(MODULES[id].title), completed: APP_STATE.progress[id].completed
     }));
     const allModulesCompleted = modules.every(m => m.completed);
     return {
@@ -452,7 +534,7 @@ function isCertificateEligible() {
     };
 }
 
-function generateCertificateId(name, dateStr, score) {
+function generateCertificateId(name, dateStr, score, course) {
     const str = name + dateStr + score; // 組合方式不可更動，否則已核發的證書編號會對不上
     let h1 = 5381, h2 = 52711;
     for (let i = 0; i < str.length; i++) {
@@ -461,20 +543,23 @@ function generateCertificateId(name, dateStr, score) {
         h2 = ((h2 << 5) + h2 + c) | 0;
     }
     const hex = n => Math.abs(n).toString(16).toUpperCase().padStart(8, '0').slice(-4);
-    return 'TW-CDC-OASIS-' + dateStr.replace(/[/-]/g, '') + '-' + hex(h1) + hex(h2);
+    return (course === 'mid' ? 'TW-CDC-OASIS-M-' : 'TW-CDC-OASIS-') + dateStr.replace(/[/-]/g, '') + '-' + hex(h1) + hex(h2);
 }
 
 function resetProgress() {
-    if (confirm('確定要清除這台電腦上的所有學習紀錄嗎？清除後無法復原。')) {
-        Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+    if (confirm(T('確定要清除這台電腦上的所有學習紀錄嗎？清除後無法復原。'))) {
+        Object.values(STORAGE_KEYS).forEach(k => ['', '_en', '_ja'].forEach(x => localStorage.removeItem(k + x)));
         location.reload();
     }
 }
 
 // ==================== Public API ====================
 window.CDC_Learning = {
+    LANG,
+    T,
     MODULES,
     STORAGE_KEYS,
+    textKey,
     readStore,
     writeStore,
     copyText,

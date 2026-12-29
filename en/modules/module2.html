@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: The craft of briefing: from four elements to context engineering | Taiwan CDC AI in Practice: Foundation Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Foundation Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 1 Foundation</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Module 2&emsp;Oct 20 (Tue), morning to afternoon</p>
+                <h2>The craft of briefing: from four elements to context engineering</h2>
+                <p>With the same tool, one person gets a usable first draft and another gets empty talk. The difference is in the briefing. It is the same skill you use to bring a new colleague up to speed.</p>
+                <p class="drill-note">Exercise scenario. Qingyu County and all people, organizations and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>From prompts to context</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Teardown experiment</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Write your own</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Revising in rounds</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/module2.jpg" src="../../video/output/en/module2.mp4" aria-label="Module 2 briefing clip"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/module2.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>From prompts to context</h3>
+<p>The first version of this course taught the four elements of a prompt: role, task, format and constraints. They are still useful and a good starting point. But the tools have changed, and so has the weight of each element.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Element</th><th>Weight now</th><th>Adjustment</th></tr></thead>
+<tbody>
+<tr><td>Role</td><td>Lower</td><td>"You are a senior expert" mainly affects tone and does not make content correct. One sentence is enough.</td></tr>
+<tr><td>Task</td><td>Higher</td><td>Saying what to do is not enough. Also say <strong>who will read it and what they must decide afterward</strong>.</td></tr>
+<tr><td>Format</td><td>Unchanged</td><td>Still important. Attaching an example you approve of works better than describing the format.</td></tr>
+<tr><td>Constraints</td><td>Higher</td><td>Explain <strong>why</strong> not. From the reason it can infer cases you did not write down.</td></tr>
+</tbody></table></div>
+
+<p>You also need two things the four elements lack: <strong>material</strong> (what it may write from) and <strong>what to do when unsure</strong>. These two address exactly the problems in yesterday's press release.</p>
+
+<h4>Why it is called "context engineering"</h4>
+<p>The early focus was on finding a phrase that worked like a spell. Models are now capable enough that the bottleneck is what they see. Leave out what it needs and it guesses; add too much that is irrelevant and it gets distracted. Research has found that as more content is added, a model's ability to use information accurately declines. This is called context rot. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Further reading</a></p>
+<p>So the goal is <strong>the least information that is still enough for it not to have to guess.</strong></p>
+
+<h4>The six-item brief sheet</h4>
+<ol>
+    <li><strong>Purpose and reader:</strong> who will read it and what they must decide</li>
+    <li><strong>Material:</strong> which sources to use, and whether only those</li>
+    <li><strong>Output form:</strong> length, structure, columns, ideally with an example</li>
+    <li><strong>Boundaries and reasons:</strong> what must not be done, and why</li>
+    <li><strong>When unsure:</strong> flag it, leave it blank or ask me first</li>
+    <li><strong>How you will check:</strong> tell it, and ask it to include what you need</li>
+</ol>
+
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Remove a piece and watch it guess</h3>
+<p>Last night it was decided that the 23 participating schools will be notified today. First see what you get when each element is missing.</p>
+
+<section class="lab" data-lab="workbench" data-case="workbench"></section>
+
+<h4>You may have noticed</h4>
+<ul>
+    <li>The role-only version reads most smoothly and is the least usable.</li>
+    <li>Turning off the role barely changes the content; only a greeting disappears.</li>
+    <li>Give "material" and "boundaries" together. Give only numbers and it will find an explanation for them.</li>
+    <li>"When unsure" costs the least and blocks the most serious problem: the invented phone number.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Write your own brief</h3>
+<p>This exercise has no options. Write first, then look at the comparison version, and the gap will show.</p>
+
+<section class="lab" data-lab="brief" data-case="brief"></section>
+
+<p>Try running both your version and the comparison version in a real tool and compare the results. You can have AI generate practice letters: "Make up 14 letters from schools reporting diarrhea counts, each in a different format, some with vague numbers."</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Four techniques for revising in rounds</h3>
+<p>It is normal to be unhappy with the first version. What matters is how you give feedback.</p>
+
+<h4>Let it ask you first</h4>
+<p>Most useful when you cannot quite say what you want. Its questions expose the assumptions you left unstated.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Questions first</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Clarify needs</span></div>
+        <div class="recipe-content" id="m2-ask">I need [a one-page briefing for the Director-General on the Qingyu County cluster].
+Before you start writing, ask me at most 5 questions. Ask only questions that would noticeably change the content, state your current default assumption for each, and proceed on those assumptions for any I do not answer.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-ask">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Give examples</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Consistent style</span></div>
+        <div class="recipe-content" id="m2-shot">Below are two summaries I consider well written. What makes them good: the first sentence gives the conclusion, every figure has a cutoff time, and there are no adjectives.
+
+[Example 1]
+(paste)
+
+[Example 2]
+(paste)
+
+Handle the data below in the same way. Copy only the style, not any content from the examples.
+
+[Data]
+(paste)</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-shot">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Targeted edits</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Specific changes</span></div>
+        <div class="recipe-content" id="m2-edit">Revise paragraphs 2 and 4. Do not change a word elsewhere.
+
+Paragraph 2: the readers are nurses and do not need to be told what norovirus is. Delete the first two sentences.
+Paragraph 4: replace "as soon as possible" with a definite time, by 10/20 16:00.
+
+When done, list the sentences you changed.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-edit">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Tidy up and restart</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Long chats</span></div>
+        <div class="recipe-content" id="m2-reset">We are about to continue in a new chat. Please write a handover summary so that someone who has not seen this conversation could take over:
+
+1. Goal and readers
+2. Decisions made, and why
+3. Approaches tried and rejected
+4. Open questions
+5. Full text of the latest version</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-reset">Copy</button></div>
+</div>
+</div>
+
+<h4>Ask it to find faults, from another point of view</h4>
+<p>Ask "Is this good?" and you will usually get praise. Models tend to agree with you. Assign a viewpoint and a task instead: "You are a nurse who has just received this notice and has 30 parent calls to return. Point out three things that would mislead you or cost you an extra phone call."</p>
+
+<h4>When to stop</h4>
+<p>If you are still unhappy after four or five rounds, the brief is usually missing key information, or this was something to write yourself. What you can write in three minutes does not need ten minutes of discussion.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="check2"></section>
+
+<p>The notice has gone out. At 17:00, the AI has drafted, to your brief, an official letter to the Public Health Bureau.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">Go to Module 3</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Foundation Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m2.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>

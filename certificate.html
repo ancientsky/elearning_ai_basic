@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>結業證書 | 疾管署 AI 應用基礎班</title>
+    <title>結業證書 | 疾管署 AI 應用課程</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,14 +14,15 @@
                 <div class="logo">
                     <div class="logo-icon">AI</div>
                     <div>
-                        <h1>AI 應用基礎班</h1>
-                        <span class="logo-subtitle">疾病管制署 第一年基礎班</span>
+                        <h1>AI 應用課程</h1>
+                        <span class="logo-subtitle">疾病管制署 基礎班與中階班</span>
                     </div>
                 </div>
                 <button class="mobile-menu-btn">☰</button>
                 <nav>
                     <ul>
-                        <li><a href="index.html">首頁</a></li>
+                        <li><a href="index.html">基礎班</a></li>
+                        <li><a href="intermediate/index.html">中階班</a></li>
                         <li><a href="recipes/prompt-recipes.html">Prompt 食譜</a></li>
                         <li><a href="resources/links.html">學習資源</a></li>
                     </ul>
@@ -33,7 +34,11 @@
             <div class="container">
                 <div class="content-section" style="margin-bottom: 30px;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">結業證書</h2>
-                    <p style="color: var(--text-muted);">完成所有模組且結業評量成績達 80% 以上，即可取得結業證書。</p>
+                    <p style="color: var(--text-muted);">完成該課程所有模組，且結業評量成績達 80% 以上，即可取得結業證書。兩門課程各有一張證書。</p>
+                    <div class="tabs" style="margin: 18px 0 0;">
+                        <a class="tab" href="certificate.html" data-cert-course="basic">基礎班</a>
+                        <a class="tab" href="certificate.html?course=mid" data-cert-course="mid">中階班</a>
+                    </div>
                 </div>
 
                 <!-- Not Eligible Section -->
@@ -42,7 +47,7 @@
                     <p>完成以下項目後，就能領取證書：</p>
                     <ul class="cert-checklist" id="cert-requirements-list"></ul>
                     <div style="text-align: center; margin-top: 24px;">
-                        <a href="index.html" class="btn btn-primary">回到首頁繼續</a>
+                        <a href="index.html" class="btn btn-primary" id="cert-back">回到課程繼續</a>
                     </div>
                 </div>
 
@@ -88,11 +93,11 @@
                         <p>茲證明</p>
                         <div class="cert-print-name" id="print-name"></div>
                         <p>已完成</p>
-                        <div class="cert-print-course">「AI 應用基礎班」線上自學課程</div>
+                        <div class="cert-print-course" id="print-course"></div>
                         <div class="cert-print-detail" id="print-detail"></div>
                         <div class="cert-print-detail" id="print-date"></div>
                         <div class="cert-print-id" id="print-cert-id"></div>
-                        <div class="cert-print-footer">衛生福利部疾病管制署 AI 應用基礎班線上自學平台</div>
+                        <div class="cert-print-footer">衛生福利部疾病管制署 AI 應用課程線上自學平台</div>
                     </div>
                 </div>
             </div>
@@ -102,7 +107,7 @@
         <footer>
             <div class="container">
                 <div class="footer-bottom">
-                    <p>衛生福利部疾病管制署 AI 應用基礎班線上自學平台</p>
+                    <p>衛生福利部疾病管制署 AI 應用課程線上自學平台</p>
                 </div>
             </div>
         </footer>
@@ -110,6 +115,13 @@
 
     <script src="js/main.js"></script>
     <script>
+        var COURSE = /[?&]course=mid(&|$)/.test(location.search) ? 'mid' : 'basic';
+        var NAMES = {
+            basic: { course: '「AI 應用基礎班」線上自學課程', file: 'AI應用基礎班結業證書', linkedin: 'AI 應用基礎班結業證書' },
+            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' }
+        }[COURSE];
+        var FONT = LANG === 'ja' ? '"Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif'
+            : LANG === 'en' ? '"Segoe UI", Arial, "Microsoft JhengHei", sans-serif' : '"Microsoft JhengHei", sans-serif';
         var certName = '';
         var certDate = '';
         var certId = '';
@@ -117,38 +129,27 @@
 
         // Check eligibility on load (must wait for DOMContentLoaded so loadProgress() runs first)
         document.addEventListener('DOMContentLoaded', function() {
-            var result = CDC_Learning.isCertificateEligible();
-            var details = result.details;
+            document.querySelector('[data-cert-course="' + COURSE + '"]').classList.add('active');
+            if (COURSE === 'mid') document.getElementById('cert-back').href = 'intermediate/index.html';
+            var details = CDC_Learning.isCertificateEligible(COURSE).details;
+            var score = { c: details.examScore.correct, t: details.examScore.total, p: details.examScore.percentage };
 
-            if (result.eligible) {
+            if (details.allModulesCompleted && details.examPassed) {
                 document.getElementById('cert-eligible').style.display = 'block';
-                var scoreDisplay = document.getElementById('cert-score-display');
-                scoreDisplay.innerHTML =
-                    '<div><strong>你已符合領取證書的資格</strong>' +
-                    '<p style="margin: 5px 0 0;">所有模組已完成，結業評量成績：' +
-                    details.examScore.correct + '/' + details.examScore.total +
-                    '（' + details.examScore.percentage + '%）</p></div>';
-            } else {
-                document.getElementById('cert-not-eligible').style.display = 'block';
-                var listEl = document.getElementById('cert-requirements-list');
-                var html = '';
-
-                details.modules.forEach(function(m, i) {
-                    var cls = m.completed ? 'cert-req-done' : 'cert-req-pending';
-                    var badge = m.completed
-                        ? '<span class="badge badge-success">已完成</span>'
-                        : '<span class="badge badge-warning">未完成</span>';
-                    html += '<li class="' + cls + '"><span>模組 ' + m.id.slice(-1) + '　' + m.title + '</span>' + badge + '</li>';
-                });
-
-                var examCls = details.examPassed ? 'cert-req-done' : 'cert-req-pending';
-                var examBadge = details.examPassed
-                    ? '<span class="badge badge-success">' + details.examScore.correct + '/' + details.examScore.total + '（' + details.examScore.percentage + '%）</span>'
-                    : '<span class="badge badge-warning">' + details.examScore.correct + '/' + details.examScore.total + '（需 ≥ 80%）</span>';
-                html += '<li class="' + examCls + '"><span>結業評量成績 ≥ 80%</span>' + examBadge + '</li>';
-
-                listEl.innerHTML = html;
+                document.getElementById('cert-score-display').innerHTML =
+                    '<div><strong>' + T('你已符合領取證書的資格') + '</strong>' +
+                    '<p style="margin: 5px 0 0;">' + T('所有模組已完成，結業評量成績：{c}/{t}（{p}%）', score) + '</p></div>';
+                return;
             }
+            document.getElementById('cert-not-eligible').style.display = 'block';
+            var row = function(done, text, badge) {
+                return '<li class="' + (done ? 'cert-req-done' : 'cert-req-pending') + '"><span>' + text + '</span>' +
+                    '<span class="badge ' + (done ? 'badge-success' : 'badge-warning') + '">' + badge + '</span></li>';
+            };
+            document.getElementById('cert-requirements-list').innerHTML = details.modules.map(function(m) {
+                return row(m.completed, T('模組 {n}　{title}', { n: m.id.slice(-1), title: m.title }), m.completed ? T('已完成') : T('未完成'));
+            }).join('') + row(details.examPassed, T('結業評量成績 ≥ 80%'),
+                details.examPassed ? T('{c}/{t}（{p}%）', score) : T('{c}/{t}（需 ≥ 80%）', score));
         });
 
         function generateCertificate() {
@@ -166,9 +167,9 @@
             certName = name;
             var now = new Date();
             certDate = now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
-            certScore = CDC_Learning.getFinalExamScore();
+            certScore = CDC_Learning.getFinalExamScore(COURSE);
             var dateForId = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-            certId = CDC_Learning.generateCertificateId(name, dateForId, certScore.percentage);
+            certId = CDC_Learning.generateCertificateId(name, dateForId, certScore.percentage, COURSE);
 
             drawCertificateCanvas();
             buildPrintCertificate();
@@ -178,6 +179,10 @@
             setTimeout(function() {
                 previewSection.scrollIntoView({ behavior: 'smooth' });
             }, 100);
+        }
+
+        function certDetail() {
+            return T('完成 6 個學習模組，結業評量成績：{c}/{t}（{p}%）', { c: certScore.correct, t: certScore.total, p: certScore.percentage });
         }
 
         function drawCertificateCanvas() {
@@ -223,14 +228,14 @@
 
             // Organization name
             ctx.fillStyle = '#888888';
-            ctx.font = '18px "Microsoft JhengHei", sans-serif';
+            ctx.font = '18px ' + FONT;
             ctx.textAlign = 'center';
-            ctx.fillText('衛生福利部疾病管制署', w / 2, 115);
+            ctx.fillText(T('衛生福利部疾病管制署'), w / 2, 115);
 
             // Title
             ctx.fillStyle = '#17566b';
-            ctx.font = 'bold 52px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('結 業 證 書', w / 2, 185);
+            ctx.font = 'bold 52px ' + FONT;
+            ctx.fillText(T('結 業 證 書'), w / 2, 185);
 
             // Divider under title
             ctx.strokeStyle = '#7fa3ad';
@@ -239,12 +244,12 @@
 
             // "茲證明"
             ctx.fillStyle = '#333333';
-            ctx.font = '22px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('茲證明', w / 2, 260);
+            ctx.font = '22px ' + FONT;
+            ctx.fillText(T('茲證明'), w / 2, 260);
 
             // Student name
             ctx.fillStyle = '#17566b';
-            ctx.font = 'bold 42px "Microsoft JhengHei", sans-serif';
+            ctx.font = 'bold 42px ' + FONT;
             var nameWidth = ctx.measureText(certName).width;
             ctx.fillText(certName, w / 2, 320);
 
@@ -256,21 +261,21 @@
 
             // "已完成"
             ctx.fillStyle = '#333333';
-            ctx.font = '22px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('已完成', w / 2, 380);
+            ctx.font = '22px ' + FONT;
+            ctx.fillText(T('已完成（證書）'), w / 2, 380);
 
             // Course name
             ctx.fillStyle = '#333333';
-            ctx.font = 'bold 30px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('「AI 應用基礎班」線上自學課程', w / 2, 430);
+            ctx.font = 'bold 30px ' + FONT;
+            ctx.fillText(T(NAMES.course), w / 2, 430);
 
             // Module count + exam score
             ctx.fillStyle = '#555555';
-            ctx.font = '20px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('完成 6 個學習模組，結業評量成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）', w / 2, 480);
+            ctx.font = '20px ' + FONT;
+            ctx.fillText(certDetail(), w / 2, 480);
 
             // Completion date
-            ctx.fillText('完成日期：' + certDate, w / 2, 520);
+            ctx.fillText(T('完成日期：{date}', { date: certDate }), w / 2, 520);
 
             // Certificate ID
             ctx.fillStyle = '#999999';
@@ -288,21 +293,22 @@
 
             // Platform footer text
             ctx.fillStyle = '#aaaaaa';
-            ctx.font = '14px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('衛生福利部疾病管制署 AI 應用基礎班線上自學平台', w / 2, 790);
+            ctx.font = '14px ' + FONT;
+            ctx.fillText(T('衛生福利部疾病管制署 AI 應用課程線上自學平台'), w / 2, 790);
         }
 
         function buildPrintCertificate() {
             document.getElementById('print-name').textContent = certName;
-            document.getElementById('print-detail').textContent = '完成 6 個學習模組，結業評量成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）';
-            document.getElementById('print-date').textContent = '完成日期：' + certDate;
+            document.getElementById('print-course').textContent = T(NAMES.course);
+            document.getElementById('print-detail').textContent = certDetail();
+            document.getElementById('print-date').textContent = T('完成日期：{date}', { date: certDate });
             document.getElementById('print-cert-id').textContent = 'Certificate ID: ' + certId;
         }
 
         function downloadCertificate() {
             var canvas = document.getElementById('cert-canvas');
             var link = document.createElement('a');
-            link.download = 'AI應用基礎班結業證書_' + certName + '.png';
+            link.download = T(NAMES.file) + '_' + certName + '.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
         }
@@ -315,8 +321,8 @@
             var now = new Date();
             var params = new URLSearchParams({
                 startTask: 'CERTIFICATION_NAME',
-                name: 'AI 應用基礎班結業證書',
-                organizationName: '衛生福利部疾病管制署',
+                name: T(NAMES.linkedin),
+                organizationName: T('衛生福利部疾病管制署'),
                 issueYear: String(now.getFullYear()),
                 issueMonth: String(now.getMonth() + 1),
                 certId: certId

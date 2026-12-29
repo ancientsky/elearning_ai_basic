@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Understanding generative AI: capabilities, errors and limits | Taiwan CDC AI in Practice: Foundation Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Foundation Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 1 Foundation</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Module 1&emsp;Oct 19 (Mon) afternoon</p>
+                <h2>Understanding generative AI: capabilities, errors and limits</h2>
+                <p>You have three things to do: work out what the tools in your hands can really do, stop a flawed press release, and prepare an interview record so that it can be given to AI.</p>
+                <p class="drill-note">Exercise scenario. Qingyu County and all people, organizations and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module1">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>What changed in three years</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>How it produces answers</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Checking a press release</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Data limits</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/module1.jpg" src="../../video/output/en/module1.mp4" aria-label="Module 1 briefing clip"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/module1.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>What changed in three years</h3>
+<p>Many people's picture of AI dates from their first try in 2023. Here are some common claims and where things stand now.</p>
+<div class="then-now">
+    <div><s>AI knowledge has a cutoff date, so it knows nothing recent</s><p>Most mainstream tools now search the web themselves. The cutoff still exists; the difference is that they look things up. What you need to confirm is <strong>whether it searched this time</strong>, and whose pages it found.</p></div>
+    <div><s>AI cannot do arithmetic</s><p>Estimating directly from numbers still goes wrong, but most tools can write and run code. Ask for the code and you can check the calculation.</p></div>
+    <div><s>AI only handles text</s><p>It can now read photos, scans, charts, audio and video, and generate them too. By the same token, a photo or a voice no longer proves identity.</p></div>
+    <div><s>It can handle only a few pages at a time</s><p>You can put in hundreds of pages. But fitting is not the same as reading carefully: the more content, the greater the chance of missed details.</p></div>
+    <div><s>It only answers and does not act</s><p>Agents can read mail, edit files, fill in forms and send messages. The consequence of an error changes from "a wrong passage of text" to "a thing done wrong".</p></div>
+    <div><s>Newer models no longer hallucinate</s><p>The rate has indeed fallen, but not to zero. And the errors look more real and are harder to sense.</p></div>
+</div>
+
+<h4>Reasoning models</h4>
+<p>Most mainstream models now have reasoning ability: before answering, they spend time breaking down the problem, trying approaches and checking. On multi-step problems they are noticeably more accurate, and also slower. A short letter does not need this; a roster with ten constraints benefits greatly.</p>
+<p>Note that the "thinking process" it shows is also generated content. It is not necessarily the real reason for the answer and cannot serve as a basis for decisions.</p>
+
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>How it produces answers</h3>
+<p>A language model outputs a small piece of text at a time, based on what is most likely to come next. It does not first look up a fact and then write it down. Most of the time the most likely wording is correct, which is why it is useful. When it has no data, it still gives whatever looks most like an answer.</p>
+
+<section class="lab" data-lab="tokens" data-case="tokens"></section>
+
+<h4>Why doesn't it say "I don't know"?</h4>
+<p>OpenAI research from September 2025 found that common training and evaluation methods reward guessing: a correct guess scores, while admitting ignorance scores zero. Models therefore learn to give an answer even when unsure. <a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">Research summary</a></p>
+<p>This is useful to you in two practical ways:</p>
+<ul>
+    <li>Telling it explicitly to "say you don't know if you don't" makes it more willing to admit it. You will practice this in Module 2.</li>
+    <li>The more obscure and precise a detail, the more suspect it is: article numbers, document numbers, dates, page numbers, phone numbers.</li>
+</ul>
+
+<h4>This has happened</h4>
+<p>In October 2025, Deloitte Australia agreed to refund the Australian government part of the fee for an A$440,000 report. The 237-page report cited academic literature that did not exist, as well as a fabricated quote from a judge. It was a university researcher, not the commissioning agency, who found it. Only the corrected version disclosed that generative AI had been used. <a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/" target="_blank" rel="noopener">News report</a></p>
+<p>The report had passed through a professional team, internal review and agency acceptance. Each stage assumed the one before had checked.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Checking: every sentence needs a source</h3>
+<p>At 17:20, the draft press release lands on your desk.</p>
+
+<section class="lab" data-lab="hunt" data-case="press"></section>
+
+<h4>A method to take away: check what can hurt first</h4>
+<p>When time is short, do not read from the first word to the last. Order by consequence:</p>
+<ol>
+    <li><strong>Sentences that name names or assign blame.</strong> Who is the source, who is responsible. Get it wrong and someone will come knocking.</li>
+    <li><strong>Instructions the public is asked to follow.</strong> How to disinfect, days of isolation, when to seek care.</li>
+    <li><strong>Figures and what they count.</strong> Numerator, denominator, cutoff time, "symptomatic" or "confirmed".</li>
+    <li><strong>Legal and documentary basis.</strong> Articles, document numbers, literature. It counts only after you have seen it in the original system.</li>
+    <li>Only then tone and typos.</li>
+</ol>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Data limits: what may go in and what may not</h3>
+<p>It is 18:05. You want AI to help summarize interview records, and the one in your hands is for Case 17.</p>
+
+<section class="lab" data-lab="redact" data-case="redact"></section>
+
+<h4>Rules you need to know</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>What concerns you</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2" target="_blank" rel="noopener">Executive Yuan reference guidelines on the use of generative AI by the Executive Yuan and its agencies</a><br>2023</td><td>Classified documents must be written by the responsible officer; generative AI is prohibited. Do not provide information that must be kept confidential, concerns individuals or has not been cleared for disclosure. The responsible officer makes the final judgment on output, and unconfirmed content must not be the sole basis for official decisions. Disclose use as appropriate.</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">Artificial Intelligence Basic Act</a><br>Promulgated and in force January 14, 2026</td><td>Article 4 sets out seven principles, including human autonomy, privacy protection and data governance, transparency and explainability, and accountability. Article 19 requires the government, when using AI, to assess risks, plan responses and set usage rules or internal control mechanisms.</td></tr>
+<tr><td><a href="https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR" target="_blank" rel="noopener">AI Risk Classification Framework</a><br>Ministry of Digital Affairs, July 2026</td><td>Divides risks into 3 major categories and 20 subcategories, and recommends managing them in four steps: inventory use contexts, identify, assess and respond. The Ministry of Health and Welfare is among the first ministries to adopt it.</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">Personal Data Protection Act</a></td><td>Medical records, medical treatment, genetics, sex life, health examinations and criminal records are special categories of personal data (Article 6). In principle they may not be collected, processed or used; exceptions must meet statutory conditions. Almost everything handled in disease control falls here.</td></tr>
+<tr><td><a href="https://moda.gov.tw/digital-affairs/digital-service/ai-resource/18248" target="_blank" rel="noopener">Reference Handbook on AI Applications in the Public Sector</a><br>Updated February 2026</td><td>Process guidance for agencies introducing AI projects, useful for colleagues planning systems or outsourced contracts.</td></tr>
+</tbody></table></div>
+
+<p>These are summaries of key points. The original legal texts and agency rules govern.</p>
+
+<h4>Three questions before you send</h4>
+<ol>
+    <li><strong>Does the task need this field?</strong> If not, remove it; there is no need to debate how sensitive it is.</li>
+    <li><strong>Would a colleague of the person recognize them?</strong> If so, it is still personal data.</li>
+    <li><strong>May this tool receive data at this level?</strong> If you do not know the answer, the answer is no.</li>
+</ol>
+<div class="alert alert-danger">
+    <strong>If you put in the wrong data by mistake</strong>
+    <p>Report first, then act. Keep a record of the time, the tool and the content, and notify the information security and personal data contacts under agency procedure. Simply deleting the chat takes away the agency's chance to assess the impact.</p>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="check1"></section>
+
+<p>Day one is over. Tomorrow morning, 23 schools will be waiting for your notice.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">Go to Module 2</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Foundation Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m1.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>
