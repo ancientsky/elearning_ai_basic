@@ -221,6 +221,8 @@ def script() -> None:
 
 def main() -> None:
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    if flags - {"--read", "--stills", "--script"}:
+        sys.exit("用法：build.py [--read|--stills|--script] [KEY …]；不給 KEY 代表全部重做")
     mods = [a for a in sys.argv[1:] if not a.startswith("--")] or MODULES
     if "--script" in flags:
         return script()

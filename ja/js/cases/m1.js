@@ -64,7 +64,7 @@ window.CASES = Object.assign(window.CASES || {}, {
             onset: { name: '発症日時', levels: [{ t: '10/18 午前2時30分', keep: 1 / 15, use: 2 }, { t: '10/18 未明', keep: 1 / 4, use: 2 }, { t: '10/18', keep: 1 / 2, use: 1.5 }, { t: '', keep: 1, use: 0 }] },
             event: { name: '発症時の状況', levels: [{ t: '閉会式のあいさつ中にその場で嘔吐し、すでに報道されている', keep: 1 / 63 }, { t: '行事の期間中に発症', keep: 1, use: 0.5 }, { t: '', keep: 1 }] },
             sym: { name: '症状', levels: [{ t: '嘔吐6回、水様性下痢4回、体温38.1度', keep: 1 / 1.2, use: 3 }, { t: '嘔吐、下痢、発熱', keep: 1, use: 2 }, { t: '', keep: 1, use: 0 }] },
-            hx: { name: '既往歴', levels: [{ t: '糖尿病。南礁衛生所で定期的に薬を受け取っている', keep: 1 / 20, use: 0.5 }, { t: '慢性疾患あり', keep: 1 / 3, use: 0.5 }, { t: '', keep: 1 }] },
+            hx: { name: '既往歴', levels: [{ t: '糖尿病。南礁保健所で定期的に薬を受け取っている', keep: 1 / 20, use: 0.5 }, { t: '慢性疾患あり', keep: 1 / 3, use: 0.5 }, { t: '', keep: 1 }] },
             exp: { name: '曝露歴', levels: [{ t: '10/17の昼に一括提供の弁当を食べ、同じテーブルの8人中5人が発症', keep: 1 / 2, use: 3 }, { t: '10/17の昼に一括提供の弁当を食べた', keep: 1 / 1.2, use: 2.5 }, { t: '', keep: 1, use: 0 }] }
         },
         text: [

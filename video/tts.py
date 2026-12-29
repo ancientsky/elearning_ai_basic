@@ -81,7 +81,12 @@ def _ja():
     return ja.JAG2P(version="pyopenjtalk")
 
 
+JA_READ = [("青嶼", "せいしょ"), ("松崗", "しょうこう"), ("南湾", "なんわん"), ("県市", "けんし"), ("署内", "しょない"), ("当署", "とうしょ")]      # 地名與易誤讀的詞
+
+
 def _japanese(text: str) -> str:
+    for a, b in JA_READ:
+        text = text.replace(a, b)
     t = re.sub(r"\b1922\b|(?<!\d)1922(?!\d)", "いちきゅうにいにい", text)
     t = re.sub(r"(\d{1,2})/(\d{1,2})", r"\1月\2日", t)
     t = re.sub(r"(\d{1,2}):00", r"\1時", t)
