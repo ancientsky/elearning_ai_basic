@@ -1,4 +1,4 @@
-/* Module 4: formula stress test, epidemic curve, reference checks. All organisations, numbers and publications are fictional. */
+/* Module 4: formula stress test, epidemic curve, reference checks. All organizations, numbers and publications are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'bench': {
         kind: 'Stress test', title: 'Three formulas: which one will hurt you?', meta: 'Oct 22 (Thu) 09:15', skill: 'verify',

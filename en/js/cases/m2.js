@@ -1,4 +1,4 @@
-/* Module 2: context experiment and brief sheet. All people, organisations and figures are fictional. */
+/* Module 2: context experiment and brief sheet. All people, organizations and figures are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'workbench': {
         kind: 'Teardown experiment', title: 'Remove a piece and watch it guess', meta: 'Oct 20 (Tue) 08:40', skill: 'brief',

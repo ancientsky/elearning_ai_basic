@@ -1,4 +1,4 @@
-/* Module 1: probabilistic generation, press release check, de-identification. All people, organisations and figures are fictional. */
+/* Module 1: probabilistic generation, press release check, de-identification. All people, organizations and figures are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'tokens': {
         kind: 'How it works', title: 'It is not looking things up. It is choosing the next word.', skill: 'verify',

@@ -1,4 +1,4 @@
-/* Module 3: reviewing official letters, tracing minutes, public communication. All people, organisations, numbers and reference numbers are fictional. */
+/* Module 3: reviewing official letters, tracing minutes, public communication. All people, organizations, numbers and reference numbers are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'desk': {
         kind: 'Review exercise', title: 'AI drafted this letter. Would you sign it?', meta: 'Oct 20 (Tue) 17:10', skill: 'verify',

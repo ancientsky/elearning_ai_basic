@@ -1,4 +1,4 @@
-/* Module 0: tool setup and judgment calibration. All people, organisations and figures are fictional. */
+/* Module 0: tool setup and judgment calibration. All people, organizations and figures are fictional. */
 window.CASES = Object.assign(window.CASES || {}, {
     'tools': {
         kind: 'Task assignment', title: 'Five tasks: what would you use for each?', meta: 'Oct 19 (Mon) 09:00', skill: 'govern',

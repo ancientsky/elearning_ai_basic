@@ -344,3 +344,4 @@ td:first-child, th:first-child { min-width: 4.4em; }
 }
 
 [data-lab="drift"] .data td:first-child, [data-lab="drift"] .data th:first-child { min-width: 7.5em; }
+@media (max-width: 700px) { [data-lab="drift"] .data td:first-child, [data-lab="drift"] .data th:first-child { position: sticky; left: 0; z-index: 1; background: var(--white, #fff); min-width: 6.6em; max-width: 7.5em; font-size: 0.86em; } }

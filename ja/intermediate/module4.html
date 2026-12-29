@@ -47,7 +47,7 @@
                             <h4>ユニット一覧</h4>
                             <ul class="module-nav-list">
                             <li class="module-nav-item">
-                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>フローの設計</a>
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>業務フローの設計</a>
                             </li>
                             <li class="module-nav-item">
                                 <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>ログを読む</a>
@@ -70,13 +70,13 @@
     <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>字幕付き。ナレーションはAI音声合成</p></figcaption>
     <video controls preload="none" playsinline poster="../../video/output/ja/mid4.jpg" src="../../video/output/ja/mid4.mp4" aria-label="中級コース モジュール4の事前ブリーフィング動画"></video>
     <div class="briefing-more">
-        <a href="../../slides/output/ja/mid4.pdf" target="_blank" rel="noopener">スライド（PDF）</a>
+        <a href="../../slides/output/ja/mid4.pdf" target="_blank" rel="noopener">スライドPDF</a>
         <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
     </div>
 </figure>
-<h3>フローの設計：各工程を誰に任せるか</h3>
+<h3>業務フローの設計：各工程を誰に任せるか</h3>
 <section data-lab="carry" data-carry="mid-w4"></section>
-<p>手順を自分で組み立てるAIエージェントは便利です。ただし、毎週決まって行い、手順がはっきりしている業務は、フローを固定したほうが確実で、後から検証もしやすくなります。AIに任せるのは、文章の意味を理解する必要がある工程だけにします。</p>
+<p>手順を自分で組み立てるAIエージェントは便利です。ただし、毎週決まって行い、手順がはっきりしている業務は、業務フローを固定したほうが確実で、後から検証もしやすくなります。AIに任せるのは、文章の意味を理解する必要がある工程だけにします。</p>
 
 <section class="lab" data-lab="pipeline" data-case="mid-pipeline"></section>
 
@@ -120,7 +120,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>接続時に決めること</th><th>今回の試行での方法</th></tr></thead>
 <tbody>
-<tr><td>どのアカウントを使うか</td><td>フロー専用に作成し、単独で停止できるようにする</td></tr>
+<tr><td>どのアカウントを使うか</td><td>業務フロー専用に作成し、単独で停止できるようにする</td></tr>
 <tr><td>何が見えるか</td><td>「県市からの受信分」フォルダ1つだけ。読み取り専用</td></tr>
 <tr><td>何ができるか</td><td>下書きフォルダへの保存のみ。送信はできない</td></tr>
 <tr><td>外部の内容をどう扱うか</td><td>添付はすべてデータとして扱い、指示とは見なさない。影響が生じる操作は必ず人が承認する</td></tr>
@@ -131,7 +131,7 @@
     <div class="recipe-header"><span class="recipe-title">業務フローの分解</span></div>
     <div class="recipe-body">
         <div class="recipe-tags"><span class="recipe-tag">設計</span><span class="recipe-tag">役割分担</span></div>
-        <div class="recipe-content" id="mid4-flow">以下の業務を半自動のフローに変えたいので、分解を手伝ってください。
+        <div class="recipe-content" id="mid4-flow">以下の業務を半自動の業務フローに変えたいので、分解を手伝ってください。
 
 【業務】[例：県市からの報告の週次取りまとめ]
 【現在の手順】[例外的なケースも含めて、順に列挙]
