@@ -33,27 +33,27 @@
             <div class="container">
                 <div class="content-section" style="margin-bottom: 30px;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">結業證書</h2>
-                    <p style="color: var(--text-muted);">完成所有模組且結業測驗成績達 80% 以上，即可取得結業證書。</p>
+                    <p style="color: var(--text-muted);">完成所有模組且結業評量成績達 80% 以上，即可取得結業證書。</p>
                 </div>
 
                 <!-- Not Eligible Section -->
                 <div id="cert-not-eligible" class="content-section" style="display: none;">
                     <h3>資格需求</h3>
-                    <p>您尚未滿足領取證書的條件，請完成以下所有需求：</p>
+                    <p>完成以下項目後，就能領取證書：</p>
                     <ul class="cert-checklist" id="cert-requirements-list"></ul>
                     <div style="text-align: center; margin-top: 24px;">
-                        <a href="index.html" class="btn btn-primary">返回首頁繼續學習</a>
+                        <a href="index.html" class="btn btn-primary">回到首頁繼續</a>
                     </div>
                 </div>
 
                 <!-- Eligible Section -->
                 <div id="cert-eligible" class="content-section" style="display: none;">
                     <div class="alert alert-success" id="cert-score-display"></div>
-                    <h3 style="margin-top: 20px;">輸入您的姓名</h3>
+                    <h3 style="margin-top: 20px;">輸入你的姓名</h3>
                     <p>姓名將顯示在證書上，請確認正確。</p>
                     <div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;">
                         <div>
-                            <input type="text" id="cert-name-input" class="cert-input" placeholder="請輸入您的姓名">
+                            <input type="text" id="cert-name-input" class="cert-input" placeholder="請輸入你的姓名">
                             <p class="cert-error-text" id="cert-name-error">請輸入姓名</p>
                         </div>
                         <button class="btn btn-primary btn-lg" onclick="generateCertificate()">產生證書</button>
@@ -72,10 +72,9 @@
                         <button class="cert-btn-linkedin" onclick="addToLinkedIn()">新增至 LinkedIn</button>
                     </div>
                     <div class="alert alert-info">
-                        <span class="alert-icon">💡</span>
                         <div>
                             <strong>操作提示</strong>
-                            <p style="margin: 5px 0 0;">「列印 / 儲存 PDF」會開啟瀏覽器列印對話框，您可選擇「另存為 PDF」來儲存 PDF 檔案。建議選擇橫向 (Landscape) 列印。</p>
+                            <p style="margin: 5px 0 0;">「列印 / 儲存 PDF」會開啟瀏覽器列印對話框，你可選擇「另存為 PDF」來儲存 PDF 檔案。建議選擇橫向 (Landscape) 列印。</p>
                         </div>
                     </div>
                 </div>
@@ -125,9 +124,8 @@
                 document.getElementById('cert-eligible').style.display = 'block';
                 var scoreDisplay = document.getElementById('cert-score-display');
                 scoreDisplay.innerHTML =
-                    '<span class="alert-icon">&#127891;</span>' +
-                    '<div><strong>恭喜！您已符合領取證書的資格</strong>' +
-                    '<p style="margin: 5px 0 0;">所有模組已完成，結業測驗成績：' +
+                    '<div><strong>你已符合領取證書的資格</strong>' +
+                    '<p style="margin: 5px 0 0;">所有模組已完成，結業評量成績：' +
                     details.examScore.correct + '/' + details.examScore.total +
                     '（' + details.examScore.percentage + '%）</p></div>';
             } else {
@@ -135,20 +133,19 @@
                 var listEl = document.getElementById('cert-requirements-list');
                 var html = '';
 
-                var moduleNames = ['模組 0：學前準備', '模組 1：認識生成式 AI', '模組 2：Prompt 四要素', '模組 3：文書處理應用', '模組 4：資料整理應用', '模組 5：進階技巧'];
                 details.modules.forEach(function(m, i) {
                     var cls = m.completed ? 'cert-req-done' : 'cert-req-pending';
                     var badge = m.completed
                         ? '<span class="badge badge-success">已完成</span>'
                         : '<span class="badge badge-warning">未完成</span>';
-                    html += '<li class="' + cls + '"><span>' + moduleNames[i] + '</span>' + badge + '</li>';
+                    html += '<li class="' + cls + '"><span>模組 ' + m.id.slice(-1) + '　' + m.title + '</span>' + badge + '</li>';
                 });
 
                 var examCls = details.examPassed ? 'cert-req-done' : 'cert-req-pending';
                 var examBadge = details.examPassed
-                    ? '<span class="badge badge-success">' + details.examScore.correct + '/10（' + details.examScore.percentage + '%）</span>'
-                    : '<span class="badge badge-warning">' + details.examScore.correct + '/10（需 ≥ 80%）</span>';
-                html += '<li class="' + examCls + '"><span>結業測驗成績 ≥ 80%</span>' + examBadge + '</li>';
+                    ? '<span class="badge badge-success">' + details.examScore.correct + '/' + details.examScore.total + '（' + details.examScore.percentage + '%）</span>'
+                    : '<span class="badge badge-warning">' + details.examScore.correct + '/' + details.examScore.total + '（需 ≥ 80%）</span>';
+                html += '<li class="' + examCls + '"><span>結業評量成績 ≥ 80%</span>' + examBadge + '</li>';
 
                 listEl.innerHTML = html;
             }
@@ -193,18 +190,18 @@
             ctx.fillRect(0, 0, w, h);
 
             // Outer border
-            ctx.strokeStyle = '#1a5f7a';
+            ctx.strokeStyle = '#17566b';
             ctx.lineWidth = 4;
             ctx.strokeRect(20, 20, w - 40, h - 40);
 
             // Inner border
-            ctx.strokeStyle = '#1a5f7a';
+            ctx.strokeStyle = '#17566b';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(32, 32, w - 64, h - 64);
 
             // Corner decorations (L-shaped)
             var cornerLen = 40;
-            ctx.strokeStyle = '#159895';
+            ctx.strokeStyle = '#c93f17';
             ctx.lineWidth = 3;
             // Top-left
             ctx.beginPath(); ctx.moveTo(20, 20 + cornerLen); ctx.lineTo(20, 20); ctx.lineTo(20 + cornerLen, 20); ctx.stroke();
@@ -217,10 +214,10 @@
 
             // Top decorative line
             var lineY = 70;
-            ctx.strokeStyle = '#1a5f7a';
+            ctx.strokeStyle = '#17566b';
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(100, lineY); ctx.lineTo(w - 100, lineY); ctx.stroke();
-            ctx.strokeStyle = '#57c5b6';
+            ctx.strokeStyle = '#7fa3ad';
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(100, lineY + 5); ctx.lineTo(w - 100, lineY + 5); ctx.stroke();
 
@@ -231,12 +228,12 @@
             ctx.fillText('衛生福利部疾病管制署', w / 2, 115);
 
             // Title
-            ctx.fillStyle = '#1a5f7a';
+            ctx.fillStyle = '#17566b';
             ctx.font = 'bold 52px "Microsoft JhengHei", sans-serif';
             ctx.fillText('結 業 證 書', w / 2, 185);
 
             // Divider under title
-            ctx.strokeStyle = '#57c5b6';
+            ctx.strokeStyle = '#7fa3ad';
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(w / 2 - 120, 205); ctx.lineTo(w / 2 + 120, 205); ctx.stroke();
 
@@ -246,13 +243,13 @@
             ctx.fillText('茲證明', w / 2, 260);
 
             // Student name
-            ctx.fillStyle = '#1a5f7a';
+            ctx.fillStyle = '#17566b';
             ctx.font = 'bold 42px "Microsoft JhengHei", sans-serif';
             var nameWidth = ctx.measureText(certName).width;
             ctx.fillText(certName, w / 2, 320);
 
             // Name underline
-            ctx.strokeStyle = '#159895';
+            ctx.strokeStyle = '#c93f17';
             ctx.lineWidth = 2;
             var underlineHalf = Math.max(nameWidth / 2 + 20, 80);
             ctx.beginPath(); ctx.moveTo(w / 2 - underlineHalf, 330); ctx.lineTo(w / 2 + underlineHalf, 330); ctx.stroke();
@@ -270,7 +267,7 @@
             // Module count + exam score
             ctx.fillStyle = '#555555';
             ctx.font = '20px "Microsoft JhengHei", sans-serif';
-            ctx.fillText('完成 6 個學習模組，結業測驗成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）', w / 2, 480);
+            ctx.fillText('完成 6 個學習模組，結業評量成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）', w / 2, 480);
 
             // Completion date
             ctx.fillText('完成日期：' + certDate, w / 2, 520);
@@ -282,10 +279,10 @@
 
             // Bottom decorative line
             var botY = 750;
-            ctx.strokeStyle = '#1a5f7a';
+            ctx.strokeStyle = '#17566b';
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(100, botY); ctx.lineTo(w - 100, botY); ctx.stroke();
-            ctx.strokeStyle = '#57c5b6';
+            ctx.strokeStyle = '#7fa3ad';
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(100, botY - 5); ctx.lineTo(w - 100, botY - 5); ctx.stroke();
 
@@ -297,7 +294,7 @@
 
         function buildPrintCertificate() {
             document.getElementById('print-name').textContent = certName;
-            document.getElementById('print-detail').textContent = '完成 6 個學習模組，結業測驗成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）';
+            document.getElementById('print-detail').textContent = '完成 6 個學習模組，結業評量成績：' + certScore.correct + '/' + certScore.total + '（' + certScore.percentage + '%）';
             document.getElementById('print-date').textContent = '完成日期：' + certDate;
             document.getElementById('print-cert-id').textContent = 'Certificate ID: ' + certId;
         }

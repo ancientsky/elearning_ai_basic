@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>疾管署 AI 應用基礎班 | 線上自學平台</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <div class="page-wrapper">
-        <!-- Header -->
         <header>
             <div class="container header-content">
                 <div class="logo">
@@ -29,278 +29,131 @@
             </div>
         </header>
 
-        <!-- Hero Section -->
         <section class="hero">
-            <div class="container">
-                <h2>歡迎來到 AI 應用自學平台</h2>
-                <p>為疾管署同仁設計的 self-paced 互動式學習課程，從基礎概念到實務應用，
-                   幫助您掌握 AI 工具，提升工作效率。</p>
-                <div class="hero-buttons">
-                    <a href="modules/module0.html" class="btn btn-secondary btn-lg">開始學習</a>
-                    <a href="recipes/prompt-recipes.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">瀏覽 Prompt 食譜</a>
+            <div class="container hero-grid">
+                <div>
+                    <h2>五天，一起群聚，<br>和一套會出錯的 AI</h2>
+                    <p>青嶼縣運動會後爆發腹瀉群聚，由你值勤。新聞稿、會議紀錄、報表和文獻，很多都是 AI 做的。你要決定哪些能用，並為結果負責。</p>
+                    <div class="hero-actions">
+                        <a href="modules/module0.html" class="btn btn-success btn-lg" data-resume>開始值勤</a>
+                        <span>整體進度 <b data-overall>0%</b></span>
+                    </div>
+                    <p class="hero-note">演習情境，人物、單位與數字皆為虛構。全程約 3 小時，可分次完成。</p>
                 </div>
+                <figure>
+                    <svg viewBox="0 0 620 334" role="img" aria-label="青嶼縣腹瀉群聚流行曲線，每一格代表一名個案。10/17 4 例、10/18 31 例、10/19 28 例、10/20 12 例、10/21 4 例、10/22 2 例。模組 0 與 1 發生在 10/19，模組 5 發生在 10/23。">
+<line x1="10" x2="610" y1="263" y2="263"/>
+<path class="past" d="M18 244h15v15h-15zM36 244h15v15h-15zM54 244h15v15h-15zM72 244h15v15h-15z"/>
+<text class="n" x="53" y="235">4</text>
+<text x="53" y="286">10/17</text>
+<path class="past" d="M104 244h15v15h-15zM122 244h15v15h-15zM140 244h15v15h-15zM158 244h15v15h-15zM104 226h15v15h-15zM122 226h15v15h-15zM140 226h15v15h-15zM158 226h15v15h-15zM104 208h15v15h-15zM122 208h15v15h-15zM140 208h15v15h-15zM158 208h15v15h-15zM104 190h15v15h-15zM122 190h15v15h-15zM140 190h15v15h-15zM158 190h15v15h-15zM104 172h15v15h-15zM122 172h15v15h-15zM140 172h15v15h-15zM158 172h15v15h-15zM104 154h15v15h-15zM122 154h15v15h-15zM140 154h15v15h-15zM158 154h15v15h-15zM104 136h15v15h-15zM122 136h15v15h-15zM140 136h15v15h-15zM158 136h15v15h-15zM104 118h15v15h-15zM122 118h15v15h-15zM140 118h15v15h-15z"/>
+<text class="n" x="139" y="109">31</text>
+<text x="139" y="286">10/18</text>
+<path class="now" d="M190 244h15v15h-15zM208 244h15v15h-15zM226 244h15v15h-15zM244 244h15v15h-15zM190 226h15v15h-15zM208 226h15v15h-15zM226 226h15v15h-15zM244 226h15v15h-15zM190 208h15v15h-15zM208 208h15v15h-15zM226 208h15v15h-15zM244 208h15v15h-15zM190 190h15v15h-15zM208 190h15v15h-15zM226 190h15v15h-15zM244 190h15v15h-15zM190 172h15v15h-15zM208 172h15v15h-15zM226 172h15v15h-15zM244 172h15v15h-15zM190 154h15v15h-15zM208 154h15v15h-15zM226 154h15v15h-15zM244 154h15v15h-15zM190 136h15v15h-15zM208 136h15v15h-15zM226 136h15v15h-15zM244 136h15v15h-15z"/>
+<text class="n" x="224" y="127">28</text>
+<text x="224" y="286">10/19</text>
+<path class="now" d="M275 244h15v15h-15zM293 244h15v15h-15zM311 244h15v15h-15zM329 244h15v15h-15zM275 226h15v15h-15zM293 226h15v15h-15zM311 226h15v15h-15zM329 226h15v15h-15zM275 208h15v15h-15zM293 208h15v15h-15zM311 208h15v15h-15zM329 208h15v15h-15z"/>
+<text class="n" x="310" y="199">12</text>
+<text x="310" y="286">10/20</text>
+<path class="now" d="M361 244h15v15h-15zM379 244h15v15h-15zM397 244h15v15h-15zM415 244h15v15h-15z"/>
+<text class="n" x="396" y="235">4</text>
+<text x="396" y="286">10/21</text>
+<path class="now" d="M447 244h15v15h-15zM465 244h15v15h-15z"/>
+<text class="n" x="481" y="235">2</text>
+<text x="481" y="286">10/22</text>
+<text x="567" y="286">10/23</text>
+<rect class="mk" x="183" y="300" width="82" height="28"/><text class="mt" x="224" y="319">模組 0、1</text>
+<rect class="mk" x="269" y="300" width="39" height="28"/><text class="mt" x="289" y="319">2</text>
+<rect class="mk" x="312" y="300" width="82" height="28"/><text class="mt" x="353" y="319">3</text>
+<rect class="mk" x="441" y="300" width="82" height="28"/><text class="mt" x="481" y="319">4</text>
+<rect class="mk" x="526" y="300" width="82" height="28"/><text class="mt" x="567" y="319">5</text>
+</svg>
+                    <figcaption>每一格是一名個案，依發病日排列，資料截至 10/22。下方是各模組發生的時間。</figcaption>
+                </figure>
             </div>
         </section>
 
         <main>
             <div class="container">
-                <!-- Learning Map -->
-                <section class="learning-map">
-                    <h3>學習地圖</h3>
-                    <div class="map-progress">
-                        <div class="map-step current" data-module="module0" title="模組 0：學前準備">0</div>
-                        <div class="map-step" data-module="module1" title="模組 1：認識生成式 AI">1</div>
-                        <div class="map-step" data-module="module2" title="模組 2：Prompt 四要素">2</div>
-                        <div class="map-step" data-module="module3" title="模組 3：文書處理應用">3</div>
-                        <div class="map-step" data-module="module4" title="模組 4：資料整理應用">4</div>
-                        <div class="map-step" data-module="module5" title="模組 5：進階技巧">5</div>
-                    </div>
-                    <div class="overall-progress">
-                        <h4>0%</h4>
-                        <p>整體完成進度</p>
-                    </div>
-                </section>
-
-                <!-- Course Purpose -->
-                <section class="content-section">
-                    <h3>課程設計目的</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                        <div class="card">
-                            <h4 style="color: var(--primary-color); margin-bottom: 10px;">課前預習</h4>
-                            <p style="color: var(--text-muted); margin: 0;">在實體課程前建立基礎概念，讓您更有效地參與課堂互動。</p>
-                        </div>
-                        <div class="card">
-                            <h4 style="color: var(--primary-color); margin-bottom: 10px;">課後複習</h4>
-                            <p style="color: var(--text-muted); margin: 0;">透過互動練習強化學習成效，隨時回顧重要概念。</p>
-                        </div>
-                        <div class="card">
-                            <h4 style="color: var(--primary-color); margin-bottom: 10px;">自主學習</h4>
-                            <p style="color: var(--text-muted); margin: 0;">按照自己的步調持續精進技能，有 Prompt 食譜隨時查閱。</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Modules Section -->
                 <section>
-                    <h3 class="section-title">課程模組</h3>
-                    <p class="section-subtitle">共 6 個模組，建議依序完成。每個模組包含概念說明、互動練習與測驗。</p>
-
-                    <div class="modules-grid">
-                        <!-- Module 0 -->
-                        <div class="module-card" data-module="module0">
-                            <div class="module-header">
-                                <span class="module-number">模組 0</span>
-                                <h3 class="module-title">學前準備</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">課程介紹、AI 工具帳號設定、課前自我檢測</p>
-                                <div class="module-meta">
-                                    <span>約 10 分鐘</span>
-                                    <span>3 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module0.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
-
-                        <!-- Module 1 -->
-                        <div class="module-card" data-module="module1">
-                            <div class="module-header">
-                                <span class="module-number">模組 1</span>
-                                <h3 class="module-title">認識生成式 AI</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">AI 基本概念、能力與限制、資安規範與注意事項</p>
-                                <div class="module-meta">
-                                    <span>約 15 分鐘</span>
-                                    <span>4 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module1.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
-
-                        <!-- Module 2 -->
-                        <div class="module-card" data-module="module2">
-                            <div class="module-header">
-                                <span class="module-number">模組 2</span>
-                                <h3 class="module-title">Prompt 四要素</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">角色、任務、格式、限制 — 撰寫有效 Prompt 的核心技巧</p>
-                                <div class="module-meta">
-                                    <span>約 20 分鐘</span>
-                                    <span>7 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module2.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
-
-                        <!-- Module 3 -->
-                        <div class="module-card" data-module="module3">
-                            <div class="module-header">
-                                <span class="module-number">模組 3</span>
-                                <h3 class="module-title">文書處理應用</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">公文撰寫、會議紀錄、Email — 日常文書工作效率提升</p>
-                                <div class="module-meta">
-                                    <span>約 25 分鐘</span>
-                                    <span>5 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module3.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
-
-                        <!-- Module 4 -->
-                        <div class="module-card" data-module="module4">
-                            <div class="module-header">
-                                <span class="module-number">模組 4</span>
-                                <h3 class="module-title">資料整理應用</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">Excel 公式、資料摘要、圖表說明 — 數據處理好幫手</p>
-                                <div class="module-meta">
-                                    <span>約 25 分鐘</span>
-                                    <span>5 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module4.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
-
-                        <!-- Module 5 -->
-                        <div class="module-card" data-module="module5">
-                            <div class="module-header">
-                                <span class="module-number">模組 5</span>
-                                <h3 class="module-title">進階技巧</h3>
-                            </div>
-                            <div class="module-body">
-                                <p class="module-description">多輪對話、迭代優化、常見錯誤、持續學習資源</p>
-                                <div class="module-meta">
-                                    <span>約 15 分鐘</span>
-                                    <span>4 個單元</span>
-                                </div>
-                                <div class="module-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span class="progress-text">0% 完成</span>
-                                </div>
-                                <a href="modules/module5.html" class="btn btn-primary" style="width: 100%;">開始學習</a>
-                            </div>
-                        </div>
+                    <h3 class="section-title">值勤日程</h3>
+                    <p class="section-subtitle">建議依序進行，前面的決定會影響後面的劇情。已經常用 AI 的人，可以從模組 1 的新聞稿查核開始測試自己。</p>
+                    <div class="chapters">
+                    <a class="chapter" href="modules/module0.html" data-chapter="module0">
+                        <span class="chapter-when">10/19（一）早上</span>
+                        <span class="chapter-main">
+                            <strong>模組 0　學前準備：接班</strong>
+                            <span>五件工作各該用哪種工具，以及你的把握準不準。</span>
+                            <small>3 個單元，約 15 分鐘。演練：工具配置、判斷校準</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module1.html" data-chapter="module1">
+                        <span class="chapter-when">10/19（一）下午</span>
+                        <span class="chapter-main">
+                            <strong>模組 1　認識生成式 AI：能力、錯誤與界線</strong>
+                            <span>攔下一份十分鐘後要發的新聞稿，處理一份含個資的訪談紀錄。</span>
+                            <small>5 個單元，約 30 分鐘。演練：新聞稿查核、去識別化</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module2.html" data-chapter="module2">
+                        <span class="chapter-when">10/20（二）</span>
+                        <span class="chapter-main">
+                            <strong>模組 2　交辦的技術：從四要素到脈絡設計</strong>
+                            <span>23 所學校等著收通知。看 AI 在缺少資訊時怎麼猜，再寫一份自己的交辦。</span>
+                            <small>5 個單元，約 25 分鐘。演練：拆解實驗、實作</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module3.html" data-chapter="module3">
+                        <span class="chapter-when">10/20 至 10/21</span>
+                        <span class="chapter-main">
+                            <strong>模組 3　文書處理：從初稿到可以簽核</strong>
+                            <span>審一份看起來很標準的函稿，追查會議紀錄的來源，面對記者。</span>
+                            <small>5 個單元，約 30 分鐘。演練：審稿、溯源、分支情境</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module4.html" data-chapter="module4">
+                        <span class="chapter-when">10/22（四）</span>
+                        <span class="chapter-main">
+                            <strong>模組 4　資料與證據：驗算、判讀、查證</strong>
+                            <span>三個公式哪個會害你？曲線真的在下降嗎？五筆文獻哪幾筆是真的？</span>
+                            <small>5 個單元，約 30 分鐘。演練：壓力測試、曲線判讀、文獻查核</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module5.html" data-chapter="module5">
+                        <span class="chapter-when">10/23（五）</span>
+                        <span class="chapter-main">
+                            <strong>模組 5　代理人時代：授權、防線與綜合演習</strong>
+                            <span>給一個會自己寄信的 AI 設定權限，然後完成最後一天的六個決定。</span>
+                            <small>5 個單元，約 40 分鐘。演練：授權台、綜合演習、結業評量</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">尚未開始</span></span>
+                    </a>
                     </div>
                 </section>
 
-                <!-- Quick Links Section -->
-                <section class="content-section" style="margin-top: 40px;">
-                    <h3>快速連結</h3>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-                        <a href="recipes/prompt-recipes.html" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px;">
-                            <span style="font-size: 2.5rem;">📝</span>
-                            <div>
-                                <h4 style="color: var(--text-color); margin-bottom: 4px;">Prompt 食譜庫</h4>
-                                <p style="color: var(--text-muted); margin: 0; font-size: 0.9rem;">疾管署專用 Prompt 模板，一鍵複製使用</p>
-                            </div>
-                        </a>
-                        <a href="resources/links.html" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px;">
-                            <span style="font-size: 2.5rem;">🔗</span>
-                            <div>
-                                <h4 style="color: var(--text-color); margin-bottom: 4px;">學習資源連結</h4>
-                                <p style="color: var(--text-muted); margin: 0; font-size: 0.9rem;">精選免費學習平台與進階資源</p>
-                            </div>
-                        </a>
-                        <a href="certificate.html" class="card" style="text-decoration: none; display: flex; align-items: center; gap: 16px;">
-                            <span style="font-size: 2.5rem;">🎓</span>
-                            <div>
-                                <h4 style="color: var(--text-color); margin-bottom: 4px;">結業證書</h4>
-                                <p style="color: var(--text-muted); margin: 0; font-size: 0.9rem;">完成課程後領取結業證書</p>
-                            </div>
-                        </a>
-                    </div>
+                <section class="record" data-record>
+                    <h3 class="section-title">你的值勤紀錄</h3>
+                    <p class="section-subtitle">依各演練最近一次的結果計算，只存在這台電腦的瀏覽器。</p>
+                    <div class="record-grid"></div>
                 </section>
 
-                <!-- Tips Section -->
-                <section class="content-section" style="margin-top: 40px;">
-                    <h3>學習小提醒</h3>
-                    <div class="alert alert-info">
-                        <span class="alert-icon">💡</span>
-                        <div>
-                            <strong>自主學習節奏</strong>
-                            <p style="margin: 8px 0 0;">每個單元設計為 5-15 分鐘，您可以利用零碎時間學習。系統會自動儲存您的進度，隨時可以繼續。</p>
-                        </div>
-                    </div>
-                    <div class="alert alert-warning">
-                        <span class="alert-icon">⚠️</span>
-                        <div>
-                            <strong>資安提醒</strong>
-                            <p style="margin: 8px 0 0;">使用 AI 工具時，請勿輸入任何可識別個人身分的資料、機密文件或敏感資訊。</p>
-                        </div>
-                    </div>
+                <section class="more">
+                    <a href="recipes/prompt-recipes.html"><strong>Prompt 食譜庫</strong><span>151 個防疫業務模板，可搜尋、一鍵複製。新增「查核與代理」類別。</span></a>
+                    <a href="resources/links.html"><strong>學習資源</strong><span>法規原文、公部門指引，以及值得花時間的課程。</span></a>
+                    <a href="certificate.html"><strong>結業證書</strong><span>完成六個模組，結業評量達 80%。</span></a>
                 </section>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer>
             <div class="container">
-                <div class="footer-content">
-                    <div class="footer-section">
-                        <h4>關於本平台</h4>
-                        <p style="opacity: 0.8; font-size: 0.9rem;">
-                            本平台為疾病管制署第一年基礎班 AI 應用課程的線上自學資源，
-                            提供課前預習、課後複習及自主學習使用。
-                        </p>
-                    </div>
-                    <div class="footer-section">
-                        <h4>快速連結</h4>
-                        <ul>
-                            <li><a href="modules/module0.html">開始學習</a></li>
-                            <li><a href="recipes/prompt-recipes.html">Prompt 食譜</a></li>
-                            <li><a href="resources/links.html">學習資源</a></li>
-                            <li><a href="certificate.html">結業證書</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h4>外部資源</h4>
-                        <ul>
-                            <li><a href="https://learnprompting.org/" target="_blank">Learn Prompting</a></li>
-                            <li><a href="https://anthropic.skilljar.com/" target="_blank">Anthropic Academy</a></li>
-                            <li><a href="https://grow.google/ai-essentials/" target="_blank">Google AI Essentials</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <p>衛生福利部疾病管制署 AI 應用基礎班線上自學平台</p>
-                </div>
+                <p>衛生福利部疾病管制署 AI 應用基礎班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+                <p>學習紀錄只存在你的瀏覽器。<button type="button" class="link-btn" onclick="CDC_Learning.resetProgress()">清除所有紀錄</button></p>
             </div>
         </footer>
     </div>
