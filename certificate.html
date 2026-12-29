@@ -15,7 +15,7 @@
                     <div class="logo-icon">AI</div>
                     <div>
                         <h1>AI 應用課程</h1>
-                        <span class="logo-subtitle">疾病管制署 基礎班與中階班</span>
+                        <span class="logo-subtitle">疾病管制署 基礎班、中階班、進階班</span>
                     </div>
                 </div>
                 <button class="mobile-menu-btn">☰</button>
@@ -23,6 +23,7 @@
                     <ul>
                         <li><a href="index.html">基礎班</a></li>
                         <li><a href="intermediate/index.html">中階班</a></li>
+                        <li><a href="advanced/index.html">進階班</a></li>
                         <li><a href="recipes/prompt-recipes.html">Prompt 食譜</a></li>
                         <li><a href="resources/links.html">學習資源</a></li>
                     </ul>
@@ -34,10 +35,11 @@
             <div class="container">
                 <div class="content-section" style="margin-bottom: 30px;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">結業證書</h2>
-                    <p style="color: var(--text-muted);">完成該課程所有模組，且結業評量成績達 80% 以上，即可取得結業證書。兩門課程各有一張證書。</p>
+                    <p style="color: var(--text-muted);">完成該課程所有模組，且結業評量成績達 80% 以上，即可取得結業證書。三門課程各有一張證書。</p>
                     <div class="tabs" style="margin: 18px 0 0;">
                         <a class="tab" href="certificate.html" data-cert-course="basic">基礎班</a>
                         <a class="tab" href="certificate.html?course=mid" data-cert-course="mid">中階班</a>
+                        <a class="tab" href="certificate.html?course=adv" data-cert-course="adv">進階班</a>
                     </div>
                 </div>
 
@@ -115,10 +117,11 @@
 
     <script src="js/main.js"></script>
     <script>
-        var COURSE = /[?&]course=mid(&|$)/.test(location.search) ? 'mid' : 'basic';
+        var COURSE = (/[?&]course=(mid|adv)(&|$)/.exec(location.search) || [0, 'basic'])[1];
         var NAMES = {
             basic: { course: '「AI 應用基礎班」線上自學課程', file: 'AI應用基礎班結業證書', linkedin: 'AI 應用基礎班結業證書' },
-            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' }
+            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' },
+            adv: { course: '「AI 應用進階班」線上自學課程', file: 'AI應用進階班結業證書', linkedin: 'AI 應用進階班結業證書' }
         }[COURSE];
         var FONT = LANG === 'ja' ? '"Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif'
             : LANG === 'en' ? '"Segoe UI", Arial, "Microsoft JhengHei", sans-serif' : '"Microsoft JhengHei", sans-serif';
@@ -130,7 +133,7 @@
         // Check eligibility on load (must wait for DOMContentLoaded so loadProgress() runs first)
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('[data-cert-course="' + COURSE + '"]').classList.add('active');
-            if (COURSE === 'mid') document.getElementById('cert-back').href = 'intermediate/index.html';
+            if (COURSE !== 'basic') document.getElementById('cert-back').href = { mid: 'intermediate', adv: 'advanced' }[COURSE] + '/index.html';
             var details = CDC_Learning.isCertificateEligible(COURSE).details;
             var score = { c: details.examScore.correct, t: details.examScore.total, p: details.examScore.percentage };
 

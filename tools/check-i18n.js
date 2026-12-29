@@ -128,7 +128,7 @@ function ui(lang) {
     if (!exists(f)) return say(f, '缺少檔案');
     const U = load(f).UI;
     const keys = new Set();
-    const src = ['js/main.js', 'js/lab.js', 'js/lab-mid.js', 'certificate.html'].filter(exists);
+    const src = ['js/main.js', 'js/lab.js', 'js/lab-mid.js', 'js/lab-adv.js', 'certificate.html'].filter(exists);
     src.forEach(p => { for (const m of read(p).matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1]); });
     const main = read('js/main.js');
     for (const m of main.matchAll(/(?:title|start): '([^']+)'/g)) keys.add(m[1]);

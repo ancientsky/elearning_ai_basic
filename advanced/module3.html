@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 3：用 AI 寫分析程式：跑得動，不等於算得對 | 疾管署 AI 應用進階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用進階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第三年進階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="../intermediate/index.html">中階班</a></li>
+                        <li><a href="index.html" class="active">進階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">進階班模組 3　第 5 至 6 週　10/4 至 10/15</p>
+                <h2>用 AI 寫分析程式：跑得動，不等於算得對</h2>
+                <p>AI 寫程式很快，寫出來的也多半跑得動。真正的問題是，它不知道你的資料有哪些例外。這兩週要學會審查一段看不太懂的程式，以及解讀還沒到齊的數字。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv3">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>審查程式</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>即時推估</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>可重現的分析</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 3.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/adv3.jpg" src="../video/output/adv3.mp4" aria-label="進階班模組 3 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/adv3_用AI寫分析程式.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>審查程式：不會寫，也可以審</h3>
+<section data-lab="carry" data-carry="adv-w5"></section>
+<p>你比 AI 更清楚這份資料：哪些欄位常常空白，哪家醫院改過名字，一週從星期幾開始。審查的重點就是這些事，不是語法。</p>
+
+<section class="lab" data-lab="codereview" data-case="adv-code"></section>
+
+<h4>五個不用懂程式也能做的測試</h4>
+<ol>
+    <li><strong>對筆數：</strong>每一步前後各有幾筆，多了少了都要有理由。</li>
+    <li><strong>手算：</strong>自己準備五到十筆資料，先算好答案再跑。</li>
+    <li><strong>放怪資料：</strong>空白、重複、否定句、跨週的日期各放一筆。</li>
+    <li><strong>抽掉一個縣市：</strong>看它顯示「未收到」，還是顯示 0。</li>
+    <li><strong>和舊報表比：</strong>用去年已經公布的數字重算一次。</li>
+</ol>
+<p>2026 年一項研究讓 AI 代理分析臨床資料，程式都能執行，統計方法也選對了，但在納入條件的邊界、同時發生的事件上仍有錯誤。計畫寫得好不好，無法預測程式對不對（<a href="https://www.jmir.org/2026/1/e99597" target="_blank" rel="noopener">JMIR，2026</a>）。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>即時推估：最近幾天，永遠看起來在下降</h3>
+<p>今天發生的就診，不會今天就全部收到。直接把收到的畫出來，最後幾天一定往下掉。把還沒到的部分補回來，叫做即時推估（nowcasting）。</p>
+
+<section class="lab" data-lab="nowcast" data-case="adv-nowcast"></section>
+
+<h4>採用推估之前，先確認三件事</h4>
+<ul>
+    <li><strong>回測過嗎：</strong>用過去的資料，看實際數落在範圍內的比率，和它宣稱的一不一樣。</li>
+    <li><strong>延遲還一樣嗎：</strong>通報方式、傳送時間、連假，都會讓過去的規律失效。</li>
+    <li><strong>畫得出差別嗎：</strong>已收到的和推估的，要用不同的樣子呈現。</li>
+</ul>
+<p>美國 CDC 在<a href="https://www.cdc.gov/cfa-behind-the-model/php/data-research/nowcasting.html" target="_blank" rel="noopener">說明即時推估方法</a>時也提到，不做即時推估，最近的資料幾乎都會因為通報延遲而看起來在下降。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>可重現的分析：讓下一個人接得下去</h3>
+<p>用對話請 AI 分析一次，和每週都要跑的分析，要求完全不同。後者三個月後可能由另一位同事接手，那時沒有人記得當初怎麼問的。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要留下什麼</th><th>為什麼</th></tr></thead>
+<tbody>
+<tr><td>分析規格：定義、分母、排除條件</td><td>程式對不對，要有東西可以比</td></tr>
+<tr><td>程式與版本</td><td>知道哪一天改了什麼</td></tr>
+<tr><td>手算過的測試資料</td><td>每次修改後都能重跑一次</td></tr>
+<tr><td>原始資料的擷取時間</td><td>同一天的數字，不同時間抓會不一樣</td></tr>
+<tr><td>審查人與審查意見</td><td>寫的人和看的人要分開，就算寫的是 AI</td></tr>
+</tbody></table></div>
+<p>分析程式要在核可的環境裡執行，連線與權限都要限制。AI 寫的程式也可能安裝不明的套件，或把資料傳到外面，執行前要先看它會連到哪裡。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">先寫規格，再寫程式</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">資料分析</span><span class="recipe-tag">規格</span></div>
+        <div class="recipe-content" id="adv3-spec">我要分析以下資料。請先不要寫程式。
+
+【目的】[要回答的問題]
+【欄位】[名稱、意義、可能的值；不要貼入真實個資]
+【已知的例外】[例如：有 3 家醫院改名、星期日開始算一週]
+
+請先列出：
+1. 分子、分母、時間與地區的定義
+2. 會排除哪些資料，估計影響多少筆
+3. 空白、重複、「已排除」這類文字怎麼處理
+4. 沒有收到資料的單位怎麼顯示
+5. 你還需要問我的問題
+
+等我確認後，再依這份規格寫程式。程式每一步都要輸出處理前後的筆數。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-spec">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">產生測試資料</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">資料分析</span><span class="recipe-tag">驗證</span></div>
+        <div class="recipe-content" id="adv3-test">請依以下規格，做一份 10 筆的假資料，用來測試程式。
+
+【規格】[貼上]
+
+要求：
+- 每一筆都標明在測什麼（空白、重複、否定句、跨週日期、沒有資料的單位等）
+- 所有內容都是虛構的
+- 不要計算答案，留一欄空白讓我自己填
+
+另外列出：這 10 筆沒有測到的情況還有哪些。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-test">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="adv3-check"></section>
+
+<p>系統的各個部分都有了。10 月 18 日起，要證明它夠可靠，並找出它的弱點。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module4.html" class="btn btn-success complete-module" style="display: none;">進入模組 4</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用進階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/adv3.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+    <script src="../js/lab-adv.js"></script>
+</body>
+</html>

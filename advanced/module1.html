@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 1：架構與自主程度：選最簡單夠用的做法 | 疾管署 AI 應用進階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用進階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第三年進階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="../intermediate/index.html">中階班</a></li>
+                        <li><a href="index.html" class="active">進階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">進階班模組 1　第 1 至 2 週　9/6 至 9/17</p>
+                <h2>架構與自主程度：選最簡單夠用的做法</h2>
+                <p>廠商的提案用了五個代理，看起來很完整。接手後的第一件事，是決定哪些地方真的需要，以及它可以自己做到哪一步。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv1">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>接手訊號台</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>自主程度</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>能力的組合</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/adv1.jpg" src="../video/output/adv1.mp4" aria-label="進階班模組 1 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/adv1_架構與自主程度.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>接手：六件工作，各用多複雜的做法</h3>
+<section data-lab="carry" data-carry="adv-start"></section>
+<p>訊號台每天清晨整理四個來源的訊息：縣市通報、實驗室檢驗、急診就診、國際與媒體訊息，合計約 180 則。目前由兩位值班同仁從 05:30 做到 08:30，每天 6 人時。去年流感季有 9 起重要訊號，其中 2 起比媒體晚知道。</p>
+<p>你有十二週。11 月 26 日的審議會要決定，它能不能在 12 月 1 日起全天候運作。條件有四項：08:00 前完成晨報；漏掉的重要訊號不比人工多；所有對外的動作都由人核可；每月費用不超過 60,000 元。</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-arch"></section>
+
+<h4>四種做法，從簡單的開始試</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>做法</th><th>適合</th><th>代價</th></tr></thead>
+<tbody>
+<tr><td><strong>程式</strong></td><td>規則固定，答案唯一</td><td>遇到沒預期的格式會停下來</td></tr>
+<tr><td><strong>單次 AI 呼叫</strong></td><td>需要讀懂意思，但材料都在手上</td><td>不能自己去查</td></tr>
+<tr><td><strong>一個代理</strong></td><td>要一邊查，一邊決定下一步</td><td>時間與費用不固定，要設上限</td></tr>
+<tr><td><strong>多個代理分工</strong></td><td>可以拆成彼此獨立的部分，而且量大</td><td>互相溝通要花錢，錯誤也可能互相放大</td></tr>
+</tbody></table></div>
+<p>2025 年 12 月一項研究比較了 180 種代理配置。可以分頭進行的工作，多代理有幫助；需要依序推理的工作，各種多代理架構的表現都下降了 39% 至 70%。<a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener">論文</a>也提醒，彼此獨立、沒有協調者的代理，錯誤放大得最嚴重。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>自主程度：同一套系統，不同動作給不同的權限</h3>
+<p>「要不要讓它自動化」這個問題太大，沒有辦法回答。拆成一個一個動作，問題就清楚了：錯了收不收得回來？影響到誰？</p>
+
+<section class="lab" data-lab="desk" data-case="adv-autonomy"></section>
+
+<h4>什麼時候可以往上放一級</h4>
+<ul>
+    <li><strong>看攔截紀錄：</strong>人在核可時改了幾次、改了什麼。沒有紀錄，就沒有依據。</li>
+    <li><strong>一次只放一個動作：</strong>出問題時，才知道是哪一個放寬造成的。</li>
+    <li><strong>先寫好怎麼降回來：</strong>條件要有數字，由誰決定也要寫清楚。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>能力的組合：三樣不要同時給</h3>
+<p>單看每一項權限都很合理，合在一起才危險。Meta 在 2025 年 10 月提出一個容易記的原則：同一個代理，下面三種能力最多同時擁有兩種。三種都需要時，就要由人核可。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>能力</th><th>訊號台的例子</th><th>單獨擁有時的風險</th></tr></thead>
+<tbody>
+<tr><td>會讀不可信的內容</td><td>外電、社群貼文、來信附件</td><td>可能被內容裡的文字誤導</td></tr>
+<tr><td>看得到內部資料</td><td>醫院層級的就診數、檢驗結果</td><td>可能在不該出現的地方被引用</td></tr>
+<tr><td>能對外寄送或更動資料</td><td>查詢信、更新記憶、修改紀錄</td><td>可能做出收不回來的動作</td></tr>
+</tbody></table></div>
+<p>三種湊齊時，一段藏在網頁裡的文字就可能讓代理把內部資料寄出去。少了任何一種，這條路就走不完。這個原則是輔助，最小權限和人的核可仍然要做。</p>
+<h4>審查廠商提案時可以問的</h4>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">架構提案審查</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">設計</span><span class="recipe-tag">委外</span></div>
+        <div class="recipe-content" id="adv1-arch">以下是一份 AI 系統的架構提案。請以審查者的角度提問，不要替它辯護。
+
+【提案】[貼上]
+【工作的實際狀況】[每天的量、完成期限、費用上限、出錯的後果]
+
+請逐一列出每個元件，並回答：
+1. 這一步的規則固定嗎？固定的話，為什麼不用程式？
+2. 需要一邊查一邊決定下一步嗎？不需要的話，為什麼不用單次呼叫？
+3. 如果用了多個代理，這件工作可以拆成互相獨立的部分嗎？
+4. 有沒有哪個元件同時具備：讀外部內容、看內部資料、對外寄送？
+
+最後列出三個最該請廠商回答的問題，依重要性排序。提案沒有提到的資訊，請寫「提案未說明」。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-arch">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">授權表草稿</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">自主程度</span><span class="recipe-tag">權限</span></div>
+        <div class="recipe-content" id="adv1-level">請協助我替一套 AI 系統訂授權表。
+
+【系統會做的動作】[逐項列出]
+【可以用來核可的人力】[例如：每天早上一位同仁，30 分鐘]
+
+請做成表格，每個動作一列：
+1. 錯了能不能收回，要花多久
+2. 影響內部還是外部
+3. 建議的自主程度（只提建議／備妥由人送出／執行後立即通知／自動並留紀錄），附一句理由
+4. 降回上一級的條件，要有數字
+
+最後估算每天需要人核可幾次。超過可用的人力時，請指出哪些動作可以改成抽查。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-level">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="adv1-check"></section>
+
+<p>架構定案了。9 月 20 日起的兩週，要處理每天早上放進代理眼前的東西。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">進入模組 2</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用進階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/adv1.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+    <script src="../js/lab-adv.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /**
  * 疾管署 AI 應用課程 — 核心功能
  * 語言、進度、單元導覽、分頁、複製、檢核表、證書資格。
- * 情境模擬元件在 js/lab.js 與 js/lab-mid.js，各章劇情資料在 js/cases/*.js。
+ * 情境模擬元件在 js/lab.js、js/lab-mid.js 與 js/lab-adv.js，各章劇情資料在 js/cases/*.js。
  */
 
 // ==================== Language ====================
@@ -33,7 +33,13 @@ const MODULES = {
     mid3: { title: '測試與評估', units: 4 },
     mid4: { title: '流程與自動化', units: 4 },
     mid5: { title: '多語與對外服務', units: 4 },
-    mid6: { title: '治理與決策', units: 5 }
+    mid6: { title: '治理與決策', units: 5 },
+    adv1: { title: '架構與自主程度', units: 4 },
+    adv2: { title: '工具、脈絡與記憶', units: 4 },
+    adv3: { title: '用 AI 寫分析程式', units: 4 },
+    adv4: { title: '評測與紅隊', units: 4 },
+    adv5: { title: '上線與事故應變', units: 4 },
+    adv6: { title: '全署治理與決策', units: 5 }
 };
 
 const COURSES = {
@@ -44,9 +50,14 @@ const COURSES = {
     mid: {
         ids: ['mid1', 'mid2', 'mid3', 'mid4', 'mid5', 'mid6'],
         dir: 'intermediate/', exam: 'cdc_exam_mid', cert: 'certificate.html?course=mid', start: '開始試辦'
+    },
+    adv: {
+        ids: ['adv1', 'adv2', 'adv3', 'adv4', 'adv5', 'adv6'],
+        dir: 'advanced/', exam: 'cdc_exam_adv', cert: 'certificate.html?course=adv', start: '開始接手'
     }
 };
-const courseOf = id => (id.startsWith('mid') ? 'mid' : 'basic');
+// 模組與演練代號的開頭即課程：mid 中階班、adv 進階班，其餘為基礎班
+const courseOf = id => (/^(mid|adv)/.exec(id) || ['basic'])[0];
 const pageCourse = () => document.body.dataset.course || 'basic';
 const moduleUrl = id => BASE + COURSES[courseOf(id)].dir + 'module' + id.slice(-1) + '.html';
 
@@ -58,7 +69,9 @@ const STORAGE_KEYS = {
     EXAM: 'cdc_exam_best',              // 基礎班結業評量最佳成績
     EXAM_MID: 'cdc_exam_mid',           // 中階班結業評量最佳成績
     PLAN: 'cdc_ai_plan',                // 學員自訂的工作流程
+    EXAM_ADV: 'cdc_exam_adv',           // 進階班結業評量最佳成績
     MID_PLAN: 'cdc_mid_plan',           // 中階班的試辦提案
+    ADV_PLAN: 'cdc_adv_plan',           // 進階班的系統說明書
     BRIEF: 'cdc_brief_draft'            // 基礎班模組 2 實作的草稿
 };
 // 進度、成績與演練結果三種語言共用；學員自己寫的文字各語言分開存
@@ -463,11 +476,16 @@ function renderRecord() {
             build: ['知識與流程', '讓系統拿到對的資料、停在對的地方'],
             eval: ['測試與監測', '在別人發現之前先發現'],
             govern: ['治理與應變', '出事時知道誰做什麼']
+        },
+        adv: {
+            design: ['架構與自主程度', '選最簡單夠用的做法，決定它能走多遠'],
+            build: ['工具與分析', '讓代理和程式錯了會被看見'],
+            assure: ['評測與紅隊', '在別人之前找到自己的弱點'],
+            run: ['營運與治理', '出事時收得住，全署看得清楚']
         }
     }[pageCourse()];
-    // 中階班的演練代號以 mid 開頭
     const results = Object.entries(getLabResults())
-        .filter(([id, r]) => r.max > 0 && (id.startsWith('mid') ? 'mid' : 'basic') === pageCourse()).map(([, r]) => r);
+        .filter(([id, r]) => r.max > 0 && courseOf(id) === pageCourse()).map(([, r]) => r);
     Object.entries(skills).forEach(([key, words]) => {
         const [name, desc] = words.map(w => T(w));
         const mine = results.filter(r => r.skill === key);
@@ -497,8 +515,8 @@ function saveExamScore(correct, total, course) {
 }
 
 function getFinalExamScore(course) {
-    if (course === 'mid') {
-        const best = readStore(STORAGE_KEYS.EXAM_MID, { correct: 0, total: 10 });
+    if (course && course !== 'basic') {
+        const best = readStore(COURSES[course].exam, { correct: 0, total: 10 });
         return { correct: best.correct, total: best.total, percentage: Math.round((best.correct / best.total) * 100) };
     }
     const legacy = readStore(STORAGE_KEYS.QUIZ_RESULTS, {}).module5 || {};
@@ -543,7 +561,7 @@ function generateCertificateId(name, dateStr, score, course) {
         h2 = ((h2 << 5) + h2 + c) | 0;
     }
     const hex = n => Math.abs(n).toString(16).toUpperCase().padStart(8, '0').slice(-4);
-    return (course === 'mid' ? 'TW-CDC-OASIS-M-' : 'TW-CDC-OASIS-') + dateStr.replace(/[/-]/g, '') + '-' + hex(h1) + hex(h2);
+    return 'TW-CDC-OASIS-' + ({ mid: 'M-', adv: 'A-' }[course] || '') + dateStr.replace(/[/-]/g, '') + '-' + hex(h1) + hex(h2);
 }
 
 function resetProgress() {

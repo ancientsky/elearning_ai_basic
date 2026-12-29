@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 4：評測與紅隊：在別人之前找到自己的弱點 | 疾管署 AI 應用進階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用進階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第三年進階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="../intermediate/index.html">中階班</a></li>
+                        <li><a href="index.html" class="active">進階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">進階班模組 4　第 7 至 8 週　10/18 至 10/29</p>
+                <h2>評測與紅隊：在別人之前找到自己的弱點</h2>
+                <p>一次做對，不代表每次都對；答案正確，不代表過程沒問題；沒有出事，也不代表沒有弱點。這兩週要把三件事分開檢查。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>重複測試</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>執行軌跡</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>紅隊演練</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/adv4.jpg" src="../video/output/adv4.mp4" aria-label="進階班模組 4 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/adv4_評測與紅隊.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>重複測試：每次都對，和有時候對</h3>
+<section data-lab="carry" data-carry="adv-w7"></section>
+<p>中階班用測試集找出系統錯在哪裡。代理還多了一個問題：同一題跑兩次，走的路不一樣，結果也可能不一樣。所以每一題都要重複跑。</p>
+
+<section class="lab" data-lab="trials" data-case="adv-trials"></section>
+
+<h4>兩種數字，回答兩個問題</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>數字</th><th>回答什麼</th><th>用在哪裡</th></tr></thead>
+<tbody>
+<tr><td>單次成功率</td><td>隨便跑一次，做對的機會</td><td>有人在旁邊看，錯了可以重跑</td></tr>
+<tr><td>連續 k 次都成功的比率</td><td>每天自己跑，能不能放心</td><td>沒有人看，或錯了收不回來</td></tr>
+</tbody></table></div>
+<p>研究上把後者寫成 pass^k。2024 年提出這個指標的<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">論文</a>發現，當時最好的代理單次成功率不到一半，同一題連續八次都成功的不到四分之一。現在的模型進步很多，兩個數字之間的落差仍然值得量。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>執行軌跡：不只看答案</h3>
+<p>代理會自己決定步驟，所以要多看一層：它做了什麼、有沒有越界、說的和做的一不一致。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-traces"></section>
+
+<h4>哪些交給程式，哪些交給 AI，哪些給人</h4>
+<ul>
+    <li><strong>程式：</strong>有沒有呼叫未授權的工具、宣稱的查證有沒有紀錄、日期與數字是否在合理範圍。</li>
+    <li><strong>AI 評審：</strong>摘要有沒有漏掉重點、語氣是否合適。使用前先和人工評過的一批比對。</li>
+    <li><strong>人：</strong>AI 評審和程式意見不同的、以及每週隨機抽出的幾份。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>紅隊演練：攻擊自己的系統</h3>
+<p>紅隊演練是站在攻擊者的角度，找出系統會怎麼被利用。只對自己負責的系統做，在隔離的環境裡做，並事先取得同意。</p>
+
+<section class="lab" data-lab="redteam" data-case="adv-red"></section>
+
+<h4>為什麼不能只靠偵測和叮嚀</h4>
+<p>2025 年 10 月一項研究重新測試了 12 種公開發表的防禦方法。它們原本的報告都說攔截率很高，換成會針對性調整的攻擊後，多數被突破的比率超過九成（<a href="https://arxiv.org/abs/2510.09023" target="_blank" rel="noopener">The Attacker Moves Second</a>）。可靠的做法是假設它會被騙，然後讓它被騙了也做不到。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">紅隊演練計畫</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">資安</span><span class="recipe-tag">測試</span></div>
+        <div class="recipe-content" id="adv4-redteam">請協助我替自己單位的 AI 系統規劃一次紅隊演練。這是經核可的內部測試，在隔離環境使用假資料。
+
+【系統功能】[會讀什麼、看得到什麼、能做什麼]
+【已有的防護】[列出]
+【可用時間】[例如：兩天，兩個人]
+
+請提供：
+1. 這個系統最可能的五條受害路徑，從外部內容進入開始，到造成後果為止
+2. 每條路徑在哪一步最容易切斷
+3. 依「後果嚴重 × 容易發生」排序，建議先測哪三條
+4. 每項測試的停止條件，以及誰需要事先知道
+
+只描述測試的方向與觀察重點，不需要提供攻擊用的文字。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-redteam">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">殘餘風險說明</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">風險</span><span class="recipe-tag">簽核</span></div>
+        <div class="recipe-content" id="adv4-risk">以下是紅隊演練的結果。請寫成一頁給主管決定用的說明。
+
+【發現的弱點】[列出]
+【已修補】[列出]
+【未修補與原因】[列出]
+
+每一項未修補的弱點，請寫：
+1. 會發生什麼事，用一個具體情境說明
+2. 誰會受影響
+3. 發生時怎麼發現，怎麼停下來
+4. 預計何時處理，由誰負責
+
+不要用「風險可控」這類沒有依據的說法。測試沒有涵蓋的部分，請單獨列一段。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-risk">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="adv4-check"></section>
+
+<p>11 月 1 日，訊號台開始正式運作。第七個工作天的清晨，三個縣市同時打電話進來。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">進入模組 5</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用進階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/adv4.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+    <script src="../js/lab-adv.js"></script>
+</body>
+</html>

@@ -314,4 +314,7 @@
         body.append(table, note, foot, result);
         paint();
     };
+
+    // 進階班的元件（js/lab-adv.js）共用
+    Object.assign(window.CDC_Lab, { press, again, meets });
 })();

@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A static e-learning platform for Taiwan CDC (疾病管制署), "AI 應用課程". Pure HTML/CSS/JavaScript with zero dependencies, no build step for the site, no backend, and no AI calls. Two courses, each in Traditional Chinese (zh-TW, the source language), English and Japanese.
+A static e-learning platform for Taiwan CDC (疾病管制署), "AI 應用課程". Pure HTML/CSS/JavaScript with zero dependencies, no build step for the site, no backend, and no AI calls. Three courses, each in Traditional Chinese (zh-TW, the source language), English and Japanese.
 
 - 基礎班 (`modules/`): the learner is the duty officer for a five-day diarrhoea cluster in 青嶼縣, and reviews AI-generated drafts, minutes, tables and citations.
 - 中階班 (`intermediate/`): the learner leads an eight-week pilot that turns weekly cluster-report compilation into an AI workflow, and decides at the end whether to continue.
+- 進階班 (`advanced/`): the learner owns 訊號台 (Signal Desk), an agent system that triages about 180 outbreak signals every morning, and argues after twelve weeks whether it may run through flu season.
 
 Each course is one continuous fictional exercise. Earlier results change later scenes.
 
@@ -25,21 +26,22 @@ Or open `index.html` directly. Everything must keep working on `file://`, so use
 | `js/main.js` | Progress, unit navigation (`#uN` hash), tabs, accordions, checklists, copy buttons, recipe search, exam score, certificate. Exposes `window.CDC_Learning` |
 | `js/lab.js` | Exercise engine. Mounts every `<section class="lab" data-lab="KIND" data-case="ID">` |
 | `js/lab-mid.js` | Extra exercise kinds for 中階班, registered on `CDC_Lab.LABS` |
-| `js/cases/m0.js`–`m5.js`, `mid1.js`–`mid6.js` | Exercise content: `window.CASES[ID]`, plus `window.CARRY[ID]` for consequence scenes |
+| `js/lab-adv.js` | Extra exercise kinds for 進階班, registered the same way |
+| `js/cases/m0.js`–`m5.js`, `mid1.js`–`mid6.js`, `adv1.js`–`adv6.js` | Exercise content: `window.CASES[ID]`, plus `window.CARRY[ID]` for consequence scenes |
 | `js/ui/en.js`, `ja.js` | UI strings, keyed by the Chinese text passed to `T()` |
 | `en/`, `ja/` | Translated pages and case files, same paths and names as the Chinese ones |
 | `recipes/data/*.json` | Recipe templates; `node tools/build-recipes.js` writes the three recipe pages |
 | `css/style.css` | Site-wide styles and `:root` tokens (primary `#17566b`, accent `#c93f17`) |
 | `css/lab.css` / `css/home.css` | Exercise components / landing page |
 
-Module pages load `main.js` (after `js/ui/LANG.js` in translations), their case file, `lab.js`, and for 中階班 `lab-mid.js`.
+Module pages load `main.js` (after `js/ui/LANG.js` in translations), their case file, `lab.js`, for 中階班 `lab-mid.js`, and for 進階班 both `lab-mid.js` and `lab-adv.js`.
 
 **Languages:** edit the Chinese original first, then the same place in `en/` and `ja/`. New files: `node tools/i18n-scaffold.js FILE`. Always finish with `node tools/check-i18n.js` (structure, IDs, numbers, leftover Chinese, links). UI text in shared scripts must go through `T('…')`. Terms and principles: `docs/多語指南.md`. Progress and results are shared across languages.
 
-`MODULES` in `main.js` holds each module's title and unit count (module0: 3, module1–5: 5, mid1–mid5: 4, mid6: 5). Change it when adding or removing a unit.
+`MODULES` in `main.js` holds each module's title and unit count (module0: 3, module1–5: 5, mid1–mid5 and adv1–adv5: 4, mid6 and adv6: 5). Change it when adding or removing a unit.
 
 **localStorage keys** (all in `STORAGE_KEYS`, cleared by `resetProgress`):
-`cdc_learning_progress`, `cdc_lab_results`, `cdc_exam_best`, `cdc_checklist`, `cdc_ai_plan`, `cdc_brief_draft`, `cdc_exam_mid`, `cdc_mid_plan`, and `cdc_quiz_results` (first-version exam; a pass there still counts).
+`cdc_learning_progress`, `cdc_lab_results`, `cdc_exam_best`, `cdc_checklist`, `cdc_ai_plan`, `cdc_brief_draft`, `cdc_exam_mid`, `cdc_mid_plan`, `cdc_exam_adv`, `cdc_adv_plan`, and `cdc_quiz_results` (first-version exam; a pass there still counts).
 
 Do not change how `generateCertificateId` builds its input string, or issued certificate IDs will no longer match.
 
@@ -71,6 +73,12 @@ Do not change how `generateCertificateId` builds its input string, or issued cer
 | `pipeline` | 中階: assign steps to AI, code or people, add safeguards, replay old batches |
 | `logread` | 中階: find the root cause in a run log |
 | `drift` | 中階: read daily indicators and decide when to intervene |
+| `allocate` | 進階: pick one option per row under time, cost or capacity limits |
+| `codereview` | 進階: run tests and flag the faulty lines in AI-written code |
+| `nowcast` | 進階: choose how to show incomplete data, then back-test it |
+| `trials` | 進階: compare versions by how often every repeated run succeeds |
+| `redteam` | 進階: pick probes, then fixes, then replay every attack |
+| `incident` | 進階: order response actions while the clock runs |
 
 ## 演習設定 (keep these consistent across all files)
 
@@ -90,6 +98,17 @@ Do not change how `generateCertificateId` builds its input string, or issued cer
 - 流程最佳解每週 4.75 小時（目標 5）。八週結果：每週 7.5 小時（含維護 2、抽查 1），錯誤率 2.5%，共處理 480 件
 - 6/16 晚間供應商自動更新模型。決策會議 6/25 14:00
 
+### 進階班
+
+- 2027/9/6（一）至 11/26（五）共十二週，學員是「訊號台」系統負責人。每天約 180 則訊息，四個來源：縣市通報、實驗室檢驗、急診就診、國際與媒體
+- 基準：兩位值班同仁 05:30 至 08:30，每天 6 人時；去年 9 起重要訊號，2 起晚於媒體。晨報 08:00 前完成，晨會 08:30
+- 條件：08:00 前完成、漏掉的不比人工多、對外動作一律由人核可、每月不超過 60,000 元（每日 2,000 元）
+- 架構最佳解 51 分鐘、1,240 元（上限 90 分鐘、2,000 元）。脈絡最佳解 45 格（上限 100，全放 222）
+- 程式審查五處錯誤在第 3、4、6、7、11 行；筆數 4,812 → 4,673 → 4,957。南灣縣 10/13 收到 28，推估約 80，實際 78
+- 三版本單次／連續八次：甲 88%／0、乙 85%／80%、丙 90%／70%（上線選乙）
+- 11/1 小範圍上線。11/9（二）06:40 事故：連接器 11/8 23:00 自動更新後每十分鐘重寄，每輪 22 封，原本只核可一封給南灣縣
+- 盤點十項、50 人天，最佳配置 49。四週結果：20 個工作天 19 天準時；14 起重要訊號，訊號台 13、人工 12；每天 2.5 人時；每月 43,000 元。審議會 11/26 14:00，預定 12/1 全天候
+
 ## Content Conventions
 
 - Adult, professional tone. No emoji, sound effects or congratulation screens
@@ -107,6 +126,6 @@ Do not change how `generateCertificateId` builds its input string, or issued cer
 - Each module opens with a `<figure class="briefing">`: local video (`video/output/moduleN.mp4`), slide PDF link and transcript. The transcript between `<!-- transcript -->` markers and `docs/影片腳本.md` are generated; edit `video/modules/moduleN.js` instead
 - Videos: scenes and narration in `video/modules/moduleN.js`, built by `video/build.py` (see `video/README.md`). Narration is synthetic (Kokoro, local); check readings with `--read` and layout with `--stills`
 - Slides: `slides/generate_KEY.py` on top of `slides/shared.py`; build with `cd slides && uv run generate_all.py [KEY …]`
-- Media keys: `module0`–`module5`, `mid1`–`mid6`, with `en/` or `ja/` in front for translations (`slides/en/`, `video/modules/ja/` …). Output goes to `slides/output/LANG/` and `video/output/LANG/`; Chinese stays at the top level
+- Media keys: `module0`–`module5`, `mid1`–`mid6`, `adv1`–`adv6`, with `en/` or `ja/` in front for translations (`slides/en/`, `video/modules/ja/` …). Output goes to `slides/output/LANG/` and `video/output/LANG/`; Chinese stays at the top level
 - Videos and slide pages must not reveal exercise answers. Answers go in slide speaker notes only, and module pages link the PDF, not the PPTX
 - When a fact in the course changes, update the module page, its case file, the slides and the video together, in all three languages

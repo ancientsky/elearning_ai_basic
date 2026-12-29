@@ -15,7 +15,7 @@
                     <div class="logo-icon">AI</div>
                     <div>
                         <h1>AI活用講座</h1>
-                        <span class="logo-subtitle">台湾CDC 基礎コース・中級コース</span>
+                        <span class="logo-subtitle">台湾CDC 基礎・中級・上級コース</span>
                     </div>
                 </div>
                 <button class="mobile-menu-btn">☰</button>
@@ -23,6 +23,7 @@
                     <ul>
                         <li><a href="index.html">基礎コース</a></li>
                         <li><a href="intermediate/index.html">中級コース</a></li>
+                        <li><a href="advanced/index.html">上級コース</a></li>
                         <li><a href="recipes/prompt-recipes.html">プロンプト集</a></li>
                         <li><a href="resources/links.html">学習リソース</a></li>
                     </ul>
@@ -34,10 +35,11 @@
             <div class="container">
                 <div class="content-section" style="margin-bottom: 30px;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">修了証</h2>
-                    <p style="color: var(--text-muted);">コースの全モジュールを完了し、修了評価で80%以上を取ると、修了証を取得できます。修了証は2つのコースそれぞれにあります。</p>
+                    <p style="color: var(--text-muted);">コースの全モジュールを完了し、修了評価で80%以上を取ると、修了証を取得できます。修了証は3つのコースそれぞれにあります。</p>
                     <div class="tabs" style="margin: 18px 0 0;">
                         <a class="tab" href="certificate.html" data-cert-course="basic">基礎コース</a>
                         <a class="tab" href="certificate.html?course=mid" data-cert-course="mid">中級コース</a>
+                        <a class="tab" href="certificate.html?course=adv" data-cert-course="adv">上級コース</a>
                     </div>
                 </div>
 
@@ -116,10 +118,11 @@
     <script src="../js/ui/ja.js"></script>
     <script src="../js/main.js"></script>
     <script>
-        var COURSE = /[?&]course=mid(&|$)/.test(location.search) ? 'mid' : 'basic';
+        var COURSE = (/[?&]course=(mid|adv)(&|$)/.exec(location.search) || [0, 'basic'])[1];
         var NAMES = {
             basic: { course: '「AI 應用基礎班」線上自學課程', file: 'AI應用基礎班結業證書', linkedin: 'AI 應用基礎班結業證書' },
-            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' }
+            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' },
+            adv: { course: '「AI 應用進階班」線上自學課程', file: 'AI應用進階班結業證書', linkedin: 'AI 應用進階班結業證書' }
         }[COURSE];
         var FONT = LANG === 'ja' ? '"Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif'
             : LANG === 'en' ? '"Segoe UI", Arial, "Microsoft JhengHei", sans-serif' : '"Microsoft JhengHei", sans-serif';
@@ -131,7 +134,7 @@
         // Check eligibility on load (must wait for DOMContentLoaded so loadProgress() runs first)
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('[data-cert-course="' + COURSE + '"]').classList.add('active');
-            if (COURSE === 'mid') document.getElementById('cert-back').href = 'intermediate/index.html';
+            if (COURSE !== 'basic') document.getElementById('cert-back').href = { mid: 'intermediate', adv: 'advanced' }[COURSE] + '/index.html';
             var details = CDC_Learning.isCertificateEligible(COURSE).details;
             var score = { c: details.examScore.correct, t: details.examScore.total, p: details.examScore.percentage };
 

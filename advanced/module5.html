@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 5：上線與事故應變：出事時收得住 | 疾管署 AI 應用進階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用進階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第三年進階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="../intermediate/index.html">中階班</a></li>
+                        <li><a href="index.html" class="active">進階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">進階班模組 5　第 9 至 10 週　11/1 至 11/12</p>
+                <h2>上線與事故應變：出事時收得住</h2>
+                <p>上線不是一個時間點，是一段逐步放開的過程。這兩週會真的出一次事，你要在 110 分鐘內處理完，然後讓它不會再用同樣的方式發生。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv5">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>逐步上線</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>事故應變</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>警示設計</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 5.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/adv5.jpg" src="../video/output/adv5.mp4" aria-label="進階班模組 5 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/adv5_上線與事故應變.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>逐步上線：每一步都有退路</h3>
+<section data-lab="carry" data-carry="adv-w9"></section>
+<p>測試環境裡的資料不會半夜改格式，也不會有人在 07:50 打電話來催。所以上線要分階段，每個階段都先寫好往前走和退回去的條件。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>階段</th><th>誰看得到結果</th><th>往下一步的條件</th><th>退回的條件</th></tr></thead>
+<tbody>
+<tr><td><strong>並行</strong><br>9/20 至 10/29</td><td>只有系統負責人。人工晨報照常</td><td>連續 10 天沒有漏掉人工找到的重要訊號</td><td>漏掉任何一起</td></tr>
+<tr><td><strong>小範圍</strong><br>11/1 至 11/26</td><td>值班同仁與組長。對外動作由人送出</td><td>準時率 95%，誤寄 0 次</td><td>任何一次未經核可的對外動作</td></tr>
+<tr><td><strong>全面</strong><br>12/1 起，待審議</td><td>全署晨會</td><td>每季重新審查</td><td>抽查 10 則錯 3 則，當天降級</td></tr>
+</tbody></table></div>
+<h4>先說好「正常」是什麼</h4>
+<p>服務目標要用同仁在意的事來寫。例如：「每 20 個工作天，至少 19 天在 08:00 前完成晨報。」容許的那一天是用來更新和演練的。用完了，就先停止改動，把穩定度找回來。</p>
+<ul>
+    <li><strong>每個工具都能單獨停用：</strong>寄信出問題時，不必關掉整個訊號台。</li>
+    <li><strong>停用的人是值班同仁：</strong>不必等廠商，也不必等到上班。</li>
+    <li><strong>備援每月練一次：</strong>沒有練過的備援，要當作沒有。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>事故應變：11 月 9 日，06:40</h3>
+<p>接下來的演練有時間壓力。每個動作都要花時間，做的先後會影響結果。可以重來，但建議第一次就照平常的反應做。</p>
+
+<section class="lab" data-lab="incident" data-case="adv-incident"></section>
+
+<h4>把順序寫下來，貼在值班的位子上</h4>
+<ol>
+    <li><strong>止住：</strong>關掉出問題的那一項。</li>
+    <li><strong>通報：</strong>已知、未知、正在做什麼，三句話。</li>
+    <li><strong>保存：</strong>紀錄、版本、設定，先存再動。</li>
+    <li><strong>查明：</strong>從結果往回找第一個出錯的地方。</li>
+    <li><strong>更正：</strong>告訴對方事實、要不要做什麼、何時再說明。</li>
+    <li><strong>還原與重測：</strong>重現一次問題，確認不會再發生，才重新開啟。</li>
+</ol>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>警示設計：會響的，都值得接</h3>
+<p>事故檢討發現，那天清晨手機其實響過。只是前一週響了 61 次，58 次都不需要處理。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-alerts"></section>
+
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">事故應變卡</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">事故</span><span class="recipe-tag">值班</span></div>
+        <div class="recipe-content" id="adv5-runbook">請把以下系統資訊，整理成一張值班同仁用的應變卡。清晨六點、第一次遇到的人也要能照著做。
+
+【系統與功能】[列出]
+【每項功能怎麼單獨停用】[步驟]
+【聯絡人】[職稱與順位，不要填個人電話]
+【備援做法】[說明]
+
+格式：
+- 第一行寫「先做這件事」
+- 每一步一句話，動詞開頭，附上完成後會看到什麼
+- 依序是：停止、通報、保存、查明、更正、還原
+- 標出哪些事不要自己決定，要先問誰
+
+整張不超過 300 字。資訊不足的步驟請寫「待補」，不要自行補上。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-runbook">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">更正說明</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">對外說明</span><span class="recipe-tag">更正</span></div>
+        <div class="recipe-content" id="adv5-notice">我們的系統誤寄了以下內容。請擬一封更正說明，由值班主管核可後寄出。
+
+【誤寄的內容】[貼上]
+【收件人】[例如：22 個縣市衛生局]
+【已確認的事實】[列出]
+【還不知道的事】[列出]
+
+請依序寫：
+1. 第一句就說明事實：有沒有這件事
+2. 收到的人需要做什麼、不需要做什麼；已經採取行動的怎麼辦
+3. 目前的處理狀況
+4. 下一次說明的時間
+
+不超過 200 字。不要用「造成困擾敬請見諒」代替說明，不要寫還沒確認的原因。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-notice">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="adv5-check"></section>
+
+<p>事故檢討會後，副署長交辦了一件更大的事：把全署正在用的 AI 都列出來。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module6.html" class="btn btn-success complete-module" style="display: none;">進入模組 6</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用進階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/adv5.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+    <script src="../js/lab-adv.js"></script>
+</body>
+</html>

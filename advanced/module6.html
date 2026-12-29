@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 6：全署治理與決策：把有限的注意力放對地方 | 疾管署 AI 應用進階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用進階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第三年進階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="../intermediate/index.html">中階班</a></li>
+                        <li><a href="index.html" class="active">進階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">進階班模組 6　第 11 至 12 週　11/15 至 11/26</p>
+                <h2>全署治理與決策：把有限的注意力放對地方</h2>
+                <p>你處理好了一套系統，現在要面對十套。審查的人力有限，契約要續約，11 月 26 日還要說明訊號台能不能啟用。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv6">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>盤點與分級</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>契約</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>系統說明書</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>綜合演習</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>結業評量</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 6.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/adv6.jpg" src="../video/output/adv6.mp4" aria-label="進階班模組 6 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/adv6_全署治理與決策.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>盤點與分級：不是每一套都要看得一樣深</h3>
+<section data-lab="carry" data-carry="adv-w11"></section>
+<p>第一次盤點，各組交回來十項。其中三項是資訊單位原本不知道的。先謝謝願意寫出來的同仁，下一次才會有人願意寫。</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-registry"></section>
+
+<h4>法規與指引，目前到哪裡</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>文件</th><th>和盤點有關的內容</th><th>狀態</th></tr></thead>
+<tbody>
+<tr><td>人工智慧基本法</td><td>第 19 條：政府使用 AI 執行業務，應進行風險評估、規劃因應措施，並訂定使用規範或內控管理機制</td><td>2026 年 1 月 14 日施行</td></tr>
+<tr><td>人工智慧風險分類框架</td><td>三大類、20 個子類別，包含過度依賴、代理執行授權外的行為。以「盤點、識別、評估、應對」四步驟使用</td><td>數發部，2026 年 7 月公布 1.0 版</td></tr>
+<tr><td>雇主運用人工智慧之勞動權益保障指引</td><td>錄取、考核等重要決定，最終宜由人判斷，由雇主負責。整理自現行法令，不是新的法律</td><td>勞動部與數發部，2026 年 12 月</td></tr>
+</tbody></table></div>
+<p>風險分類框架沒有直接替每一種應用貼上「高」或「低」的標籤，要由各機關依自己的用途判斷。條文請以<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">全國法規資料庫</a>為準，引用前重新確認是否有修正。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>契約：出事時幫得上忙嗎</h3>
+<p>多數 AI 系統由廠商維運。契約寫的是平常沒有人會看的事，直到需要的那一天。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-contract"></section>
+
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">契約條款檢視</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">採購</span><span class="recipe-tag">委外</span></div>
+        <div class="recipe-content" id="adv6-contract">以下是 AI 系統維運契約的條款草案。請以機關承辦人的角度檢視。這是初步整理，最後由採購與法制單位確認。
+
+【條款】[貼上，移除廠商名稱與金額]
+【過去發生過的問題】[列出]
+
+請逐條回答：
+1. 過去的問題再發生一次時，這一條幫得上忙嗎
+2. 有沒有「得」「必要時」「另議」這類沒有說清楚的字
+3. 建議的修改文字，一句話
+
+另外檢查是否缺少：更新前通知與重測、資料用途限制、紀錄由機關保存、事故通報時限、終止時的移轉。
+不要引用你不確定的法條。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv6-contract">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">AI 使用盤點表</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">盤點</span><span class="recipe-tag">治理</span></div>
+        <div class="recipe-content" id="adv6-inventory">請把以下各組回報的內容，整理成 AI 使用盤點表。
+
+【回報內容】[貼上]
+
+欄位：
+1. 名稱與用途
+2. 使用的人，以及會受影響的人
+3. 會不會影響個人的權益、健康或補助
+4. 處理的資料類型
+5. 使用署內帳號還是個人帳號
+6. 出錯時，受影響的人有沒有機會知道並提出異議
+7. 建議的審查深度，附一句理由
+
+資訊不足時寫「待詢問」，並列出要問的問題。不要因為用了較新的技術就提高等級。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv6-inventory">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>系統說明書：換你自己的系統</h3>
+<p>挑一套你們單位正在用，或準備要用的系統，把這六章的決定寫成一頁。右側會提醒你還沒想清楚的地方。</p>
+
+<section class="lab" data-lab="planner" data-case="adv-plan"></section>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>綜合演習：啟用前的最後五天</h3>
+<section data-lab="carry" data-carry="adv-before-final"></section>
+<section class="lab" data-lab="story" data-case="adv-final"></section>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>結業評量</h3>
+<p>題目來自六個模組。答錯的題目會說明原因，可以重考。</p>
+
+<section class="lab" data-lab="exam" data-case="adv-exam"></section>
+
+<p>六個模組都完成，而且評量達 80%，就可以領取<a href="../certificate.html?course=adv">進階班結業證書</a>。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="../certificate.html?course=adv" class="btn btn-success complete-module" style="display: none;">查看結業證書</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用進階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/adv6.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+    <script src="../js/lab-adv.js"></script>
+</body>
+</html>
