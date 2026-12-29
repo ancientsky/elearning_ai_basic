@@ -67,11 +67,22 @@
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 02 s, captioned. Narration is AI-generated speech</p></figcaption>
     <video controls preload="none" playsinline poster="../../video/output/en/mid3.jpg" src="../../video/output/en/mid3.mp4" aria-label="Intermediate Module 3 briefing video"></video>
     <div class="briefing-more">
         <a href="../../slides/output/en/mid3.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>The first version of the assistant for incoming reports is ready. You tried it a few times, and it all looked right. Is that good enough?</p>
+<p>In a trial, what you have at hand is mostly tidy data. Nobody knows how it handles reports written other ways. To answer that, you need a test set.</p>
+<p>A test set is a group of questions with reference answers. Later, if you change the model, the instructions or the documents, rerun the same items, and you soon know whether it got worse. It need not be large. Twenty to fifty real failure cases make a good start. Keep the originals. Do not tidy up typos or layout first.</p>
+<p>What matters is which items you pick. There are four places to look. First, cases that people once got wrong. Second, cases that ignore the usual format. Third, questions it should not answer. Does it admit it does not know? Fourth, new errors caught during the pilot. Add them as you go.</p>
+<p>Take an assistant that reads specimen forms. One item has a date in Republic of China years. It converts the date correctly, so that item passes. In another, the collection site is blank. The reference answer is, not filled in. Instead, it filled one in itself. Record each item, and you learn what kind of error it makes.</p>
+<p>Testing shows it will not be fully correct. Next, decide which way it should err. Miss a case that needs action, and nobody may know while it develops. Checking a harmless one costs time. With too many, review gets careless.</p>
+<p>Another example. Of 100 complaint letters, 10 are urgent. The system scores each one. With a threshold of 70, four urgent letters are missed. At 40, none are. But at 40, people read 20 extra routine letters. Judged by accuracy, 70 actually scores higher. The threshold is a program decision. Weigh the cost of a miss against staff time. Report misses, extra reviews, accuracy and sample size together.</p>
+<p>With many items, another AI can grade. But it has biases. So have people grade 20 items first, and see whether the results agree. Yes or no questions are more reliable than a score from one to ten. After that, keep reading what it has graded.</p>
+<p>Testing is not done once before launch. Retest when the model is updated, including automatic vendor updates. Retest when instructions change, even by one sentence. Retest when documents in the knowledge base change. The same applies when report formats or sources change.</p>
+<p>Now it is your turn. Pick 8 of 15 past cases, and try to expose its errors. Then move the threshold, and decide from what score a person looks. Last, answer four questions on evaluation. Which errors are acceptable is your call, and you must be able to say why.</p>
+<!-- /transcript --></div></details>
     </div>
 </figure>
 <h3>Test set: find where it fails</h3>

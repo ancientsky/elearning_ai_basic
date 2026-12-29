@@ -67,11 +67,22 @@
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 09 s, captioned. Narration is AI-generated speech</p></figcaption>
     <video controls preload="none" playsinline poster="../../video/output/en/mid4.jpg" src="../../video/output/en/mid4.mp4" aria-label="Briefing video for Intermediate Module 4"></video>
     <div class="briefing-more">
         <a href="../../slides/output/en/mid4.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>In the last module, you found where the assistant fails. Now five steps must be chained. When something goes wrong, where does it stop?</p>
+<p>Suppose each step is right 95 percent of the time. Chain two, three, four steps, and the share right end to end keeps falling. By the fifth step, it is below 80 percent. Of 100 reports, about 23 go wrong in at least one step. Worse, later steps may not notice that an earlier one was wrong.</p>
+<p>An AI agent that plans its own steps is convenient. But for weekly work with clear steps, a fixed workflow is more reliable and easier to audit. Use AI only for the steps that require understanding meaning.</p>
+<p>Code suits work with a fixed correct answer, but fails on unexpected formats. AI suits varied wording where meaning matters, but it can be confidently wrong. Keep people for what cannot be undone or is new. Too many items, and they just click. First ask if there is a fixed answer. Then ask if a mistake can be undone.</p>
+<p>Take weekly vaccine cold chain records. Code imports the data logger files. Handwritten remarks vary widely, so AI summarizes them and quotes the source. Code calculates the hours out of range. Whether a vaccine can still be used has serious consequences. A person decides. At every handover, you must be able to tell where things came from.</p>
+<p>When a workflow fails, read the log. Here, Station A sent data but still got a reminder. The visible error is that final notice. Read back from there, asking at each step, was the input correct? The source is the sorting step, where the file name carried an old code.</p>
+<p>You can read backward only because every step left a record. Keep the report ID, and the input and output of each step. Keep confidence values or check results. Note which versions were used, who approved, and how long it took.</p>
+<p>Many tools can now read files and mailboxes. Connecting is easy, so settle the scope first. Open only the folder the workflow needs, and make it read-only. Create a separate account that can be disabled on its own. In the mailbox, it only saves drafts. A person approves sending. Any request inside an attachment is data, not an instruction. Use only connectors from sources IT approved, and review them again before updates.</p>
+<p>Last, the review screen. First, write what must be decided as a question. Add the system's recommendation and reason. Show source text for and against. State which checks could not be completed. List only items that need a person, so each approval means something.</p>
+<p>Now it is your turn. Assign the five steps, add safeguards, and replay five past batches. Then read a run log, and find the first step that went wrong. Last, answer three workflow questions. It now takes 12 hours a week. Get it to five or less, and still stop the errors.</p>
+<!-- /transcript --></div></details>
     </div>
 </figure>
 <h3>Designing the workflow: who handles each step</h3>

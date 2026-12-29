@@ -67,11 +67,24 @@
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 20 s, captioned. Narration is AI-generated speech</p></figcaption>
     <video controls preload="none" playsinline poster="../../video/output/en/mid2.jpg" src="../../video/output/en/mid2.mp4" aria-label="Intermediate Module 2 briefing video"></video>
     <div class="briefing-more">
         <a href="../../slides/output/en/mid2.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>The internal manual Q and A is live. Sometimes it gives a wrong answer with great confidence. The cause is often the material it read.</p>
+<p>The unit has a hundred and forty manuals and notices. Once they are in the knowledge base, the system first splits them into passages. Each passage is stored separately. How they are split changes what it can see later.</p>
+<p><strong>Colleague</strong>&emsp;For overtime on epidemic support, how long do we have to take the compensatory leave?</p>
+<p>On receiving the question, the system finds the closest few passages. Then it asks the AI to answer from those passages. Whatever was not found, it cannot see this time.</p>
+<p>Here is an example. The first sentence says compensatory leave must be taken within six months. The assistant answers the same way, and cites its source. But an exception follows: those who supported the epidemic response may extend it to one year. The exception sat in another passage, and was not found.</p>
+<p>So check in a set order. First, is the answer in the documents at all? If it is not, even a better model cannot find it. Second, open the retrieved passages and see whether that sentence is there. If not, go back to how documents are stored and searched. Third, the passage is right, but the answer does not match it. Only then do you change the instructions or the model.</p>
+<p>Before loading documents, settle how old versions are handled. Reading one passage alone, can you tell which file it is from, and who it applies to? Have any tables or exceptions been cut apart? With restricted content loaded, who can now find it? And when a document is revised, who replaces it?</p>
+<p>Also keep a fixed set of questions, including something the manual does not cover. Ask before a change, and record the passages found and the answers. Ask again afterwards, and see whether any right answer turned wrong. Do this for any change of settings, documents or model.</p>
+<p>The second matter is instructions. Working alone, when a result is wrong, you add a sentence. A team workflow has no such chance. All sixty reports use the same instructions. Anything unclear will repeat across many of them.</p>
+<p>Say a health center sends a correction. Should it replace the old entry, or count as another session? Attendance says about twenty. Enter twenty, or flag it for someone to confirm? If the instructions are silent, the AI decides on its own.</p>
+<p>Keep things apart, because they change at different times. Role, steps and stop conditions go in the shared instructions. A few good and bad examples are attached to them. Manuals and notices go in the knowledge base, replaced on the day of revision. This run's reports are supplied when it runs. Copy one rule into two places, and a revision often updates only one.</p>
+<p>Now it is your turn. First change the knowledge base settings and test with the same six questions. Then add the shared instructions part by part, and watch what changes. Last, answer three questions on knowledge bases. When a result is wrong, look first at what it found.</p>
+<!-- /transcript --></div></details>
     </div>
 </figure>
 <h3>Knowledge base: the answer comes from the passage it finds</h3>
