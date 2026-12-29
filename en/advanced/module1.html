@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Architecture and autonomy | Taiwan CDC AI in Practice: Advanced Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Advanced Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 3 Advanced</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="index.html" class="active">Advanced</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Advanced Module 1&emsp;Weeks 1 and 2&emsp;Sep 6 (Mon) to Sep 17 (Fri)</p>
+                <h2>Architecture and autonomy: choose the simplest design that works</h2>
+                <p>The vendor's proposal uses five agents and looks thorough. Your first task as system owner is to decide where they are really needed, and how far the system may go on its own.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv1">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Take over Signal Desk</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Levels of autonomy</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Combined capabilities</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/adv1.jpg" src="../../video/output/en/adv1.mp4" aria-label="Advanced Module 1 briefing video"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/adv1.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Taking over: six tasks, and how complex each should be</h3>
+<section data-lab="carry" data-carry="adv-start"></section>
+<p>Every morning Signal Desk sorts items from four sources: county reports, laboratory results, emergency department (ED) visits, and international and media reports, about 180 in all. At present two duty officers do this from 05:30 to 08:30, 6 person-hours a day. Last flu season there were 9 important signals, and for 2 of them the agency learned later than the media.</p>
+<p>You have twelve weeks. On November 26 the review board decides whether the system may run around the clock from December 1. There are four conditions: the morning brief is finished by 08:00; it misses no more important signals than manual work does; a person approves every outgoing action; and monthly cost does not exceed NT$60,000.</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-arch"></section>
+
+<h4>Four approaches: try the simple ones first</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Approach</th><th>Suits</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td><strong>Code</strong></td><td>Fixed rules, one right answer</td><td>Stops at a format it did not expect</td></tr>
+<tr><td><strong>Single AI call</strong></td><td>Meaning must be understood, but all material is in hand</td><td>Cannot look anything up</td></tr>
+<tr><td><strong>One agent</strong></td><td>Must decide the next step while looking things up</td><td>Time and cost vary; needs a cap</td></tr>
+<tr><td><strong>Several agents</strong></td><td>Work splits into independent parts, and there is a lot of it</td><td>Communication costs money, and errors can amplify each other</td></tr>
+</tbody></table></div>
+<p>A study published in December 2025 compared 180 agent configurations. Several agents helped with work that could be done in parallel. On work needing sequential reasoning, every multi-agent architecture performed 39% to 70% worse. The <a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener">paper</a> also warns that independent agents with no coordinator amplified errors the most.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Levels of autonomy: one system, different permissions for different actions</h3>
+<p>"Should we automate it?" is too broad to answer. Break it into individual actions and the questions become clear: can a mistake be undone, and whom does it affect?</p>
+
+<section class="lab" data-lab="desk" data-case="adv-autonomy"></section>
+
+<h4>When can an action move up a level?</h4>
+<ul>
+    <li><strong>Check the record of catches:</strong> how often people changed something at approval, and what. Without a record there is no basis.</li>
+    <li><strong>Relax one action at a time:</strong> if something goes wrong, you know which change caused it.</li>
+    <li><strong>Write down how to step back first:</strong> the trigger needs a number, and who decides must be stated.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Combined capabilities: do not grant all three at once</h3>
+<p>Each permission looks reasonable on its own; the danger is in the combination. In October 2025 Meta proposed a rule that is easy to remember: one agent should have at most two of the following three capabilities. If all three are needed, a person must approve.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Capability</th><th>Signal Desk example</th><th>Risk on its own</th></tr></thead>
+<tbody>
+<tr><td>Reads untrusted content</td><td>Foreign news, social media posts, email attachments</td><td>May be misled by text in the content</td></tr>
+<tr><td>Sees internal data</td><td>Hospital-level visit counts, test results</td><td>May quote it where it should not appear</td></tr>
+<tr><td>Can send outside or change data</td><td>Query letters, memory updates, record edits</td><td>May take an action that cannot be undone</td></tr>
+</tbody></table></div>
+<p>With all three, a passage hidden in a web page could make the agent send internal data out. Remove any one and that path is broken. The rule is an aid; least privilege and human approval are still required.</p>
+<h4>Questions for reviewing a vendor proposal</h4>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Architecture proposal review</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Design</span><span class="recipe-tag">Outsourcing</span></div>
+        <div class="recipe-content" id="adv1-arch">Below is an architecture proposal for an AI system. Question it as a reviewer. Do not defend it.
+
+[Proposal] [paste]
+[How the work really runs] [daily volume, deadline, cost cap, consequences of errors]
+
+List every component and answer:
+1. Are the rules for this step fixed? If so, why not use code?
+2. Must it decide the next step while looking things up? If not, why not a single call?
+3. If several agents are used, can the work be split into independent parts?
+4. Does any component combine all of these: reading outside content, seeing internal data, sending outside?
+
+Finally, list the three questions the vendor most needs to answer, in order of importance. Where the proposal gives no information, write "not stated in the proposal".</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-arch">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Draft permission table</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Autonomy</span><span class="recipe-tag">Permissions</span></div>
+        <div class="recipe-content" id="adv1-level">Help me draw up a permission table for an AI system.
+
+[Actions the system will take] [list each one]
+[Staff time available for approvals] [e.g. one person each morning, 30 minutes]
+
+Make a table with one row per action:
+1. Whether a mistake can be undone, and how long that takes
+2. Whether the effect is internal or external
+3. Suggested level of autonomy (suggest only / prepare for a person to send / act then notify at once / act automatically and log), with one sentence of reasoning
+4. The condition for stepping back down a level, with a number
+
+Then estimate how many approvals are needed per day. If that exceeds the staff time available, point out which actions could move to spot checks.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-level">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="adv1-check"></section>
+
+<p>The architecture is settled. The two weeks from September 20 deal with what is put in front of the agent each morning.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">Go to Module 2</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Advanced Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv1.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

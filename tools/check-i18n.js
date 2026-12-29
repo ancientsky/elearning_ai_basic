@@ -51,7 +51,7 @@ function walk(f, lang, a, b, where, key) {
         return ka.forEach(x => walk(f, lang, a[x], b[x], `${where}.${x}`, x));
     }
     if (typeof a !== 'string') { if (a !== b) say(f, `數值不同 ${where}：${a} / ${b}`); return; }
-    if (FIXED.has(key) || /\.need\.\d+$/.test(where) || (key === 'type' && /\.fields\./.test(where))) { if (a !== b) say(f, `代號被改動 ${where}：${a} / ${b}`); return; }
+    if ((FIXED.has(key) && !/\.(criteria\.\d+|titles)\.bad$/.test(where)) || /\.need\.\d+$/.test(where) || (key === 'type' && /\.fields\./.test(where))) { if (a !== b) say(f, `代號被改動 ${where}：${a} / ${b}`); return; }
     if (key === 're') return;
     if (a.trim() && !b.trim()) return say(f, `譯文空白 ${where}`);
     text(f, lang, a, b, where);

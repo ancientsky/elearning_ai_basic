@@ -280,10 +280,16 @@ class Deck:
         st = pr.find(qn("a:tableStyleId"))
         st.text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"          # 無樣式、無格線
         tot = sum(widths)
+        # 換行的列加高，上下才不會貼邊；放不下時維持等高
+        need = [max(self.lines(v.split("\n"), size, CW * x / tot - 0.34) for v, x in zip(row, widths)) * size * 1.12 * 1.3 / 72 + 0.26 for row in rows]
+        hs = [max(rh, n) if n > rh else min(rh, 0.95) for n in need]
+        if sum(hs) + 0.55 > h:
+            spare = h - 0.55 - sum(need)
+            hs = [n + spare / len(rows) for n in need] if spare >= 0 else [rh] * len(rows)
         for i, x in enumerate(widths):
             t.columns[i].width = Emu(int(Inches(CW) * x / tot))
         for r, row in enumerate([head] + rows):
-            t.rows[r].height = Inches(rh if r else 0.55)
+            t.rows[r].height = Inches(hs[r - 1] if r else 0.55)
             for c, v in enumerate(row):
                 cell = t.cell(r, c)
                 cell.vertical_anchor = MSO_ANCHOR.MIDDLE

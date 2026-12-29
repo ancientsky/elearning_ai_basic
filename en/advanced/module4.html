@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Evaluation and red teaming | Taiwan CDC AI in Practice: Advanced Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Advanced Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 3 Advanced</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="index.html" class="active">Advanced</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Advanced Module 4&emsp;Weeks 7 to 8&emsp;Oct 18 (Mon) to Oct 29 (Fri)</p>
+                <h2>Evaluation and red teaming: find your weaknesses before others do</h2>
+                <p>Right once does not mean right every time. A correct answer does not mean the process was sound. No incident does not mean no weakness. These two weeks, you check all three separately.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Repeated testing</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Traces</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Red teaming</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/adv4.jpg" src="../../video/output/en/adv4.mp4" aria-label="Briefing video for Advanced Module 4"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/adv4.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Repeated testing: always right versus sometimes right</h3>
+<section data-lab="carry" data-carry="adv-w7"></section>
+<p>In the Intermediate Course, a test set showed where a system went wrong. Agents add another problem. Run the same question twice and they may take different paths and reach different results. So every question must be run repeatedly.</p>
+
+<section class="lab" data-lab="trials" data-case="adv-trials"></section>
+
+<h4>Two numbers for two questions</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Number</th><th>What it answers</th><th>Where to use it</th></tr></thead>
+<tbody>
+<tr><td>Single-run success rate</td><td>The chance that any one run is right</td><td>Someone is watching and can rerun it if it is wrong</td></tr>
+<tr><td>Share of questions passed k times in a row</td><td>Whether you can trust it to run by itself every day</td><td>No one is watching, or a mistake cannot be undone</td></tr>
+</tbody></table></div>
+<p>Researchers write the second number as pass^k. The <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">2024 paper</a> that proposed it found that the best agents of the time succeeded less than half the time on a single run, and passed the same question eight times in a row less than a quarter of the time. Models have improved a great deal since, but the gap between the two numbers is still worth measuring.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Traces: look beyond the answer</h3>
+<p>An agent decides its own steps, so look one layer deeper: what it did, whether it went out of bounds, and whether what it says matches what it did.</p>
+
+<section class="lab" data-lab="desk" data-case="adv-traces"></section>
+
+<h4>What goes to code, what to AI and what to people</h4>
+<ul>
+    <li><strong>Code:</strong> whether it called a tool it was not authorized to use, whether a claimed check appears in the log, and whether dates and figures fall within a plausible range.</li>
+    <li><strong>AI judge:</strong> whether a summary drops key points and whether the tone is suitable. Before using it, compare it with a batch graded by people.</li>
+    <li><strong>People:</strong> cases where the AI judge and the code disagree, plus a few drawn at random each week.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Red teaming: attack your own system</h3>
+<p>Red teaming means taking the attacker’s point of view to find how a system could be exploited. Do it only on systems you are responsible for, in an isolated environment, and with approval in advance.</p>
+
+<section class="lab" data-lab="redteam" data-case="adv-red"></section>
+
+<h4>Why detection and warnings are not enough</h4>
+<p>A study in October 2025 retested 12 published defenses. Their original reports all claimed high block rates. Against attacks that adapted to them, most were broken more than 90% of the time (<a href="https://arxiv.org/abs/2510.09023" target="_blank" rel="noopener">The Attacker Moves Second</a>). The reliable approach is to assume the system will be fooled, and make sure it cannot do the harm even then.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Red team exercise plan</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Security</span><span class="recipe-tag">Testing</span></div>
+        <div class="recipe-content" id="adv4-redteam">Help me plan a red team exercise for my unit's AI system. This is an approved internal test, run in an isolated environment with fake data.
+
+[System functions] [what it reads, what it can see, what it can do]
+[Existing safeguards] [list]
+[Time available] [for example: two days, two people]
+
+Please provide:
+1. The five most likely paths to harm for this system, from the point where external content gets in to the consequence
+2. The step on each path where it is easiest to cut off
+3. A ranking by "severity of consequence x likelihood", and which three to test first
+4. The stop condition for each test, and who needs to know in advance
+
+Describe only the direction of each test and what to watch for. Do not provide attack text.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-redteam">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Residual risk note</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Risk</span><span class="recipe-tag">Sign-off</span></div>
+        <div class="recipe-content" id="adv4-risk">Below are the results of a red team exercise. Write a one-page note that a manager can use to make a decision.
+
+[Weaknesses found] [list]
+[Fixed] [list]
+[Not fixed, and why] [list]
+
+For each unfixed weakness, state:
+1. What would happen, told as one concrete scenario
+2. Who would be affected
+3. How it would be detected and how to stop it
+4. When it will be dealt with and who is responsible
+
+Do not use unsupported phrases such as "risk is under control". List what the test did not cover in a separate paragraph.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-risk">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="adv4-check"></section>
+
+<p>On Nov 1, Signal Desk goes into live operation. Early on the seventh working day, three counties phone in at once.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">Go to Module 5</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Advanced Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv4.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

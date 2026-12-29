@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール1：アーキテクチャと自律の段階：足りる中でいちばん単純な方法を選ぶ | 台湾CDC AI活用 上級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 上級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 3年目 上級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="index.html" class="active">上級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">上級コース モジュール1　第1～2週　9/6～9/17</p>
+                <h2>アーキテクチャと自律の段階：足りる中でいちばん単純な方法を選ぶ</h2>
+                <p>ベンダーの提案はエージェントを5つ使い、一見よくできています。引き継いで最初にするのは、どこに本当に必要なのか、システムが自分でどこまで実行してよいのかを決めることです。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv1">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>シグナルデスクを引き継ぐ</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>自律の段階</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>能力の組み合わせ</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/adv1.jpg" src="../../video/output/ja/adv1.mp4" aria-label="上級コース モジュール1の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/adv1.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>引き継ぎ：6つの作業に、それぞれどこまで複雑な方法を使うか</h3>
+<section data-lab="carry" data-carry="adv-start"></section>
+<p>シグナルデスクは毎朝、4つの情報源から届く情報を整理します。県市からの報告、検査室の検査結果、救急外来の受診、海外・報道の情報で、合わせて約180件です。現在は当直職員2名が05:30から08:30まで作業しており、1日6人時かかっています。昨シーズンのインフルエンザ流行期には重要なシグナルが9件あり、そのうち2件は報道より後に把握しました。</p>
+<p>期間は12週間です。11月26日の審議会で、12月1日から24時間運用してよいかを決めます。条件は4つです。朝の報告を08:00までに仕上げること。重要なシグナルの見逃しが人手の場合より多くないこと。外部への操作はすべて人が承認すること。月々の費用が60,000元を超えないこと。</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-arch"></section>
+
+<h4>4つの方法：単純なものから試す</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>向いている場面</th><th>代償</th></tr></thead>
+<tbody>
+<tr><td><strong>プログラム</strong></td><td>規則が決まっていて、答えが1つ</td><td>想定外の形式が来ると止まる</td></tr>
+<tr><td><strong>AI単発呼び出し</strong></td><td>意味の理解が必要だが、材料は手元にそろっている</td><td>自分で調べに行けない</td></tr>
+<tr><td><strong>エージェント1つ</strong></td><td>調べながら次の手を決める必要がある</td><td>時間と費用が一定せず、上限が必要</td></tr>
+<tr><td><strong>複数エージェントの分担</strong></td><td>互いに独立した部分に分けられ、量も多い</td><td>相互のやり取りに費用がかかり、誤りが増幅し合うこともある</td></tr>
+</tbody></table></div>
+<p>2025年12月のある研究は、180通りのエージェント構成を比較しました。手分けできる作業では複数エージェントが役立ちました。一方、順を追った推論が必要な作業では、どの複数エージェント構成でも性能が39%から70%低下しました。この<a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener">論文</a>は、調整役がなく互いに独立して動くエージェントで、誤りの増幅が最も大きいことも指摘しています。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>自律の段階：同じシステムでも、操作ごとに権限を変える</h3>
+<p>「自動化してよいか」という問いは大きすぎて、答えが出せません。操作を1つずつに分ければ、問いははっきりします。誤ったときに取り消せるか。影響は誰に及ぶか。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-autonomy"></section>
+
+<h4>どんなときに1段階引き上げられるか</h4>
+<ul>
+    <li><strong>差し止めの記録を見る：</strong>承認の際に人が何回、何を直したか。記録がなければ根拠もありません。</li>
+    <li><strong>緩めるのは一度に1つの操作：</strong>問題が起きたとき、どの緩和が原因かが分かります。</li>
+    <li><strong>戻し方を先に決めておく：</strong>条件は数値で示し、誰が判断するかも明記します。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>能力の組み合わせ：3つを同時に与えない</h3>
+<p>権限を1つずつ見ればどれも妥当でも、組み合わさると危険になります。Metaは2025年10月、覚えやすい原則を示しました。1つのエージェントが次の3つの能力のうち同時に持てるのは2つまで、というものです。3つとも必要な場合は、人の承認を入れます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>能力</th><th>シグナルデスクでの例</th><th>単独で持つ場合のリスク</th></tr></thead>
+<tbody>
+<tr><td>信頼できない内容を読む</td><td>海外の通信社記事、SNS投稿、受信メールの添付</td><td>内容中の文言に惑わされるおそれ</td></tr>
+<tr><td>内部データが見える</td><td>病院単位の受診数、検査結果</td><td>出てはならない場所に引用されるおそれ</td></tr>
+<tr><td>外部への送信やデータの変更ができる</td><td>照会文の送付、記憶の更新、記録の修正</td><td>取り消せない操作をするおそれ</td></tr>
+</tbody></table></div>
+<p>3つがそろうと、ウェブページに隠された一節だけで、エージェントが内部データを外部に送るおそれがあります。どれか1つが欠ければ、この経路は成立しません。ただし、この原則は補助的なものです。最小権限と人の承認は引き続き必要です。</p>
+<h4>ベンダーの提案を審査するときの問い</h4>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">アーキテクチャ提案の審査</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">設計</span><span class="recipe-tag">外部委託</span></div>
+        <div class="recipe-content" id="adv1-arch">以下はAIシステムのアーキテクチャ提案です。審査者の立場で質問してください。提案を擁護しないでください。
+
+【提案】[貼り付け]
+【業務の実情】[1日の量、完了期限、費用の上限、誤った場合の影響]
+
+構成要素を1つずつ挙げて、次に答えてください。
+1. この工程の規則は固定ですか。固定なら、なぜプログラムを使わないのですか。
+2. 調べながら次の手を決める必要がありますか。ないなら、なぜ単発呼び出しにしないのですか。
+3. 複数エージェントを使う場合、この作業は互いに独立した部分に分けられますか。
+4. 外部の内容を読む、内部データを見る、外部へ送信する、の3つを同時に持つ構成要素はありますか。
+
+最後に、ベンダーに必ず答えてもらうべき質問を3つ、重要な順に挙げてください。提案に書かれていない情報は「提案に記載なし」と書いてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-arch">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">権限付与表の下書き</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">自律の段階</span><span class="recipe-tag">権限</span></div>
+        <div class="recipe-content" id="adv1-level">AIシステムの権限付与表を作るのを手伝ってください。
+
+【システムが行う操作】[1つずつ列挙]
+【承認に充てられる人手】[例：毎朝、職員1名が30分]
+
+操作ごとに1行の表にしてください。
+1. 誤った場合に取り消せるか、どのくらい時間がかかるか
+2. 影響は内部か外部か
+3. 推奨する自律の段階（提案のみ／準備して人が送る／実行して直ちに通知／自動実行して記録）と、理由を1文
+4. 前の段階に戻す条件（数値で）
+
+最後に、人の承認が1日に何回必要かを見積もってください。使える人手を超える場合は、抜き取り確認に切り替えられる操作を示してください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv1-level">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="adv1-check"></section>
+
+<p>アーキテクチャは固まりました。9月20日からの2週間は、毎朝エージェントの目の前に何を置くかを扱います。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">モジュール2へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 上級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv1.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

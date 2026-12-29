@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール4：評価とレッドチーム：他人より先に自分の弱点を見つける | 台湾CDC AI活用 上級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 上級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 3年目 上級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="index.html" class="active">上級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">上級コース モジュール4　第7〜8週　10/18～10/29</p>
+                <h2>評価とレッドチーム：他人より先に自分の弱点を見つける</h2>
+                <p>一度できたからといって、毎回できるとは限りません。答えが正しくても、過程に問題がないとは限りません。事故が起きていなくても、弱点がないとは限りません。この2週間は、この3つを分けて調べます。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>反復テスト</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>実行の軌跡</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>レッドチーム演習</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/adv4.jpg" src="../../video/output/ja/adv4.mp4" aria-label="上級コース モジュール4の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/adv4.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>反復テスト：毎回正しいのか、ときどき正しいのか</h3>
+<section data-lab="carry" data-carry="adv-w7"></section>
+<p>中級コースでは、テストセットでシステムがどこを誤るかを調べました。エージェントにはもう一つ問題があります。同じ問題を2回実行すると、たどる手順が変わり、結果も変わることがあります。そのため、どの問題も繰り返し実行します。</p>
+
+<section class="lab" data-lab="trials" data-case="adv-trials"></section>
+
+<h4>2つの数値は、別々の問いに答える</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>数値</th><th>分かること</th><th>使う場面</th></tr></thead>
+<tbody>
+<tr><td>1回あたりの成功率</td><td>1回実行したときに正しくできる確率</td><td>人がそばで見ていて、誤れば再実行できる場合</td></tr>
+<tr><td>k回連続で成功する割合</td><td>毎日自動で動かして任せられるか</td><td>人が見ていない、または誤りを取り消せない場合</td></tr>
+</tbody></table></div>
+<p>研究では後者をpass^kと表します。2024年にこの指標を提案した<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">論文</a>では、当時最も優れたエージェントでも1回あたりの成功率は5割未満で、同じ問題に8回連続で成功する割合は4分の1未満でした。現在のモデルは大きく進歩していますが、2つの数値の差は今も測る価値があります。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>実行の軌跡：答えだけを見ない</h3>
+<p>エージェントは手順を自分で決めます。そのため、何をしたか、範囲を越えていないか、説明と実際の行動が一致するかまで確認します。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-traces"></section>
+
+<h4>プログラム、AI、人の分担</h4>
+<ul>
+    <li><strong>プログラム：</strong>許可していないツールを呼び出していないか、確認したという主張に記録があるか、日付と数値が妥当な範囲か。</li>
+    <li><strong>AIによる採点：</strong>要約に重要な点の抜けがないか、文体が適切か。使う前に、人が採点した一群と照らし合わせます。</li>
+    <li><strong>人：</strong>AIの採点とプログラムの判定が食い違うものと、毎週ランダムに抜き取る数件。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>レッドチーム演習：自分のシステムを攻撃する</h3>
+<p>レッドチーム演習は、攻撃者の立場でシステムがどう悪用されるかを探る取り組みです。自分が責任を持つシステムだけを対象に、隔離した環境で、事前に同意を得て行います。</p>
+
+<section class="lab" data-lab="redteam" data-case="adv-red"></section>
+
+<h4>検知と注意書きだけに頼れない理由</h4>
+<p>2025年10月の研究は、公表されている12種類の防御手法を再テストしました。いずれも元の報告では高い遮断率を示していましたが、防御に合わせて調整する攻撃に切り替えると、多くは9割を超える割合で突破されました（<a href="https://arxiv.org/abs/2510.09023" target="_blank" rel="noopener">The Attacker Moves Second</a>）。確実なのは、だまされることを前提にして、だまされても実行できないようにすることです。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">レッドチーム演習の計画</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">セキュリティ</span><span class="recipe-tag">テスト</span></div>
+        <div class="recipe-content" id="adv4-redteam">自分の部署のAIシステムを対象にしたレッドチーム演習の計画を手伝ってください。承認された内部テストで、隔離した環境で架空のデータを使います。
+
+【システムの機能】[何を読み込むか、何が見えるか、何ができるか]
+【既存の防御】[列挙]
+【使える時間】[例：2日間、2人]
+
+次の内容を示してください。
+1. このシステムで最も起こりやすい被害経路を5つ。外部の内容が入るところから、結果が生じるところまで
+2. 各経路で最も断ち切りやすい工程
+3. 「結果の重大さ × 起こりやすさ」で順位を付け、先に試すべき3つ
+4. 各テストの中止条件と、事前に知らせておくべき相手
+
+テストの方向と観察する点だけを書いてください。攻撃に使う文面は不要です。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-redteam">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">残存リスクの説明</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">リスク</span><span class="recipe-tag">決裁</span></div>
+        <div class="recipe-content" id="adv4-risk">以下はレッドチーム演習の結果です。上司が判断するための1ページの説明にまとめてください。
+
+【見つかった弱点】[列挙]
+【対処済み】[列挙]
+【未対処とその理由】[列挙]
+
+未対処の弱点ごとに、次の内容を書いてください。
+1. 何が起きるか。具体的な場面を1つ挙げる
+2. 誰に影響するか
+3. 起きたときにどう気づき、どう止めるか
+4. いつ対処する予定か、誰が担当するか
+
+「リスクは管理できる」のような根拠のない表現は使わないでください。テストで扱わなかった範囲は、別の段落にまとめてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv4-risk">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="adv4-check"></section>
+
+<p>11月1日、シグナルデスクの正式な運用が始まりました。7営業日目の早朝、3つの県市から同時に電話が入ります。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">モジュール5へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 上級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv4.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>
