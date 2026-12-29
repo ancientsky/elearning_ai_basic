@@ -164,7 +164,8 @@ def encode(mod: str, tl: dict, d: Path) -> None:
                     "-vf", "fps=25,scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-preset", "medium", "-tune", "stillimage", "-crf", "25", "-g", "250",
                     "-af", "loudnorm=I=-17:TP=-2:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "80k", "-ac", "1",
-                    "-metadata", f"title={tl['title']}", "-movflags", "+faststart", "-t", f"{tl['duration']:.2f}", str(OUT / f"{mod}.mp4")], check=True)
+                    "-metadata", f"title={tl['title']}", "-movflags", "+faststart", "-t", f"{tl['duration']:.2f}", str(d / "out.mp4")], check=True)
+    shutil.move(d / "out.mp4", OUT / f"{mod}.mp4")          # 編碼完才放進 output，避免留下半成品
     (OUT / f"{mod}.srt").write_text(srt(tl), encoding="utf-8")
     # 封面圖：第一個場景結束時的畫面，去掉字幕區後補滿
     t, last = tl["scenes"][0]["end"] - 0.3, None
