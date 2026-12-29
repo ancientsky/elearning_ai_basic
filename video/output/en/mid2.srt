@@ -1,0 +1,247 @@
+1
+00:00:00,500 --> 00:00:02,841
+The internal manual Q and A is live.
+
+2
+00:00:02,841 --> 00:00:06,651
+Sometimes it gives a wrong answer with great confidence.
+
+3
+00:00:06,801 --> 00:00:09,074
+The cause is often the material it read.
+
+4
+00:00:10,674 --> 00:00:14,139
+The unit has a hundred and forty manuals and notices.
+
+5
+00:00:14,289 --> 00:00:16,183
+Once they are in the knowledge base
+
+6
+00:00:16,183 --> 00:00:18,717
+the system first splits them into passages.
+
+7
+00:00:18,868 --> 00:00:20,822
+Each passage is stored separately.
+
+8
+00:00:20,972 --> 00:00:23,906
+How they are split changes what it can see later.
+
+9
+00:00:25,506 --> 00:00:27,531
+Colleague: For overtime on epidemic support
+
+10
+00:00:27,531 --> 00:00:30,925
+Colleague: how long do we have to take the compensatory leave?
+
+11
+00:00:31,075 --> 00:00:35,499
+On receiving the question, the system finds the closest few passages.
+
+12
+00:00:35,649 --> 00:00:38,898
+Then it asks the AI to answer from those passages.
+
+13
+00:00:39,048 --> 00:00:41,899
+Whatever was not found, it cannot see this time.
+
+14
+00:00:43,499 --> 00:00:44,762
+Here is an example.
+
+15
+00:00:44,762 --> 00:00:47,057
+The first sentence says compensatory
+
+16
+00:00:47,057 --> 00:00:49,702
+leave must be taken within six months.
+
+17
+00:00:49,852 --> 00:00:53,166
+The assistant answers the same way, and cites its source.
+
+18
+00:00:53,316 --> 00:00:55,899
+But an exception follows: those who supported
+
+19
+00:00:55,899 --> 00:00:58,876
+the epidemic response may extend it to one year.
+
+20
+00:00:59,026 --> 00:01:02,447
+The exception sat in another passage, and was not found.
+
+21
+00:01:04,047 --> 00:01:05,614
+So check in a set order.
+
+22
+00:01:05,764 --> 00:01:08,450
+First, is the answer in the documents at all?
+
+23
+00:01:08,600 --> 00:01:11,706
+If it is not, even a better model cannot find it.
+
+24
+00:01:11,856 --> 00:01:13,910
+Second, open the retrieved passages
+
+25
+00:01:13,910 --> 00:01:16,416
+and see whether that sentence is there.
+
+26
+00:01:16,566 --> 00:01:19,900
+If not, go back to how documents are stored and searched.
+
+27
+00:01:20,050 --> 00:01:23,572
+Third, the passage is right, but the answer does not match it.
+
+28
+00:01:23,722 --> 00:01:26,893
+Only then do you change the instructions or the model.
+
+29
+00:01:28,493 --> 00:01:32,187
+Before loading documents, settle how old versions are handled.
+
+30
+00:01:32,337 --> 00:01:34,428
+Reading one passage alone, can you tell
+
+31
+00:01:34,428 --> 00:01:37,055
+which file it is from, and who it applies to?
+
+32
+00:01:37,205 --> 00:01:40,050
+Have any tables or exceptions been cut apart?
+
+33
+00:01:40,200 --> 00:01:43,355
+With restricted content loaded, who can now find it?
+
+34
+00:01:43,505 --> 00:01:46,513
+And when a document is revised, who replaces it?
+
+35
+00:01:48,113 --> 00:01:50,043
+Also keep a fixed set of questions
+
+36
+00:01:50,043 --> 00:01:52,849
+including something the manual does not cover.
+
+37
+00:01:52,999 --> 00:01:57,119
+Ask before a change, and record the passages found and the answers.
+
+38
+00:01:57,269 --> 00:02:01,037
+Ask again afterwards, and see whether any right answer turned wrong.
+
+39
+00:02:01,187 --> 00:02:04,530
+Do this for any change of settings, documents or model.
+
+40
+00:02:06,130 --> 00:02:08,193
+The second matter is instructions.
+
+41
+00:02:08,193 --> 00:02:11,867
+Working alone, when a result is wrong, you add a sentence.
+
+42
+00:02:12,017 --> 00:02:14,332
+A team workflow has no such chance.
+
+43
+00:02:14,482 --> 00:02:17,280
+All sixty reports use the same instructions.
+
+44
+00:02:17,430 --> 00:02:20,336
+Anything unclear will repeat across many of them.
+
+45
+00:02:21,936 --> 00:02:24,104
+Say a health center sends a correction.
+
+46
+00:02:24,254 --> 00:02:27,825
+Should it replace the old entry, or count as another session?
+
+47
+00:02:27,975 --> 00:02:29,734
+Attendance says about twenty.
+
+48
+00:02:29,734 --> 00:02:32,808
+Enter twenty, or flag it for someone to confirm?
+
+49
+00:02:32,958 --> 00:02:36,865
+If the instructions are silent, the AI decides on its own.
+
+50
+00:02:38,465 --> 00:02:41,758
+Keep things apart, because they change at different times.
+
+51
+00:02:41,908 --> 00:02:45,923
+Role, steps and stop conditions go in the shared instructions.
+
+52
+00:02:46,073 --> 00:02:49,081
+A few good and bad examples are attached to them.
+
+53
+00:02:49,231 --> 00:02:51,794
+Manuals and notices go in the knowledge base
+
+54
+00:02:51,794 --> 00:02:53,917
+replaced on the day of revision.
+
+55
+00:02:54,067 --> 00:02:56,738
+This run's reports are supplied when it runs.
+
+56
+00:02:56,888 --> 00:03:01,621
+Copy one rule into two places, and a revision often updates only one.
+
+57
+00:03:03,221 --> 00:03:04,513
+Now it is your turn.
+
+58
+00:03:04,513 --> 00:03:06,989
+First change the knowledge base settings
+
+59
+00:03:06,989 --> 00:03:09,517
+and test with the same six questions.
+
+60
+00:03:09,667 --> 00:03:13,880
+Then add the shared instructions part by part, and watch what changes.
+
+61
+00:03:14,030 --> 00:03:17,160
+Last, answer three questions on knowledge bases.
+
+62
+00:03:17,310 --> 00:03:20,082
+When a result is wrong, look first at what it found.

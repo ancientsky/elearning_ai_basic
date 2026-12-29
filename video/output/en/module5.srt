@@ -1,0 +1,251 @@
+1
+00:00:00,500 --> 00:00:02,066
+Your last day on duty.
+
+2
+00:00:02,066 --> 00:00:04,553
+Today the AI reads mail, edits files
+
+3
+00:00:04,553 --> 00:00:07,203
+and can send messages in your name.
+
+4
+00:00:08,803 --> 00:00:11,235
+It is a quarter past 8 in the morning.
+
+5
+00:00:11,235 --> 00:00:14,079
+The inbox is full of report emails again.
+
+6
+00:00:14,229 --> 00:00:17,682
+Division Chief: Let the agent handle the school report emails today.
+
+7
+00:00:17,832 --> 00:00:20,086
+Colleague: I set it up with the default permissions.
+
+8
+00:00:20,086 --> 00:00:21,676
+Colleague: Press start and it runs.
+
+9
+00:00:21,826 --> 00:00:22,547
+Wait a moment.
+
+10
+00:00:22,547 --> 00:00:25,550
+Before you press it, do you know what you have handed over?
+
+11
+00:00:27,150 --> 00:00:29,180
+Until now, AI only gave you text.
+
+12
+00:00:29,180 --> 00:00:31,498
+You were the one who pressed send.
+
+13
+00:00:31,648 --> 00:00:32,891
+An agent is different.
+
+14
+00:00:32,891 --> 00:00:34,208
+You give it a goal.
+
+15
+00:00:34,358 --> 00:00:36,179
+It picks the steps, uses tools
+
+16
+00:00:36,179 --> 00:00:39,316
+looks at the results and decides what comes next.
+
+17
+00:00:39,466 --> 00:00:41,953
+So when it errs, the action is already done.
+
+18
+00:00:41,953 --> 00:00:44,725
+Whether it pauses in between is your setting.
+
+19
+00:00:46,325 --> 00:00:48,348
+There are five levels of delegation.
+
+20
+00:00:48,348 --> 00:00:50,800
+Further right means less passes through you.
+
+21
+00:00:50,800 --> 00:00:52,411
+It is not more advanced.
+
+22
+00:00:52,561 --> 00:00:53,606
+Look at two things.
+
+23
+00:00:53,606 --> 00:00:54,902
+Can a mistake be undone?
+
+24
+00:00:54,902 --> 00:00:56,528
+And who would be affected?
+
+25
+00:00:56,679 --> 00:00:59,416
+Sorting your own notes can be fully automatic.
+
+26
+00:00:59,416 --> 00:01:01,754
+If it goes wrong, you just redo it.
+
+27
+00:01:01,904 --> 00:01:04,402
+Mail in the agency name stops at Prepare.
+
+28
+00:01:04,402 --> 00:01:06,897
+It writes the draft, and you send it.
+
+29
+00:01:08,497 --> 00:01:10,052
+How should you grant access?
+
+30
+00:01:10,052 --> 00:01:11,817
+Start with what it gets at once.
+
+31
+00:01:11,817 --> 00:01:13,550
+Can it read sensitive data?
+
+32
+00:01:13,700 --> 00:01:16,094
+Does it read content sent in from outside?
+
+33
+00:01:16,244 --> 00:01:18,096
+Can it send things out on its own?
+
+34
+00:01:18,246 --> 00:01:21,020
+When all three are true, data can be taken out.
+
+35
+00:01:21,170 --> 00:01:23,498
+Remove one and the risk drops sharply.
+
+36
+00:01:23,498 --> 00:01:25,938
+What it cannot read, it cannot leak.
+
+37
+00:01:27,538 --> 00:01:29,661
+Colleague: Set everything to ask me every time.
+
+38
+00:01:29,661 --> 00:01:31,284
+Colleague: Is that not the safest?
+
+39
+00:01:31,434 --> 00:01:34,252
+By request number 37, will you still read it?
+
+40
+00:01:34,252 --> 00:01:35,626
+People click approve.
+
+41
+00:01:35,626 --> 00:01:37,470
+That is approval fatigue.
+
+42
+00:01:37,620 --> 00:01:38,886
+Divide it this way.
+
+43
+00:01:38,886 --> 00:01:40,699
+Withhold what is not needed.
+
+44
+00:01:40,699 --> 00:01:43,534
+Let reversible actions run automatically.
+
+45
+00:01:43,684 --> 00:01:47,966
+Stop and ask only for what cannot be undone, such as sending outside.
+
+46
+00:01:48,116 --> 00:01:51,881
+Log every step, so that you can trace it when something goes wrong.
+
+47
+00:01:53,481 --> 00:01:56,326
+These principles only help once written down.
+
+48
+00:01:56,326 --> 00:01:57,591
+One page is enough.
+
+49
+00:01:57,591 --> 00:01:59,754
+Start with one recurring task.
+
+50
+00:01:59,904 --> 00:02:00,935
+What goes to AI?
+
+51
+00:02:00,935 --> 00:02:02,254
+What must you decide?
+
+52
+00:02:02,254 --> 00:02:03,515
+Write down both.
+
+53
+00:02:03,665 --> 00:02:06,230
+Add how it is checked and what records you keep.
+
+54
+00:02:06,380 --> 00:02:10,636
+And the item most often left out: when to stop and go back to manual.
+
+55
+00:02:12,236 --> 00:02:13,445
+Now it is your turn.
+
+56
+00:02:13,445 --> 00:02:17,212
+Set the permissions, press start, and see what the agent does.
+
+57
+00:02:17,362 --> 00:02:19,156
+Then comes day five on duty.
+
+58
+00:02:19,156 --> 00:02:22,925
+Six decisions, and nobody tells you which lesson applies.
+
+59
+00:02:23,075 --> 00:02:27,074
+Last, write a one-page rule for your own work and take it back with you.
+
+60
+00:02:27,224 --> 00:02:28,865
+At each step, pause and ask.
+
+61
+00:02:28,865 --> 00:02:30,231
+Where does the data go?
+
+62
+00:02:30,231 --> 00:02:31,212
+Who is affected?
+
+63
+00:02:31,212 --> 00:02:32,588
+Who can confirm it?

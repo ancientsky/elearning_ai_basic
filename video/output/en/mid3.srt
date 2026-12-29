@@ -1,0 +1,235 @@
+1
+00:00:00,500 --> 00:00:04,640
+The first version of the assistant for incoming reports is ready.
+
+2
+00:00:04,790 --> 00:00:07,425
+You tried it a few times, and it all looked right.
+
+3
+00:00:07,425 --> 00:00:08,764
+Is that good enough?
+
+4
+00:00:10,364 --> 00:00:13,919
+In a trial, what you have at hand is mostly tidy data.
+
+5
+00:00:14,069 --> 00:00:17,554
+Nobody knows how it handles reports written other ways.
+
+6
+00:00:17,704 --> 00:00:19,755
+To answer that, you need a test set.
+
+7
+00:00:21,355 --> 00:00:24,835
+A test set is a group of questions with reference answers.
+
+8
+00:00:24,985 --> 00:00:29,016
+Later, if you change the model, the instructions or the documents
+
+9
+00:00:29,166 --> 00:00:32,768
+rerun the same items, and you soon know whether it got worse.
+
+10
+00:00:32,918 --> 00:00:34,265
+It need not be large.
+
+11
+00:00:34,265 --> 00:00:37,729
+Twenty to fifty real failure cases make a good start.
+
+12
+00:00:37,879 --> 00:00:39,198
+Keep the originals.
+
+13
+00:00:39,198 --> 00:00:41,887
+Do not tidy up typos or layout first.
+
+14
+00:00:43,487 --> 00:00:45,480
+What matters is which items you pick.
+
+15
+00:00:45,480 --> 00:00:47,344
+There are four places to look.
+
+16
+00:00:47,494 --> 00:00:50,052
+First, cases that people once got wrong.
+
+17
+00:00:50,202 --> 00:00:53,083
+Second, cases that ignore the usual format.
+
+18
+00:00:53,233 --> 00:00:55,203
+Third, questions it should not answer.
+
+19
+00:00:55,203 --> 00:00:57,056
+Does it admit it does not know?
+
+20
+00:00:57,206 --> 00:00:59,610
+Fourth, new errors caught during the pilot.
+
+21
+00:00:59,610 --> 00:01:00,956
+Add them as you go.
+
+22
+00:01:02,556 --> 00:01:05,360
+Take an assistant that reads specimen forms.
+
+23
+00:01:05,360 --> 00:01:08,578
+One item has a date in Republic of China years.
+
+24
+00:01:08,727 --> 00:01:12,108
+It converts the date correctly, so that item passes.
+
+25
+00:01:12,258 --> 00:01:14,587
+In another, the collection site is blank.
+
+26
+00:01:14,587 --> 00:01:17,038
+The reference answer is, not filled in.
+
+27
+00:01:17,188 --> 00:01:19,219
+Instead, it filled one in itself.
+
+28
+00:01:19,369 --> 00:01:22,732
+Record each item, and you learn what kind of error it makes.
+
+29
+00:01:24,332 --> 00:01:26,789
+Testing shows it will not be fully correct.
+
+30
+00:01:26,789 --> 00:01:29,146
+Next, decide which way it should err.
+
+31
+00:01:29,296 --> 00:01:33,265
+Miss a case that needs action, and nobody may know while it develops.
+
+32
+00:01:33,415 --> 00:01:35,517
+Checking a harmless one costs time.
+
+33
+00:01:35,517 --> 00:01:37,906
+With too many, review gets careless.
+
+34
+00:01:39,506 --> 00:01:40,640
+Another example.
+
+35
+00:01:40,640 --> 00:01:43,302
+Of 100 complaint letters, 10 are urgent.
+
+36
+00:01:43,302 --> 00:01:45,367
+The system scores each one.
+
+37
+00:01:45,517 --> 00:01:48,991
+With a threshold of 70, four urgent letters are missed.
+
+38
+00:01:48,991 --> 00:01:50,310
+At 40, none are.
+
+39
+00:01:50,460 --> 00:01:53,935
+But at 40, people read 20 extra routine letters.
+
+40
+00:01:54,085 --> 00:01:57,541
+Judged by accuracy, 70 actually scores higher.
+
+41
+00:01:57,691 --> 00:01:59,698
+The threshold is a program decision.
+
+42
+00:01:59,698 --> 00:02:02,359
+Weigh the cost of a miss against staff time.
+
+43
+00:02:02,509 --> 00:02:06,954
+Report misses, extra reviews, accuracy and sample size together.
+
+44
+00:02:08,554 --> 00:02:11,168
+With many items, another AI can grade.
+
+45
+00:02:11,168 --> 00:02:12,699
+But it has biases.
+
+46
+00:02:12,849 --> 00:02:17,134
+So have people grade 20 items first, and see whether the results agree.
+
+47
+00:02:17,284 --> 00:02:21,709
+Yes or no questions are more reliable than a score from one to ten.
+
+48
+00:02:21,859 --> 00:02:24,347
+After that, keep reading what it has graded.
+
+49
+00:02:25,947 --> 00:02:28,362
+Testing is not done once before launch.
+
+50
+00:02:28,512 --> 00:02:33,031
+Retest when the model is updated, including automatic vendor updates.
+
+51
+00:02:33,181 --> 00:02:36,723
+Retest when instructions change, even by one sentence.
+
+52
+00:02:36,873 --> 00:02:39,976
+Retest when documents in the knowledge base change.
+
+53
+00:02:40,126 --> 00:02:43,643
+The same applies when report formats or sources change.
+
+54
+00:02:45,243 --> 00:02:46,709
+Now it is your turn.
+
+55
+00:02:46,709 --> 00:02:50,691
+Pick 8 of 15 past cases, and try to expose its errors.
+
+56
+00:02:50,841 --> 00:02:54,752
+Then move the threshold, and decide from what score a person looks.
+
+57
+00:02:54,902 --> 00:02:57,764
+Last, answer four questions on evaluation.
+
+58
+00:02:57,914 --> 00:03:00,156
+Which errors are acceptable is your call
+
+59
+00:03:00,156 --> 00:03:02,199
+and you must be able to say why.

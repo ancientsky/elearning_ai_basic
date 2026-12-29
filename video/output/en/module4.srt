@@ -1,0 +1,303 @@
+1
+00:00:00,500 --> 00:00:03,587
+Tomorrow you brief the Deputy Director-General.
+
+2
+00:00:03,587 --> 00:00:07,662
+AI has prepared the formulas, the chart and the references.
+
+3
+00:00:07,812 --> 00:00:09,083
+They all look complete.
+
+4
+00:00:09,083 --> 00:00:12,018
+But when someone asks, you are the one who answers.
+
+5
+00:00:13,618 --> 00:00:14,732
+First, formulas.
+
+6
+00:00:14,732 --> 00:00:19,202
+A colleague asked AI to total the attendance at four health talks.
+
+7
+00:00:19,352 --> 00:00:22,005
+Colleague: I pasted it in and got a number, 65.
+
+8
+00:00:22,005 --> 00:00:23,065
+Colleague: No errors.
+
+9
+00:00:23,215 --> 00:00:25,062
+But session two says about 30.
+
+10
+00:00:25,062 --> 00:00:27,836
+That is text, and the sum simply skips it.
+
+11
+00:00:27,986 --> 00:00:31,145
+Session four is blank, and there is no warning either.
+
+12
+00:00:31,295 --> 00:00:34,328
+A formula that runs is not necessarily right.
+
+13
+00:00:35,928 --> 00:00:39,166
+Test with clean data, and every formula passes.
+
+14
+00:00:39,316 --> 00:00:42,973
+So plant a blank cell, a text cell and a zero on purpose.
+
+15
+00:00:43,123 --> 00:00:46,863
+Add a row with more cases than people, and a duplicate row.
+
+16
+00:00:47,013 --> 00:00:49,418
+Write down what each row should show first.
+
+17
+00:00:49,418 --> 00:00:51,302
+Then paste it in and compare.
+
+18
+00:00:51,452 --> 00:00:55,161
+When you compare, ask yourself: can I spot the problem row?
+
+19
+00:00:56,761 --> 00:01:00,520
+Second is the epidemic curve of this Qingyu County event.
+
+20
+00:01:00,670 --> 00:01:02,365
+It counts by onset date.
+
+21
+00:01:02,365 --> 00:01:05,605
+With data through today, there are 81 cases.
+
+22
+00:01:05,755 --> 00:01:07,173
+Division Chief: The curve has dropped.
+
+23
+00:01:07,173 --> 00:01:10,656
+Division Chief：Can tomorrow’s slides say the outbreak is subsiding?
+
+24
+00:01:10,806 --> 00:01:11,887
+Do not answer yet.
+
+25
+00:01:11,887 --> 00:01:14,725
+First ask how these numbers reached the chart.
+
+26
+00:01:16,325 --> 00:01:17,663
+Now a smaller event.
+
+27
+00:01:17,663 --> 00:01:20,595
+A teacher at an after-school program developed
+
+28
+00:01:20,595 --> 00:01:23,144
+diarrhea on the evening of day four.
+
+29
+00:01:23,294 --> 00:01:27,313
+She rested at home first, and did not see a doctor until day six.
+
+30
+00:01:27,463 --> 00:01:31,489
+By the time the clinic reported it and she was listed, it was day seven.
+
+31
+00:01:31,639 --> 00:01:34,840
+So the chart drawn on day five does not include her.
+
+32
+00:01:34,990 --> 00:01:36,336
+She was ill long before.
+
+33
+00:01:36,336 --> 00:01:38,225
+She just had not been counted.
+
+34
+00:01:39,825 --> 00:01:42,704
+This is the after-school chart on day five.
+
+35
+00:01:42,704 --> 00:01:44,850
+It falls from 14 cases to 2.
+
+36
+00:01:45,000 --> 00:01:46,974
+It looks as if it is nearly over.
+
+37
+00:01:47,124 --> 00:01:49,297
+A week later, late reports come in.
+
+38
+00:01:49,297 --> 00:01:51,878
+Everything in red was added afterward.
+
+39
+00:01:52,028 --> 00:01:54,495
+Day five goes from 2 cases to 9.
+
+40
+00:01:54,645 --> 00:01:57,398
+The right edge is where data are incomplete.
+
+41
+00:01:57,398 --> 00:02:00,020
+AI only sees the bars getting shorter.
+
+42
+00:02:01,620 --> 00:02:04,035
+AI cannot see this background in the chart.
+
+43
+00:02:04,035 --> 00:02:05,765
+You have to tell it first.
+
+44
+00:02:05,915 --> 00:02:07,688
+First, which date is counted.
+
+45
+00:02:07,688 --> 00:02:11,073
+Onset date and report date give two different charts.
+
+46
+00:02:11,223 --> 00:02:15,526
+Second, when the data end, and how many days reporting usually lags.
+
+47
+00:02:15,676 --> 00:02:17,486
+Third, whether rules changed.
+
+48
+00:02:17,486 --> 00:02:20,759
+Once you start asking actively, more cases appear.
+
+49
+00:02:20,909 --> 00:02:23,040
+Fourth, tell it not to infer causes
+
+50
+00:02:23,040 --> 00:02:25,575
+or effectiveness, and not to forecast.
+
+51
+00:02:27,175 --> 00:02:28,301
+Third, references.
+
+52
+00:02:28,301 --> 00:02:32,553
+This one has authors and a year, and the article really can be found.
+
+53
+00:02:32,703 --> 00:02:37,213
+But the source text says handwashing rose from 40 to 45 percent.
+
+54
+00:02:37,363 --> 00:02:39,787
+That is a gain of only five points.
+
+55
+00:02:39,787 --> 00:02:42,572
+The draft says it rose by 45 percent.
+
+56
+00:02:42,722 --> 00:02:44,991
+By week eight it was back where it started.
+
+57
+00:02:44,991 --> 00:02:46,528
+The draft left that out.
+
+58
+00:02:48,128 --> 00:02:50,888
+So every citation has to pass three checks.
+
+59
+00:02:51,038 --> 00:02:52,335
+First, does it exist?
+
+60
+00:02:52,335 --> 00:02:54,143
+Search for the title yourself.
+
+61
+00:02:54,143 --> 00:02:56,125
+Do not rely on the link text.
+
+62
+00:02:56,275 --> 00:02:58,159
+Second, does it support the claim?
+
+63
+00:02:58,159 --> 00:03:01,063
+Find the passage and confirm what it really says.
+
+64
+00:03:01,213 --> 00:03:02,699
+Last, is it still valid?
+
+65
+00:03:02,699 --> 00:03:04,876
+Look for retractions and corrections
+
+66
+00:03:04,876 --> 00:03:07,226
+and check the guideline is current.
+
+67
+00:03:07,376 --> 00:03:09,918
+Many people stop once they find the article.
+
+68
+00:03:09,918 --> 00:03:12,080
+That only passes the first check.
+
+69
+00:03:13,680 --> 00:03:15,119
+Now it is your turn.
+
+70
+00:03:15,119 --> 00:03:19,095
+First, test three formulas written by AI with bad data.
+
+71
+00:03:19,245 --> 00:03:21,233
+Then judge its caption for the curve.
+
+72
+00:03:21,233 --> 00:03:22,887
+Can it go into the slides?
+
+73
+00:03:23,037 --> 00:03:24,423
+Last, five citations.
+
+74
+00:03:24,423 --> 00:03:26,525
+Every one of them looks real.
+
+75
+00:03:26,675 --> 00:03:27,945
+Each check takes time.
+
+76
+00:03:27,945 --> 00:03:30,510
+What to check, and how much, is up to you.

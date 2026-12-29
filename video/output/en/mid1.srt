@@ -1,0 +1,215 @@
+1
+00:00:00,500 --> 00:00:02,537
+You have used AI tools for a year.
+
+2
+00:00:02,537 --> 00:00:06,284
+The chief wants that experience turned into a team workflow.
+
+3
+00:00:06,434 --> 00:00:10,268
+You have one IT contact, two case officers, and eight weeks.
+
+4
+00:00:10,418 --> 00:00:14,855
+Week one decides which topic to take on, and what counts as success.
+
+5
+00:00:16,455 --> 00:00:20,473
+The Foundation course asked whether one piece of output can be used.
+
+6
+00:00:20,623 --> 00:00:24,121
+Now there are sixty a week, handled by different people.
+
+7
+00:00:24,271 --> 00:00:27,495
+The question becomes whether the method stays reliable.
+
+8
+00:00:29,095 --> 00:00:31,773
+Of the eight weeks, week one does only two things
+
+9
+00:00:31,773 --> 00:00:34,313
+choose the topic and measure current work.
+
+10
+00:00:34,463 --> 00:00:38,086
+The next two weeks prepare data and instructions, then test them.
+
+11
+00:00:38,236 --> 00:00:41,983
+Then you connect it to the workflow, and deal with public services.
+
+12
+00:00:42,133 --> 00:00:45,812
+The last two weeks keep monitoring and decide whether to go on.
+
+13
+00:00:47,412 --> 00:00:50,697
+With the wrong topic, later good work shows no benefit.
+
+14
+00:00:50,697 --> 00:00:53,114
+First, look at how often it is done.
+
+15
+00:00:53,264 --> 00:00:57,201
+Then ask whether there is an answer to compare with, such as old data.
+
+16
+00:00:57,351 --> 00:00:59,764
+Ask whether anyone can tell when it is wrong.
+
+17
+00:00:59,914 --> 00:01:02,696
+Finally, ask whether there is still time to fix it.
+
+18
+00:01:04,296 --> 00:01:08,628
+Take one example: outreach session returns sent in by health centers.
+
+19
+00:01:08,778 --> 00:01:10,306
+They arrive every week.
+
+20
+00:01:10,456 --> 00:01:13,996
+Last year's returns and summary tables are still on file.
+
+21
+00:01:14,146 --> 00:01:17,541
+If an entry is wrong, you can check it against the original.
+
+22
+00:01:17,691 --> 00:01:20,889
+And it goes out at month end, so there is time to correct it.
+
+23
+00:01:21,039 --> 00:01:25,475
+If any question has no answer, make up for it, or choose another topic.
+
+24
+00:01:27,075 --> 00:01:30,018
+Colleague: About three hours, pretty much the same every week.
+
+25
+00:01:30,168 --> 00:01:31,490
+That is what people say.
+
+26
+00:01:31,490 --> 00:01:34,116
+To know the real figure, you have to measure.
+
+27
+00:01:34,266 --> 00:01:38,341
+Ask those doing the work to log one week, from receiving to checking.
+
+28
+00:01:39,941 --> 00:01:43,106
+Keep the form simple, about fifteen seconds per item.
+
+29
+00:01:43,256 --> 00:01:46,342
+Record waiting time and hands-on time separately.
+
+30
+00:01:46,492 --> 00:01:49,500
+Add a column for why this one took unusually long.
+
+31
+00:01:49,650 --> 00:01:53,821
+And say the data is only for assessing the workflow, not for appraisal.
+
+32
+00:01:55,421 --> 00:01:58,050
+After a week, add up the time for each step.
+
+33
+00:01:58,200 --> 00:02:01,846
+Here, reading and filling in took a hundred and forty minutes.
+
+34
+00:02:01,996 --> 00:02:04,418
+Phoning for missing information took ninety.
+
+35
+00:02:04,418 --> 00:02:07,493
+A new tool still leaves someone to make those calls.
+
+36
+00:02:07,643 --> 00:02:10,916
+Only with each step clear can you see where AI helps.
+
+37
+00:02:12,516 --> 00:02:15,476
+A pilot also needs a written condition for stopping.
+
+38
+00:02:15,476 --> 00:02:17,236
+Write it before you start.
+
+39
+00:02:17,386 --> 00:02:21,094
+Say which error, such as a return missing from the master table.
+
+40
+00:02:21,244 --> 00:02:23,097
+Say how serious it has to be.
+
+41
+00:02:23,247 --> 00:02:25,219
+Name who checks, and how often.
+
+42
+00:02:25,369 --> 00:02:27,632
+Finally, say what to do when it happens.
+
+43
+00:02:27,782 --> 00:02:31,854
+With these lines, a colleague taking over also knows when to stop.
+
+44
+00:02:33,454 --> 00:02:35,709
+Success conditions work the same way.
+
+45
+00:02:35,709 --> 00:02:38,135
+If you only write improve efficiency
+
+46
+00:02:38,285 --> 00:02:41,140
+everyone will read it differently after eight weeks.
+
+47
+00:02:41,290 --> 00:02:44,528
+Say which indicator, what level, who checks it, and when.
+
+48
+00:02:44,678 --> 00:02:47,907
+Then anyone with the records can tell whether it was met.
+
+49
+00:02:49,507 --> 00:02:50,785
+Now it is your turn.
+
+50
+00:02:50,785 --> 00:02:54,873
+From eight proposals and twenty person-days, pick what to pilot.
+
+51
+00:02:55,023 --> 00:02:57,328
+Then judge some statements about baselines
+
+52
+00:02:57,328 --> 00:02:59,810
+and conditions, and say how sure you are.
+
+53
+00:02:59,960 --> 00:03:02,186
+Last come three questions on scoping.
+
+54
+00:03:02,336 --> 00:03:04,982
+For each choice, you will see what follows from it.
