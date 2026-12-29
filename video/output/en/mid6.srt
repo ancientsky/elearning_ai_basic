@@ -1,0 +1,251 @@
+1
+00:00:00,500 --> 00:00:02,621
+The last two weeks of the pilot.
+
+2
+00:00:02,621 --> 00:00:07,293
+On June 25, you give the Deputy Director-General your recommendation.
+
+3
+00:00:08,893 --> 00:00:11,852
+The system runs every day, and no one complains.
+
+4
+00:00:12,002 --> 00:00:13,401
+That may be good news.
+
+5
+00:00:13,551 --> 00:00:16,045
+Or it may just mean that no one is looking.
+
+6
+00:00:17,645 --> 00:00:21,619
+Passing tests on launch day does not mean things are the same today.
+
+7
+00:00:21,769 --> 00:00:23,465
+The model gets updated.
+
+8
+00:00:23,615 --> 00:00:25,570
+What people send in changes.
+
+9
+00:00:25,720 --> 00:00:27,456
+And reviewers get used to it.
+
+10
+00:00:27,606 --> 00:00:31,508
+So keep watching, and compare current results with those at launch.
+
+11
+00:00:33,108 --> 00:00:36,986
+Monitoring does not need many figures, but never read just one.
+
+12
+00:00:37,136 --> 00:00:39,242
+Put edit rates and review times next
+
+13
+00:00:39,242 --> 00:00:41,745
+to the results of separate spot checks.
+
+14
+00:00:41,895 --> 00:00:44,193
+Compare handoffs and spot check errors
+
+15
+00:00:44,193 --> 00:00:46,779
+with incoming reports and update times.
+
+16
+00:00:46,929 --> 00:00:49,866
+Each week, the same person reads the same table.
+
+17
+00:00:49,866 --> 00:00:52,148
+Name a deputy for times of leave.
+
+18
+00:00:53,748 --> 00:00:55,577
+A spot check is a separate job
+
+19
+00:00:55,577 --> 00:00:58,786
+with a fixed number of cases at a fixed frequency.
+
+20
+00:00:58,936 --> 00:01:02,658
+Another colleague rechecks them against the original reports.
+
+21
+00:01:02,808 --> 00:01:05,969
+Record the date, what was wrong, and the version in use.
+
+22
+00:01:06,119 --> 00:01:08,283
+Measure the normal figures before launch.
+
+23
+00:01:08,283 --> 00:01:10,828
+Then you can tell whether they have changed.
+
+24
+00:01:12,428 --> 00:01:15,857
+When something goes wrong, follow this order in the first hour.
+
+25
+00:01:16,007 --> 00:01:17,138
+First, contain it.
+
+26
+00:01:17,138 --> 00:01:20,839
+Switch off the faulty function, not necessarily everything.
+
+27
+00:01:20,989 --> 00:01:21,971
+Then report it.
+
+28
+00:01:21,971 --> 00:01:24,413
+The designated contacts decide under the
+
+29
+00:01:24,413 --> 00:01:26,910
+law whether to inform those affected.
+
+30
+00:01:27,060 --> 00:01:30,367
+Before fixing anything, save the logs and screenshots.
+
+31
+00:01:30,517 --> 00:01:33,335
+Then tell the affected units what is being done.
+
+32
+00:01:34,935 --> 00:01:37,663
+A review asks where the process let this happen.
+
+33
+00:01:37,813 --> 00:01:40,919
+If you write that someone was careless, it will happen again.
+
+34
+00:01:41,069 --> 00:01:44,047
+Write which step was missing, and you know what to change.
+
+35
+00:01:44,197 --> 00:01:48,123
+For every action, write who is responsible and when it will be done.
+
+36
+00:01:48,273 --> 00:01:50,795
+When colleagues are willing to report near misses
+
+37
+00:01:50,795 --> 00:01:52,506
+the next one can be stopped.
+
+38
+00:01:54,106 --> 00:01:56,449
+Before deciding, count the full cost.
+
+39
+00:01:56,449 --> 00:01:59,263
+Take a monthly compilation as an example.
+
+40
+00:01:59,413 --> 00:02:01,913
+Time for compiling and review goes down.
+
+41
+00:02:02,063 --> 00:02:06,045
+But system maintenance, spot checks and test set updates are added.
+
+42
+00:02:06,195 --> 00:02:09,159
+Add them all in, and state who carries each item.
+
+43
+00:02:09,309 --> 00:02:13,781
+Hours that fall to another unit count only once that unit has agreed.
+
+44
+00:02:15,381 --> 00:02:17,855
+The baseline, test set, permission table
+
+45
+00:02:17,855 --> 00:02:21,092
+and logs remain useful if the system is replaced.
+
+46
+00:02:21,242 --> 00:02:26,753
+The Artificial Intelligence Basic Act took effect in January 2026.
+
+47
+00:02:26,903 --> 00:02:29,985
+Government use of AI requires risk assessment
+
+48
+00:02:29,985 --> 00:02:32,541
+and usage rules or internal controls.
+
+49
+00:02:32,541 --> 00:02:34,997
+These items give that substance.
+
+50
+00:02:36,597 --> 00:02:38,152
+Now take a task of your own.
+
+51
+00:02:38,152 --> 00:02:40,927
+Write down what it is and how often it happens.
+
+52
+00:02:41,077 --> 00:02:42,888
+Record the time and errors now.
+
+53
+00:02:42,888 --> 00:02:45,703
+State the figure that would count as success.
+
+54
+00:02:45,853 --> 00:02:48,342
+Write down in advance what would make you stop.
+
+55
+00:02:48,492 --> 00:02:51,125
+Then say which step a person always decides
+
+56
+00:02:51,125 --> 00:02:54,340
+and what happens when models or documents change.
+
+57
+00:02:54,490 --> 00:02:55,732
+Last, name the owner.
+
+58
+00:02:55,732 --> 00:02:58,510
+Someone has to take over when the pilot ends.
+
+59
+00:03:00,110 --> 00:03:01,408
+Now it is your turn.
+
+60
+00:03:01,408 --> 00:03:05,076
+Read the daily indicators and decide whether to step in.
+
+61
+00:03:05,226 --> 00:03:09,511
+Then write a one-page pilot proposal using a task from your unit.
+
+62
+00:03:09,661 --> 00:03:13,520
+Next, work through the last four days and give your recommendation.
+
+63
+00:03:13,670 --> 00:03:15,932
+Finally, take the final assessment.

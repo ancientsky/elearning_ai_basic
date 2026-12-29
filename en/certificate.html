@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of completion | Taiwan CDC AI in Practice</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Foundation and Intermediate</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Foundation</a></li>
+                        <li><a href="intermediate/index.html">Intermediate</a></li>
+                        <li><a href="recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <div class="content-section" style="margin-bottom: 30px;">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Certificate of completion</h2>
+                    <p style="color: var(--text-muted);">Complete all modules of a course and score at least 80% on its final assessment to receive a certificate of completion. Each of the two courses has its own certificate.</p>
+                    <div class="tabs" style="margin: 18px 0 0;">
+                        <a class="tab" href="certificate.html" data-cert-course="basic">Foundation</a>
+                        <a class="tab" href="certificate.html?course=mid" data-cert-course="mid">Intermediate</a>
+                    </div>
+                </div>
+
+                <!-- Not Eligible Section -->
+                <div id="cert-not-eligible" class="content-section" style="display: none;">
+                    <h3>Requirements</h3>
+                    <p>Complete the following to receive your certificate:</p>
+                    <ul class="cert-checklist" id="cert-requirements-list"></ul>
+                    <div style="text-align: center; margin-top: 24px;">
+                        <a href="index.html" class="btn btn-primary" id="cert-back">Back to the course</a>
+                    </div>
+                </div>
+
+                <!-- Eligible Section -->
+                <div id="cert-eligible" class="content-section" style="display: none;">
+                    <div class="alert alert-success" id="cert-score-display"></div>
+                    <h3 style="margin-top: 20px;">Enter your name</h3>
+                    <p>Your name will appear on the certificate. Check that it is correct.</p>
+                    <div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;">
+                        <div>
+                            <input type="text" id="cert-name-input" class="cert-input" placeholder="Enter your name">
+                            <p class="cert-error-text" id="cert-name-error">Please enter your name</p>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="generateCertificate()">Generate certificate</button>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div id="cert-preview-section" class="content-section" style="display: none;">
+                    <h3>Certificate preview</h3>
+                    <div class="cert-preview-wrapper">
+                        <canvas id="cert-canvas" width="1200" height="850"></canvas>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="btn btn-primary btn-lg" onclick="downloadCertificate()">Download PNG</button>
+                        <button class="btn btn-success btn-lg" onclick="printCertificate()">Print / save as PDF</button>
+                        <button class="cert-btn-linkedin" onclick="addToLinkedIn()">Add to LinkedIn</button>
+                    </div>
+                    <div class="alert alert-info">
+                        <div>
+                            <strong>Tip</strong>
+                            <p style="margin: 5px 0 0;">"Print / save as PDF" opens your browser's print dialog, where you can choose "Save as PDF". Landscape orientation is recommended.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print Area (hidden on screen) -->
+                <div id="cert-print-area" class="cert-print-only">
+                    <div class="cert-print-border">
+                        <div class="cert-print-org" id="print-org">Taiwan Centers for Disease Control, Ministry of Health and Welfare</div>
+                        <div class="cert-print-title">Certificate of Completion</div>
+                        <div class="cert-print-divider"></div>
+                        <p>This is to certify that</p>
+                        <div class="cert-print-name" id="print-name"></div>
+                        <p>has completed</p>
+                        <div class="cert-print-course" id="print-course"></div>
+                        <div class="cert-print-detail" id="print-detail"></div>
+                        <div class="cert-print-detail" id="print-date"></div>
+                        <div class="cert-print-id" id="print-cert-id"></div>
+                        <div class="cert-print-footer">Self-study platform for AI in Practice, Taiwan Centers for Disease Control, Ministry of Health and Welfare</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>Self-study platform for AI in Practice, Taiwan Centers for Disease Control, Ministry of Health and Welfare</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/ui/en.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        var COURSE = /[?&]course=mid(&|$)/.test(location.search) ? 'mid' : 'basic';
+        var NAMES = {
+            basic: { course: '「AI 應用基礎班」線上自學課程', file: 'AI應用基礎班結業證書', linkedin: 'AI 應用基礎班結業證書' },
+            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' }
+        }[COURSE];
+        var FONT = LANG === 'ja' ? '"Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif'
+            : LANG === 'en' ? '"Segoe UI", Arial, "Microsoft JhengHei", sans-serif' : '"Microsoft JhengHei", sans-serif';
+        var certName = '';
+        var certDate = '';
+        var certId = '';
+        var certScore = null;
+
+        // Check eligibility on load (must wait for DOMContentLoaded so loadProgress() runs first)
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('[data-cert-course="' + COURSE + '"]').classList.add('active');
+            if (COURSE === 'mid') document.getElementById('cert-back').href = 'intermediate/index.html';
+            var details = CDC_Learning.isCertificateEligible(COURSE).details;
+            var score = { c: details.examScore.correct, t: details.examScore.total, p: details.examScore.percentage };
+
+            if (details.allModulesCompleted && details.examPassed) {
+                document.getElementById('cert-eligible').style.display = 'block';
+                document.getElementById('cert-score-display').innerHTML =
+                    '<div><strong>' + T('你已符合領取證書的資格') + '</strong>' +
+                    '<p style="margin: 5px 0 0;">' + T('所有模組已完成，結業評量成績：{c}/{t}（{p}%）', score) + '</p></div>';
+                return;
+            }
+            document.getElementById('cert-not-eligible').style.display = 'block';
+            var row = function(done, text, badge) {
+                return '<li class="' + (done ? 'cert-req-done' : 'cert-req-pending') + '"><span>' + text + '</span>' +
+                    '<span class="badge ' + (done ? 'badge-success' : 'badge-warning') + '">' + badge + '</span></li>';
+            };
+            document.getElementById('cert-requirements-list').innerHTML = details.modules.map(function(m) {
+                return row(m.completed, T('模組 {n}　{title}', { n: m.id.slice(-1), title: m.title }), m.completed ? T('已完成') : T('未完成'));
+            }).join('') + row(details.examPassed, T('結業評量成績 ≥ 80%'),
+                details.examPassed ? T('{c}/{t}（{p}%）', score) : T('{c}/{t}（需 ≥ 80%）', score));
+        });
+
+        function generateCertificate() {
+            var nameInput = document.getElementById('cert-name-input');
+            var errorEl = document.getElementById('cert-name-error');
+            var name = nameInput.value.trim();
+
+            if (!name) {
+                errorEl.style.display = 'block';
+                nameInput.focus();
+                return;
+            }
+            errorEl.style.display = 'none';
+
+            certName = name;
+            var now = new Date();
+            certDate = now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
+            certScore = CDC_Learning.getFinalExamScore(COURSE);
+            var dateForId = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+            certId = CDC_Learning.generateCertificateId(name, dateForId, certScore.percentage, COURSE);
+
+            drawCertificateCanvas();
+            buildPrintCertificate();
+
+            var previewSection = document.getElementById('cert-preview-section');
+            previewSection.style.display = 'block';
+            setTimeout(function() {
+                previewSection.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function certDetail() {
+            return T('完成 6 個學習模組，結業評量成績：{c}/{t}（{p}%）', { c: certScore.correct, t: certScore.total, p: certScore.percentage });
+        }
+
+        function drawCertificateCanvas() {
+            var canvas = document.getElementById('cert-canvas');
+            var ctx = canvas.getContext('2d');
+            var w = 1200, h = 850;
+
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            // Outer border
+            ctx.strokeStyle = '#17566b';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(20, 20, w - 40, h - 40);
+
+            // Inner border
+            ctx.strokeStyle = '#17566b';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(32, 32, w - 64, h - 64);
+
+            // Corner decorations (L-shaped)
+            var cornerLen = 40;
+            ctx.strokeStyle = '#c93f17';
+            ctx.lineWidth = 3;
+            // Top-left
+            ctx.beginPath(); ctx.moveTo(20, 20 + cornerLen); ctx.lineTo(20, 20); ctx.lineTo(20 + cornerLen, 20); ctx.stroke();
+            // Top-right
+            ctx.beginPath(); ctx.moveTo(w - 20 - cornerLen, 20); ctx.lineTo(w - 20, 20); ctx.lineTo(w - 20, 20 + cornerLen); ctx.stroke();
+            // Bottom-left
+            ctx.beginPath(); ctx.moveTo(20, h - 20 - cornerLen); ctx.lineTo(20, h - 20); ctx.lineTo(20 + cornerLen, h - 20); ctx.stroke();
+            // Bottom-right
+            ctx.beginPath(); ctx.moveTo(w - 20 - cornerLen, h - 20); ctx.lineTo(w - 20, h - 20); ctx.lineTo(w - 20, h - 20 - cornerLen); ctx.stroke();
+
+            // Top decorative line
+            var lineY = 70;
+            ctx.strokeStyle = '#17566b';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(100, lineY); ctx.lineTo(w - 100, lineY); ctx.stroke();
+            ctx.strokeStyle = '#7fa3ad';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(100, lineY + 5); ctx.lineTo(w - 100, lineY + 5); ctx.stroke();
+
+            // Organization name
+            ctx.fillStyle = '#888888';
+            ctx.font = '18px ' + FONT;
+            ctx.textAlign = 'center';
+            ctx.fillText(T('衛生福利部疾病管制署'), w / 2, 115);
+
+            // Title
+            ctx.fillStyle = '#17566b';
+            ctx.font = 'bold 52px ' + FONT;
+            ctx.fillText(T('結 業 證 書'), w / 2, 185);
+
+            // Divider under title
+            ctx.strokeStyle = '#7fa3ad';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(w / 2 - 120, 205); ctx.lineTo(w / 2 + 120, 205); ctx.stroke();
+
+            // "茲證明"
+            ctx.fillStyle = '#333333';
+            ctx.font = '22px ' + FONT;
+            ctx.fillText(T('茲證明'), w / 2, 260);
+
+            // Student name
+            ctx.fillStyle = '#17566b';
+            ctx.font = 'bold 42px ' + FONT;
+            var nameWidth = ctx.measureText(certName).width;
+            ctx.fillText(certName, w / 2, 320);
+
+            // Name underline
+            ctx.strokeStyle = '#c93f17';
+            ctx.lineWidth = 2;
+            var underlineHalf = Math.max(nameWidth / 2 + 20, 80);
+            ctx.beginPath(); ctx.moveTo(w / 2 - underlineHalf, 330); ctx.lineTo(w / 2 + underlineHalf, 330); ctx.stroke();
+
+            // "已完成"
+            ctx.fillStyle = '#333333';
+            ctx.font = '22px ' + FONT;
+            ctx.fillText(T('已完成（證書）'), w / 2, 380);
+
+            // Course name
+            ctx.fillStyle = '#333333';
+            ctx.font = 'bold 30px ' + FONT;
+            ctx.fillText(T(NAMES.course), w / 2, 430);
+
+            // Module count + exam score
+            ctx.fillStyle = '#555555';
+            ctx.font = '20px ' + FONT;
+            ctx.fillText(certDetail(), w / 2, 480);
+
+            // Completion date
+            ctx.fillText(T('完成日期：{date}', { date: certDate }), w / 2, 520);
+
+            // Certificate ID
+            ctx.fillStyle = '#999999';
+            ctx.font = '16px "Consolas", "Courier New", monospace';
+            ctx.fillText('Certificate ID: ' + certId, w / 2, 570);
+
+            // Bottom decorative line
+            var botY = 750;
+            ctx.strokeStyle = '#17566b';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(100, botY); ctx.lineTo(w - 100, botY); ctx.stroke();
+            ctx.strokeStyle = '#7fa3ad';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(100, botY - 5); ctx.lineTo(w - 100, botY - 5); ctx.stroke();
+
+            // Platform footer text
+            ctx.fillStyle = '#aaaaaa';
+            ctx.font = '14px ' + FONT;
+            ctx.fillText(T('衛生福利部疾病管制署 AI 應用課程線上自學平台'), w / 2, 790);
+        }
+
+        function buildPrintCertificate() {
+            document.getElementById('print-name').textContent = certName;
+            document.getElementById('print-course').textContent = T(NAMES.course);
+            document.getElementById('print-detail').textContent = certDetail();
+            document.getElementById('print-date').textContent = T('完成日期：{date}', { date: certDate });
+            document.getElementById('print-cert-id').textContent = 'Certificate ID: ' + certId;
+        }
+
+        function downloadCertificate() {
+            var canvas = document.getElementById('cert-canvas');
+            var link = document.createElement('a');
+            link.download = T(NAMES.file) + '_' + certName + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        function addToLinkedIn() {
+            var now = new Date();
+            var params = new URLSearchParams({
+                startTask: 'CERTIFICATION_NAME',
+                name: T(NAMES.linkedin),
+                organizationName: T('衛生福利部疾病管制署'),
+                issueYear: String(now.getFullYear()),
+                issueMonth: String(now.getMonth() + 1),
+                certId: certId
+            });
+            window.open('https://www.linkedin.com/profile/add?' + params.toString(), '_blank', 'noopener');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taiwan CDC AI in Practice: Foundation Course | Self-study platform</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Foundation Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 1 Foundation</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Foundation</a></li>
+                        <li><a href="intermediate/index.html">Intermediate</a></li>
+                        <li><a href="recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h2>Five days, one outbreak,<br>and an AI that makes mistakes</h2>
+                    <p>A diarrhea cluster breaks out after the Qingyu County games, and you are the duty officer. Many of the press releases, minutes, tables and references are AI-made. You decide which ones can be used, and you answer for the results.</p>
+                    <div class="hero-actions">
+                        <a href="modules/module0.html" class="btn btn-success btn-lg" data-resume>Start your shift</a>
+                        <span>Overall progress <b data-overall>0%</b></span>
+                    </div>
+                    <p class="hero-note">Exercise scenario. All people, organizations and figures are fictional. About 3 hours in total, and you can do it in several sittings.</p>
+                </div>
+                <figure>
+                    <svg viewBox="0 0 620 334" role="img" aria-label="Epi curve of the diarrhea cluster in Qingyu County. Each square is one case. 10/17: 4 cases, 10/18: 31, 10/19: 28, 10/20: 12, 10/21: 4, 10/22: 2. Modules 0 and 1 take place on 10/19 and Module 5 on 10/23.">
+<line x1="10" x2="610" y1="263" y2="263"/>
+<path class="past" d="M18 244h15v15h-15zM36 244h15v15h-15zM54 244h15v15h-15zM72 244h15v15h-15z"/>
+<text class="n" x="53" y="235">4</text>
+<text x="53" y="286">10/17</text>
+<path class="past" d="M104 244h15v15h-15zM122 244h15v15h-15zM140 244h15v15h-15zM158 244h15v15h-15zM104 226h15v15h-15zM122 226h15v15h-15zM140 226h15v15h-15zM158 226h15v15h-15zM104 208h15v15h-15zM122 208h15v15h-15zM140 208h15v15h-15zM158 208h15v15h-15zM104 190h15v15h-15zM122 190h15v15h-15zM140 190h15v15h-15zM158 190h15v15h-15zM104 172h15v15h-15zM122 172h15v15h-15zM140 172h15v15h-15zM158 172h15v15h-15zM104 154h15v15h-15zM122 154h15v15h-15zM140 154h15v15h-15zM158 154h15v15h-15zM104 136h15v15h-15zM122 136h15v15h-15zM140 136h15v15h-15zM158 136h15v15h-15zM104 118h15v15h-15zM122 118h15v15h-15zM140 118h15v15h-15z"/>
+<text class="n" x="139" y="109">31</text>
+<text x="139" y="286">10/18</text>
+<path class="now" d="M190 244h15v15h-15zM208 244h15v15h-15zM226 244h15v15h-15zM244 244h15v15h-15zM190 226h15v15h-15zM208 226h15v15h-15zM226 226h15v15h-15zM244 226h15v15h-15zM190 208h15v15h-15zM208 208h15v15h-15zM226 208h15v15h-15zM244 208h15v15h-15zM190 190h15v15h-15zM208 190h15v15h-15zM226 190h15v15h-15zM244 190h15v15h-15zM190 172h15v15h-15zM208 172h15v15h-15zM226 172h15v15h-15zM244 172h15v15h-15zM190 154h15v15h-15zM208 154h15v15h-15zM226 154h15v15h-15zM244 154h15v15h-15zM190 136h15v15h-15zM208 136h15v15h-15zM226 136h15v15h-15zM244 136h15v15h-15z"/>
+<text class="n" x="224" y="127">28</text>
+<text x="224" y="286">10/19</text>
+<path class="now" d="M275 244h15v15h-15zM293 244h15v15h-15zM311 244h15v15h-15zM329 244h15v15h-15zM275 226h15v15h-15zM293 226h15v15h-15zM311 226h15v15h-15zM329 226h15v15h-15zM275 208h15v15h-15zM293 208h15v15h-15zM311 208h15v15h-15zM329 208h15v15h-15z"/>
+<text class="n" x="310" y="199">12</text>
+<text x="310" y="286">10/20</text>
+<path class="now" d="M361 244h15v15h-15zM379 244h15v15h-15zM397 244h15v15h-15zM415 244h15v15h-15z"/>
+<text class="n" x="396" y="235">4</text>
+<text x="396" y="286">10/21</text>
+<path class="now" d="M447 244h15v15h-15zM465 244h15v15h-15z"/>
+<text class="n" x="481" y="235">2</text>
+<text x="481" y="286">10/22</text>
+<text x="567" y="286">10/23</text>
+<rect class="mk" x="183" y="300" width="82" height="28"/><text class="mt" x="224" y="319">Mod. 0, 1</text>
+<rect class="mk" x="269" y="300" width="39" height="28"/><text class="mt" x="289" y="319">2</text>
+<rect class="mk" x="312" y="300" width="82" height="28"/><text class="mt" x="353" y="319">3</text>
+<rect class="mk" x="441" y="300" width="82" height="28"/><text class="mt" x="481" y="319">4</text>
+<rect class="mk" x="526" y="300" width="82" height="28"/><text class="mt" x="567" y="319">5</text>
+</svg>
+                    <figcaption>Each square is one case, arranged by onset date, with data as of 10/22. The bar below shows when each module takes place.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <section>
+                    <h3 class="section-title">Duty schedule</h3>
+                    <p class="section-subtitle">Work through the modules in order, because earlier decisions affect later scenes. If you already use AI often, you can start by testing yourself on the press release check in Module 1.</p>
+                    <div class="chapters">
+                    <a class="chapter" href="modules/module0.html" data-chapter="module0">
+                        <span class="chapter-when">Oct 19 (Mon), morning</span>
+                        <span class="chapter-main">
+                            <strong>Module 0: Before you start: taking over</strong>
+                            <span>Which tool suits each of five tasks, and how well your confidence matches your accuracy.</span>
+                            <small>3 units, about 15 minutes. Exercises: tool selection, confidence calibration</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module1.html" data-chapter="module1">
+                        <span class="chapter-when">Oct 19 (Mon), afternoon</span>
+                        <span class="chapter-main">
+                            <strong>Module 1: Understanding generative AI: capabilities, errors and limits</strong>
+                            <span>Stop a press release due out in ten minutes, and handle interview notes that contain personal data.</span>
+                            <small>5 units, about 30 minutes. Exercises: press release check, de-identification</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module2.html" data-chapter="module2">
+                        <span class="chapter-when">Oct 20 (Tue)</span>
+                        <span class="chapter-main">
+                            <strong>Module 2: The craft of briefing: from four elements to context engineering</strong>
+                            <span>23 schools are waiting for a notice. See how AI guesses when information is missing, then write your own brief.</span>
+                            <small>5 units, about 25 minutes. Exercises: take-apart experiment, writing practice</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module3.html" data-chapter="module3">
+                        <span class="chapter-when">Oct 20 to Oct 21</span>
+                        <span class="chapter-main">
+                            <strong>Module 3: Documents: from first draft to sign-off</strong>
+                            <span>Review an official letter that looks perfectly standard, trace the minutes back to their source, and face a reporter.</span>
+                            <small>5 units, about 30 minutes. Exercises: draft review, source tracing, branching scenario</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module4.html" data-chapter="module4">
+                        <span class="chapter-when">Oct 22 (Thu)</span>
+                        <span class="chapter-main">
+                            <strong>Module 4: Data and evidence: recalculate, interpret, verify</strong>
+                            <span>Which of three formulas will trip you up? Is the curve really falling? Which of five references are real?</span>
+                            <small>5 units, about 30 minutes. Exercises: stress test, curve reading, reference check</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    <a class="chapter" href="modules/module5.html" data-chapter="module5">
+                        <span class="chapter-when">Oct 23 (Fri)</span>
+                        <span class="chapter-main">
+                            <strong>Module 5: The age of agents: permissions, defenses and the final exercise</strong>
+                            <span>Set permissions for an AI that can send mail on its own, then make the six decisions of the last day.</span>
+                            <small>5 units, about 40 minutes. Exercises: permission panel, final exercise, final assessment</small>
+                        </span>
+                        <span class="chapter-state"><span class="progress-bar"><span class="progress-fill"></span></span><span class="progress-text">Not started</span></span>
+                    </a>
+                    </div>
+                </section>
+
+                <section class="record" data-record>
+                    <h3 class="section-title">Your duty record</h3>
+                    <p class="section-subtitle">Based on your latest result in each exercise. Stored only in the browser on this computer.</p>
+                    <div class="record-grid"></div>
+                </section>
+
+                <section class="more">
+                    <a href="intermediate/index.html"><strong>Next step: Intermediate</strong><span>Over eight weeks, turn a method one person can use into a process a team can keep using.</span></a>
+                    <a href="recipes/prompt-recipes.html"><strong>Prompt recipes</strong><span>151 templates for disease control work, searchable, with one-click copy. New category: verification and agents.</span></a>
+                    <a href="resources/links.html"><strong>Resources</strong><span>Original legal texts, public sector guidance and courses worth your time.</span></a>
+                    <a href="certificate.html"><strong>Certificate of completion</strong><span>Complete all six modules and score at least 80% on the final assessment.</span></a>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Foundation Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+                <p>Your learning record is stored only in your browser. <button type="button" class="link-btn" onclick="CDC_Learning.resetProgress()">Clear all records</button></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/ui/en.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

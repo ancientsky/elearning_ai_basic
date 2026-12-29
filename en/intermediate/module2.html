@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Context and knowledge base | Taiwan CDC AI in Practice: Intermediate Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Intermediate Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 2 Intermediate</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="index.html" class="active">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Intermediate Module 2 · Week 2 · May 10 to May 14, 2027</p>
+                <h2>Context and knowledge base: give the system the right material</h2>
+                <p>When the system answers wrongly, the model is usually not the problem. It read the wrong material. This week you put its instructions and its bookshelf in order.</p>
+                <p class="drill-note">This is an exercise. All counties, units, people, and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Knowledge base</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Shared instructions</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Fault finding and templates</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 20 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/mid2.jpg" src="../../video/output/en/mid2.mp4" aria-label="Intermediate Module 2 briefing video"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/mid2.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>The internal manual Q and A is live. Sometimes it gives a wrong answer with great confidence. The cause is often the material it read.</p>
+<p>The unit has a hundred and forty manuals and notices. Once they are in the knowledge base, the system first splits them into passages. Each passage is stored separately. How they are split changes what it can see later.</p>
+<p><strong>Colleague</strong>&emsp;For overtime on epidemic support, how long do we have to take the compensatory leave?</p>
+<p>On receiving the question, the system finds the closest few passages. Then it asks the AI to answer from those passages. Whatever was not found, it cannot see this time.</p>
+<p>Here is an example. The first sentence says compensatory leave must be taken within six months. The assistant answers the same way, and cites its source. But an exception follows: those who supported the epidemic response may extend it to one year. The exception sat in another passage, and was not found.</p>
+<p>So check in a set order. First, is the answer in the documents at all? If it is not, even a better model cannot find it. Second, open the retrieved passages and see whether that sentence is there. If not, go back to how documents are stored and searched. Third, the passage is right, but the answer does not match it. Only then do you change the instructions or the model.</p>
+<p>Before loading documents, settle how old versions are handled. Reading one passage alone, can you tell which file it is from, and who it applies to? Have any tables or exceptions been cut apart? With restricted content loaded, who can now find it? And when a document is revised, who replaces it?</p>
+<p>Also keep a fixed set of questions, including something the manual does not cover. Ask before a change, and record the passages found and the answers. Ask again afterwards, and see whether any right answer turned wrong. Do this for any change of settings, documents or model.</p>
+<p>The second matter is instructions. Working alone, when a result is wrong, you add a sentence. A team workflow has no such chance. All sixty reports use the same instructions. Anything unclear will repeat across many of them.</p>
+<p>Say a health center sends a correction. Should it replace the old entry, or count as another session? Attendance says about twenty. Enter twenty, or flag it for someone to confirm? If the instructions are silent, the AI decides on its own.</p>
+<p>Keep things apart, because they change at different times. Role, steps and stop conditions go in the shared instructions. A few good and bad examples are attached to them. Manuals and notices go in the knowledge base, replaced on the day of revision. This run's reports are supplied when it runs. Copy one rule into two places, and a revision often updates only one.</p>
+<p>Now it is your turn. First change the knowledge base settings and test with the same six questions. Then add the shared instructions part by part, and watch what changes. Last, answer three questions on knowledge bases. When a result is wrong, look first at what it found.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Knowledge base: the answer comes from the passage it finds</h3>
+<p>After documents go into a knowledge base, the AI does not read all of them each time. The system splits them into passages, finds the few closest to a question, and asks the AI to answer from those. This is called retrieval-augmented generation (RAG).</p>
+<p>So when an answer is wrong, first ask which passage it found.</p>
+
+<section class="lab" data-lab="retrieval" data-case="mid-retrieval"></section>
+
+<h4>Checklist before loading the knowledge base</h4>
+<ul class="checklist">
+    <li class="checklist-item" data-item-id="mid2-kb-1"><div class="checklist-checkbox"></div><span class="checklist-text">Load current versions only. Store old ones apart, marked with the date they expired</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-2"><div class="checklist-checkbox"></div><span class="checklist-text">Every document has a name, version date, and who it applies to</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-3"><div class="checklist-checkbox"></div><span class="checklist-text">Tables and exception clauses are not split apart</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-4"><div class="checklist-checkbox"></div><span class="checklist-text">Restricted documents are filtered by the asker’s permissions, tested with a low-privilege account</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-5"><div class="checklist-checkbox"></div><span class="checklist-text">One named owner updates it the day a document is revised</span></li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Shared instructions: written for every run, not just this one</h3>
+<p>Working alone, you add a sentence when the output is wrong. A team workflow gives no such chance. All 60 reports use the same instructions, and the AI decides for itself on anything you did not foresee.</p>
+
+<section class="lab" data-lab="workbench" data-case="mid-instruct"></section>
+
+<h4>Where instructions, examples, and knowledge go</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Content</th><th>Where it goes</th><th>How often it changes</th></tr></thead>
+<tbody>
+<tr><td>Role, steps, conditions for stopping</td><td>Shared instructions. Most tools call them project instructions, custom assistants, or skills</td><td>When rules change</td></tr>
+<tr><td>Good and bad examples</td><td>Attached to the shared instructions. Three to five covering different situations are enough</td><td>When a new error type appears</td></tr>
+<tr><td>Manuals, notices, forms</td><td>Knowledge base</td><td>The day a document is revised</td></tr>
+<tr><td>This run’s incoming reports</td><td>Supplied at each run</td><td>Every time</td></tr>
+</tbody></table></div>
+<p>Sentences such as “be very careful” or “make no mistakes” add no information. Spend the words on definitions and exceptions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>When an answer is wrong, check in this order</h3>
+<ol>
+    <li><strong>Is the answer in the documents?</strong> If not, add a document, or have it say nothing was found.</li>
+    <li><strong>Did it find the right passage?</strong> If not, adjust splitting, labeling, and the number retrieved.</li>
+    <li><strong>Right passage, but read correctly?</strong> Only if not, change the instructions or the model.</li>
+</ol>
+<p>Most people start at step three. The first two usually take less time and work better.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Shared instructions for internal manual Q&amp;A</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Knowledge base</span><span class="recipe-tag">Ready to adapt</span></div>
+        <div class="recipe-content" id="mid2-sys">You help colleagues in this unit look up internal procedure manuals and notices.
+
+[Rely only on] the passages retrieved from the knowledge base. Do not use rules you already know, because outside material may be an old version.
+
+[How to answer]
+1. Answer directly in the first sentence
+2. Then list the conditions and exceptions that apply
+3. End with the document name, version date, and article number
+
+[In these situations]
+- The passages hold no answer: say nothing was found, and list the closest document and the responsible unit
+- Two versions are found: follow the newer one and say that an older one exists
+- The question concerns a specific case or personal data: refer the person to the case officer and do not quote the content
+- Passages contradict each other: list both and do not decide which is correct</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-sys">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Finding exceptions in old data</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Shared instructions</span><span class="recipe-tag">Preparation</span></div>
+        <div class="recipe-content" id="mid2-exc">Attached are 20 de-identified old reports and the correct hand-compiled results.
+
+I want to write fixed compilation rules. Do not write the rules yet. First compare the two and list:
+1. Judgments people made that the source does not state (for example, adding two numbers, merging an update)
+2. Situations that appear only once or twice but were handled differently
+3. Whether the same situation was handled inconsistently across reports, with report numbers
+
+Give the report number and source excerpt for every point.
+After I confirm, write the rules from this list.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-exc">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="mid2-check"></section>
+
+<p>The knowledge base and shared instructions have first versions. The chief asks, “So is it accurate now?” You need a better answer than “it seems fine.”</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">Go to Module 3</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Intermediate Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid2.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

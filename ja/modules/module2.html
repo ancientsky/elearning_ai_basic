@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール2：依頼の技術：4要素からコンテキスト設計へ | 台湾CDC AI活用 基礎コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 基礎コース</h1>
+                        <span class="logo-subtitle">台湾CDC 1年目 基礎コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">モジュール2　10/20（火）午前から午後</p>
+                <h2>依頼の技術：4要素からコンテキスト設計へ</h2>
+                <p>同じツールでも、使える初稿を得る人もいれば、中身のない文章を得る人もいます。違いは頼み方です。新しい同僚を指導するときと同じ力です。</p>
+                <p class="drill-note">演習シナリオです。青嶼県および登場する人物、組織、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>プロンプトからコンテキストへ</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>分解実験</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>自分で書く</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>修正のやり取り</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>4分04秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/module2.jpg" src="../../video/output/ja/module2.mp4" aria-label="モジュール2 事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/module2.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>昨日は報道発表を止めました。今日はあなたが、AIに仕事を頼みます。</p>
+<p>朝8時40分、部長があなたの席に来ました。</p>
+<p><strong>部長</strong>　今日中に23校すべてに通知を届けたい。まずAIに案を作らせて。</p>
+<p><strong>同僚</strong>　前に研修の日程が変わったときもAIに書かせました。丁寧な文章でしたが、部屋を間違える人が続出しました。</p>
+<p>手を動かす前に、そのとき何と頼んだのかを見てみます。</p>
+<p>頼んだのは一言だけです。AIはすぐに、体裁の整った文章を書きました。でも受け取った人は聞くでしょう。いつに変わるのか。場所はどこか。申し込み直しは必要か。誰も伝えていないので、AIは答えられません。</p>
+<p>役割、タスク、形式、制約の4要素は、今も役に立ちます。変わったのは比重です。役割は一言で十分です。主に口調が変わるだけで、内容が正しくなるわけではありません。タスクは詳しく伝えます。誰が読み、読んだ後に何を決めるのかです。形式は今も重要です。認めた見本を添えると、言葉で説明するより伝わります。制約には理由を添えます。違いは、このあと見ます。</p>
+<p>同じ日程変更の通知を、頼み方を変えて作ります。まず、読者と、読んで決めることを伝えます。見出しがすぐに変わりました。受け取った人は、自分に関係があるとわかります。次に素材を渡し、これだけを使うように伝えます。日付と場所が入りました。最後に形式です。見出しと3行にします。決まり文句が消え、してほしいことが残ります。</p>
+<p>次は制約です。講師はまだ依頼中なので、氏名は書かないで、と伝えます。AIは従いました。氏名はありません。ところが、ある病院の感染科部長、と書きました。今度は理由も伝えます。相手の承諾がまだないからです。今度は肩書も避け、決まり次第知らせる、とだけ書きました。禁止は思いついた範囲しか塞げません。理由は、思いつかなかった範囲も塞ぎます。</p>
+<p>もう1つ、伝え忘れたことがあります。受講者はパソコンを持参する必要があるでしょうか。指示がなければ、AIが勝手に決め、しかも言い切るかもしれません。そこで一文を足します。提供していない情報は要記入と示し、自分で埋めないでください。穴は残りますが、目に見えます。確認すれば埋められます。</p>
+<p>自分でも何がほしいのか曖昧なときは、先に質問させます。質問の数を絞り、内容が変わる点だけを聞かせ、想定する前提も示させます。</p>
+<p><strong>同僚</strong>　あ、再申込のことは本当に伝え忘れていました。</p>
+<p>AIが聞いてくるのは、言うまでもないと思っていたことが多いのです。</p>
+<p>ここまでをまとめると、1枚の依頼書になります。5つ目までは、すでに見ました。6つ目は抜けやすい項目です。出てきたものをどう確認するかです。たとえば、使った日付を最後に一覧にさせれば、一度の照合で済みます。情報が過不足なければ、AIは推測せずに済みます。これがコンテキスト設計です。</p>
+<p>あなたの番です。まず分解実験です。要素を足したり外したりして、初稿の変化を見ます。次に依頼を書きます。書式の違う14通のメールから、部長は午後3時に1枚の表を見ます。ここには選択肢がありません。自分の版を書き終えてから、対照版を開いてください。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>プロンプトからコンテキストへ</h3>
+<p>このコースの初版では、プロンプトの4要素として、役割、タスク、形式、制約を教えていました。今でも役に立つ、よい出発点です。ただ、ツールが変わったため、4要素それぞれの比重も変わりました。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>4要素</th><th>現在の比重</th><th>調整のしかた</th></tr></thead>
+<tbody>
+<tr><td>役割</td><td>低下</td><td>「あなたは経験豊富な専門家です」は主に口調に影響し、内容を正しくするわけではありません。一言で十分です。</td></tr>
+<tr><td>タスク</td><td>上昇</td><td>何をするかだけでは足りません。<strong>誰が読み、読んだ後に何を決めるのか</strong>も伝えます。</td></tr>
+<tr><td>形式</td><td>横ばい</td><td>今も重要です。あなたが認めた見本を添えると、形式を言葉で説明するより効果があります。</td></tr>
+<tr><td>制約</td><td>上昇</td><td><strong>なぜ</strong>いけないのかを説明します。理由があれば、書いていない状況も推し量れます。</td></tr>
+</tbody></table></div>
+
+<p>このほかに、4要素にはないものが2つ必要です。<strong>素材</strong>（何だけに基づいて書くか）と、<strong>不確かなときの扱い</strong>です。この2つは、昨日の報道発表にあった問題への対策になります。</p>
+
+<h4>なぜ「コンテキスト設計」と呼ぶのか</h4>
+<p>以前は、よく効く呪文を見つけることが重視されていました。今はモデルが十分に賢くなり、何を見せたかがボトルネックになっています。必要な情報を与えなければ推測し、関係のない情報を与えすぎれば気が散ります。研究によると、入れる内容が増えるほど、モデルが情報を正確に取り出す力は下がります。この現象はcontext rotと呼ばれます。<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">参考資料</a></p>
+<p>目標は、<strong>必要最小限で足りる情報を渡し、推測しなくて済むようにすること</strong>です。</p>
+
+<h4>6項目の依頼書</h4>
+<ol>
+    <li><strong>目的と読者：</strong>誰が読み、読んだ後に何を決めるのか</li>
+    <li><strong>素材：</strong>どの資料に基づくか。それ以外は使ってはいけないか</li>
+    <li><strong>成果物の形：</strong>長さ、構成、項目。できれば見本を添える</li>
+    <li><strong>してはいけないことと理由：</strong>何を避けるか、なぜか</li>
+    <li><strong>不確かなとき：</strong>印を付けるか、空欄にするか、先に質問するか</li>
+    <li><strong>確認の方法：</strong>どう点検するかを伝え、必要な材料を先に付けてもらう</li>
+</ol>
+
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>要素を外すと、何を推測するか</h3>
+<p>昨夜、今日は参加した23校に通知することが決まりました。まず、要素が欠けると何が出てくるかを見ます。</p>
+
+<section class="lab" data-lab="workbench" data-case="workbench"></section>
+
+<h4>気づいたことはありますか</h4>
+<ul>
+    <li>役割だけの版は、最も読みやすく、最も使えません。</li>
+    <li>役割を外しても内容はほとんど変わらず、ねぎらいの一言がなくなるだけです。</li>
+    <li>「素材」と「境界」は一緒に渡します。数字だけを渡すと、その数字に勝手な説明を付けます。</li>
+    <li>「不確かなときの扱い」は最も手間がかからず、最も深刻な問題を防ぎます。でっち上げの電話番号です。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>依頼を自分で書く</h3>
+<p>この演習に選択肢はありません。書き終えてから対照版を読むと、差がわかります。</p>
+
+<section class="lab" data-lab="brief" data-case="brief"></section>
+
+<p>自分の版と対照版の両方を実際のツールに貼り付けて実行し、結果を比べることをお勧めします。練習用の報告メールはAIに作らせることもできます。「学校が下痢の人数を報告するメールを14通、架空で作ってください。書式はそれぞれ変え、そのうち何通かは人数を曖昧に書いてください」。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>修正を重ねる4つの方法</h3>
+<p>最初の版に満足できないのは普通のことです。大事なのは、意見の伝え方です。</p>
+
+<h4>先に質問させる</h4>
+<p>自分でも何がほしいのかはっきりしないときに、最も役立ちます。AIの質問から、自分が伝えていなかった前提が見えてきます。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">逆質問法</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">要件の明確化</span></div>
+        <div class="recipe-content" id="m2-ask">【青嶼県の集団発生について、署長向けの1ページの報告資料】が必要です。
+書き始める前に、私に最大5つ質問してください。内容が大きく変わる質問に絞り、それぞれ現時点で想定している前提も示してください。私が答えなかった項目は、その前提で進めてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-ask">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">見本を示す</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">文体の統一</span></div>
+        <div class="recipe-content" id="m2-shot">以下の2つは、私がよく書けていると考える要約です。よい点は、最初の一文で結論を述べていること、すべての数字に集計時点が付いていること、形容詞がないことです。
+
+【見本1】
+（貼り付け）
+
+【見本2】
+（貼り付け）
+
+同じ書き方で、次の資料を処理してください。学ぶのは書き方だけで、見本の内容は流用しないでください。
+
+【資料】
+（貼り付け）</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-shot">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">部分的な修正</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">箇所を指定</span></div>
+        <div class="recipe-content" id="m2-edit">第2段落と第4段落を修正してください。ほかの部分は一字も変えないでください。
+
+第2段落：読者は看護師です。ノロウイルスの説明は不要なので、最初の2文を削除してください。
+第4段落：「速やかに」を具体的な期限「10/20 16:00まで」に変えてください。
+
+修正後、どの文を変えたかを一覧にしてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-edit">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">整理して再開する</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">長い会話</span></div>
+        <div class="recipe-content" id="m2-reset">新しい会話に切り替えて続けます。この会話を読んでいない人でも引き継げるように、引き継ぎ用のまとめを作ってください。
+
+1. 目的と読者
+2. 決定済みの事項とその理由
+3. 試したが採用しなかった方法
+4. 未解決の問題
+5. 現時点の最新版の全文</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m2-reset">コピー</button></div>
+</div>
+</div>
+
+<h4>立場を変えて、粗を探させる</h4>
+<p>「この書き方でよいですか」と聞くと、たいていほめられます。モデルは相手に同調しがちです。立場と作業を指定する聞き方に変えてください。「あなたはこの通知を受け取った看護師で、保護者30人に折り返し電話をしなければなりません。誤解しそうな箇所や、問い合わせの電話が1本増えそうな箇所を3つ指摘してください。」</p>
+
+<h4>やめどき</h4>
+<p>4回、5回と直しても満足できないときは、依頼に重要な情報が欠けているか、もともと自分で書くべき仕事であることがほとんどです。自分で書けば3分で済むことに、10分かけて相談する必要はありません。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="check2"></section>
+
+<p>通知は送られました。夕方5時、AIはあなたの依頼に沿って、衛生局あての公文書案を作成しました。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">モジュール3へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 基礎コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m2.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>

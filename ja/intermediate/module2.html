@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール2：コンテキストとナレッジベース：正しい資料を渡す | 台湾CDC AI活用 中級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 中級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 2年目 中級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="index.html" class="active">中級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中級コース モジュール2　第2週　5/10〜5/14</p>
+                <h2>コンテキストとナレッジベース：正しい資料を渡す</h2>
+                <p>システムが誤答する原因の多くは、モデルの能力不足ではなく、読んだ資料が適切でないことです。今週はシステムへの指示書と本棚を整えます。</p>
+                <p class="drill-note">これは演習用の設定です。県市、組織、人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>ナレッジベース</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>共通指示</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>原因の調べ方とテンプレート</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>3分53秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/mid2.jpg" src="../../video/output/ja/mid2.mp4" aria-label="中級コース モジュール2の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/mid2.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>内部の手引Q&Aが動き始めました。ときどき、断定的に誤った答えを返します。原因の多くは、読んだ資料にあります。</p>
+<p>部署の手引と通知は、140件あります。ナレッジベースに入れると、システムはまず文書を分割します。分けた箇所は、それぞれ別に保存します。分け方が変われば、後で読める内容も変わります。</p>
+<p><strong>同僚</strong>　感染症対応の応援に出た分の代休は、いつまで取れますか。</p>
+<p>システムは質問を受けると、まず最も近い箇所をいくつか探します。そしてAIに、その箇所をもとに回答させます。見つからなかった内容は、今回は目に入りません。</p>
+<p>例を見ます。原文の最初の文には、代休は6か月以内とあります。Q&Aアシスタントもそう答え、出典も付けました。しかし後にただし書きがあり、感染症対応を支援した人は1年まで延長できます。ただし書きは別の箇所に分かれていて、見つかりませんでした。</p>
+<p>そこで、誤答のときは決まった順で調べます。第1に、文書に答えがあるかどうか。なければ、どんなに良いモデルに替えても見つかりません。第2に、取り出した箇所を開き、その一文があるかを見ます。なければ、文書の分け方と探し方に戻ります。第3に、箇所は正しいのに、回答がそれと食い違う場合です。ここで初めて、指示の修正やモデルの変更を考えます。</p>
+<p>文書を入れる前に、旧版の扱いを決めます。箇所を1つだけ見て、どの文書の誰向けか分かりますか。表やただし書きが分断されていませんか。閲覧制限のある内容は、入れた後、誰が検索できますか。文書が改訂されたら、誰が差し替えますか。</p>
+<p>さらに固定の質問を用意します。手引にないことも含めます。変更の前に一度聞き、見つかった箇所と回答を記録します。変更後にもう一度聞き、正しかった回答が誤りになっていないかを見ます。設定、文書、モデルのどれを変えても同じです。</p>
+<p>2つ目は指示です。自分で使うなら、結果がおかしいときは一言足します。チームの業務フローには、その機会がありません。60件の報告には、すべて同じ指示が使われます。あいまいな部分の影響は、多くの件で繰り返されます。</p>
+<p>たとえば、保健所から訂正の連絡が届きます。前の報告と置き換えるのか、別の回として数えるのか。人数が約20人なら、20と書くのか、確認待ちの印を付けるのか。指示にない事柄は、AIが自分で判断します。</p>
+<p>分けて置くのは、更新する時期が違うからです。役割、手順、作業を止める条件は、共通指示に書きます。良い例と悪い例は、指示に数件添付します。手引と通知はナレッジベースに置き、改訂の当日に差し替えます。今回受信した報告は、実行するときに渡します。同じ規定を2か所に写すと、改訂で片方だけ直しがちです。</p>
+<p>ここからはあなたの番です。まず設定を変え、同じ6つの質問で試します。次に、共通指示の要素を1つずつ足し、出力の変化を見ます。最後に、ナレッジベースの3問に答えます。結果がおかしいときは、まず何を見つけたのかを確かめます。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>ナレッジベース：回答は検索で見つけた箇所から作られる</h3>
+<p>文書をナレッジベースに入れても、AIが毎回すべてを読むわけではありません。システムは文書を分割しておき、質問を受けると最も近い箇所をいくつか探し、AIにその箇所をもとに回答させます。この方式を検索拡張生成（RAG）といいます。</p>
+<p>ですから、誤答のときはまず確認します。どの箇所を見つけたのでしょうか。</p>
+
+<section class="lab" data-lab="retrieval" data-case="mid-retrieval"></section>
+
+<h4>ナレッジベースに入れる前のチェックリスト</h4>
+<ul class="checklist">
+    <li class="checklist-item" data-item-id="mid2-kb-1"><div class="checklist-checkbox"></div><span class="checklist-text">現行版だけを入れ、旧版は失効日を明記して別に保管する</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-2"><div class="checklist-checkbox"></div><span class="checklist-text">各文書に名称、版の日付、適用対象がある</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-3"><div class="checklist-checkbox"></div><span class="checklist-text">表やただし書きが分断されていない</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-4"><div class="checklist-checkbox"></div><span class="checklist-text">閲覧制限文書は質問者の権限で絞り込み、権限の低いアカウントで実際にテストした</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-5"><div class="checklist-checkbox"></div><span class="checklist-text">担当者を1人決め、文書の改訂当日に更新する</span></li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>共通指示：今回のためではなく、毎回のために書く</h3>
+<p>個人で使うなら、出力がおかしければ一言足せます。チームの業務フローにはその機会がありません。60件の報告すべてに同じ指示が使われ、書くときに想定しなかった状況はAIが自分で判断します。</p>
+
+<section class="lab" data-lab="workbench" data-case="mid-instruct"></section>
+
+<h4>指示、例、知識はそれぞれどこに置くか</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>置き場所</th><th>改める時期</th></tr></thead>
+<tbody>
+<tr><td>役割、手順、作業を止める条件</td><td>共通指示。多くのツールではプロジェクト指示、カスタムアシスタント、スキルなどと呼ばれる</td><td>ルールが変わったとき</td></tr>
+<tr><td>良い例と悪い例</td><td>共通指示の添付。状況の異なる3〜5件で足りる</td><td>新しい種類の誤りを見つけたとき</td></tr>
+<tr><td>手引、通知、様式</td><td>ナレッジベース</td><td>文書の改訂当日</td></tr>
+<tr><td>今回受信した報告</td><td>実行のたびに渡す</td><td>毎回</td></tr>
+</tbody></table></div>
+<p>「必ず丁寧に」「間違えないこと」といった文は、新しい情報を何も伝えません。字数は定義と例外に使ってください。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>誤答したら、この順で調べる</h3>
+<ol>
+    <li><strong>文書に答えはあるか。</strong>なければ文書を補うか、該当する情報がないと答えさせます。</li>
+    <li><strong>正しい箇所を見つけたか。</strong>見つけていなければ、分割方法、ラベル、取得件数を調整します。</li>
+    <li><strong>箇所は正しいとして、読み方は正しいか。</strong>正しくない場合に初めて、指示の修正やモデルの変更を検討します。</li>
+</ol>
+<p>多くの人は3番目から始めます。最初の2つのほうが、たいてい時間がかからず効果もあります。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">内部手引Q&amp;Aの共通指示</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">ナレッジベース</span><span class="recipe-tag">書き換えて使える</span></div>
+        <div class="recipe-content" id="mid2-sys">あなたは当部署の職員が内部の業務手引と通知を調べるのを支援します。
+
+【根拠】ナレッジベースから取得した箇所だけを使います。外部の情報は旧版の可能性があるため、あなたがもともと知っている規定は使いません。
+
+【回答のしかた】
+1. 最初の一文で結論を答える
+2. 続けて適用条件と例外を挙げる
+3. 最後に文書名、版の日付、条番号を付ける
+
+【次の場合】
+- 取得した箇所に答えがない：該当する情報がないと伝え、最も近い文書名と担当部署を挙げる
+- 2つの版が見つかった：新しい版を採用し、旧版があることも伝える
+- 特定の事例や個人情報に関わる質問：担当者に問い合わせるよう案内し、内容は引用しない
+- 箇所どうしが矛盾する：両方を示し、どちらが正しいかを自分で判断しない</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-sys">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">過去データから例外を洗い出す</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">共通指示</span><span class="recipe-tag">事前準備</span></div>
+        <div class="recipe-content" id="mid2-exc">添付は、非識別化した過去の報告20件と、人が取りまとめた正しい結果です。
+
+これから固定の整理ルールを作ります。まだルールは書かず、両者を照合して次を挙げてください。
+1. 原文に明記されていないのに人が行った判断（例：2つの数の合算、続報の統合）
+2. 1、2回しか現れないが、扱いが異なる状況
+3. 同じ状況なのに件によって人の扱いが一致していないもの。件番号も挙げる
+
+各項目に件番号と原文の抜粋を付けてください。
+私が確認した後で、この一覧をもとにルールを書いてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-exc">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="mid2-check"></section>
+
+<p>ナレッジベースと共通指示の第1版ができました。部長が尋ねます。「それで、今どのくらい正確なの」。「良さそうです」よりましな答えが必要です。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">モジュール3へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 中級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid2.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

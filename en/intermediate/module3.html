@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Testing and evaluation | Taiwan CDC AI in Practice: Intermediate Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Intermediate Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 2 Intermediate</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="index.html" class="active">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Intermediate Module 3 · Week 3 · May 17 to May 21, 2027</p>
+                <h2>Testing and evaluation: show that it is good enough</h2>
+                <p>It looked right in trials because you showed it tidy data. This week you find where it fails and decide how much error is acceptable.</p>
+                <p class="drill-note">This is an exercise. All counties, units, people, and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid3">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Test set</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Threshold</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Graders and retesting</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 3.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 02 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/mid3.jpg" src="../../video/output/en/mid3.mp4" aria-label="Intermediate Module 3 briefing video"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/mid3.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>The first version of the assistant for incoming reports is ready. You tried it a few times, and it all looked right. Is that good enough?</p>
+<p>In a trial, what you have at hand is mostly tidy data. Nobody knows how it handles reports written other ways. To answer that, you need a test set.</p>
+<p>A test set is a group of questions with reference answers. Later, if you change the model, the instructions or the documents, rerun the same items, and you soon know whether it got worse. It need not be large. Twenty to fifty real failure cases make a good start. Keep the originals. Do not tidy up typos or layout first.</p>
+<p>What matters is which items you pick. There are four places to look. First, cases that people once got wrong. Second, cases that ignore the usual format. Third, questions it should not answer. Does it admit it does not know? Fourth, new errors caught during the pilot. Add them as you go.</p>
+<p>Take an assistant that reads specimen forms. One item has a date in Republic of China years. It converts the date correctly, so that item passes. In another, the collection site is blank. The reference answer is, not filled in. Instead, it filled one in itself. Record each item, and you learn what kind of error it makes.</p>
+<p>Testing shows it will not be fully correct. Next, decide which way it should err. Miss a case that needs action, and nobody may know while it develops. Checking a harmless one costs time. With too many, review gets careless.</p>
+<p>Another example. Of 100 complaint letters, 10 are urgent. The system scores each one. With a threshold of 70, four urgent letters are missed. At 40, none are. But at 40, people read 20 extra routine letters. Judged by accuracy, 70 actually scores higher. The threshold is a program decision. Weigh the cost of a miss against staff time. Report misses, extra reviews, accuracy and sample size together.</p>
+<p>With many items, another AI can grade. But it has biases. So have people grade 20 items first, and see whether the results agree. Yes or no questions are more reliable than a score from one to ten. After that, keep reading what it has graded.</p>
+<p>Testing is not done once before launch. Retest when the model is updated, including automatic vendor updates. Retest when instructions change, even by one sentence. Retest when documents in the knowledge base change. The same applies when report formats or sources change.</p>
+<p>Now it is your turn. Pick 8 of 15 past cases, and try to expose its errors. Then move the threshold, and decide from what score a person looks. Last, answer four questions on evaluation. Which errors are acceptable is your call, and you must be able to say why.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Test set: find where it fails</h3>
+<p>A test set is a group of questions with reference answers. With one, you can tell within ten minutes whether a new model, instruction, or document has made things worse.</p>
+<p>It does not need to be large. A January 2026 article by the Anthropic engineering team advises that 20 to 50 items drawn from real failures are a good start. What matters is which ones.</p>
+
+<section class="lab" data-lab="evalset" data-case="mid-evalset"></section>
+
+<h4>Where items come from</h4>
+<ul>
+    <li><strong>Cases people once got wrong:</strong> where people slip, the rule was often unclear to begin with.</li>
+    <li><strong>Cases that ignore the format:</strong> plain-text emails, updates, two events in one message.</li>
+    <li><strong>Questions it should not answer:</strong> ones the documents do not cover, to see whether it admits it does not know.</li>
+    <li><strong>Errors found during the pilot:</strong> add each new one to the test set.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Threshold: a miss and an extra review have different costs</h3>
+<p>Testing shows it will not be 100% correct. Next, decide which way you would rather it err. Missing a real cluster and spending eight extra minutes on a harmless report have very different consequences.</p>
+
+<section class="lab" data-lab="threshold" data-case="mid-threshold"></section>
+
+<h4>Four numbers to show your supervisor</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Number</th><th>Question it answers</th><th>Blind spot if used alone</th></tr></thead>
+<tbody>
+<tr><td>Events missed</td><td>Does it catch real events?</td><td>Flag everything and nothing is missed</td></tr>
+<tr><td>Extra reviews</td><td>How much staff time does it take?</td><td>Review nothing and there are none</td></tr>
+<tr><td>Accuracy</td><td>How often is it right overall?</td><td>If follow-ups are rare, guessing “no” every time scores high</td></tr>
+<tr><td>Sample size</td><td>How reliable are these numbers?</td><td>With 12 events among 60 reports, one case shifts the figure by 8 percentage points</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Who grades, and when to retest</h3>
+<p>Code can check whether a field is right. Whether a summary is good needs judgment. With many items, many teams use another AI as grader.</p>
+<p>AI graders are useful but biased. Published research finds they are swayed by the order and wording of answers, and some favor their own output. Before using one, do three things:</p>
+<ol>
+    <li><strong>Have people grade 20 items first,</strong> then check whether the AI grader agrees.</li>
+    <li><strong>Break the criteria into yes/no questions.</strong> “Is the number hospitalized stated?” is more reliable than “rate quality from 1 to 10.”</li>
+    <li><strong>Read what it has graded at regular intervals.</strong> Total scores alone will not show what it graded wrongly.</li>
+</ol>
+<h4>Rerun the test set in these four cases</h4>
+<ul>
+    <li>The model is updated, including automatic vendor updates</li>
+    <li>The shared instructions change, even by one sentence</li>
+    <li>Documents in the knowledge base change</li>
+    <li>The format or source of incoming reports changes</li>
+</ul>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Scoring sheet for an AI grader</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Evaluation</span><span class="recipe-tag">Yes/no</span></div>
+        <div class="recipe-content" id="mid3-judge">Check a summary of a cluster event against the criteria below. You will see the [source report] and the [summary].
+
+Answer "yes" or "no" for each item, quoting a sentence from the source report as evidence:
+1. The number symptomatic matches the source report
+2. If anyone is hospitalized or severely ill, the summary says so
+3. The first onset date matches the source report
+4. Nothing has been added that is not in the source report
+5. Statements that are uncertain in the source report remain uncertain in the summary
+
+Rules:
+- If you find no evidence, answer "no". Do not guess
+- Do not comment on style or length
+- Do not give a total score
+
+[Source report] [paste]
+[Summary] [paste]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid3-judge">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Sorting errors</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Evaluation</span><span class="recipe-tag">Root causes</span></div>
+        <div class="recipe-content" id="mid3-err">Attached are test results. Each row has: item number, input, reference answer, system output.
+
+Look only at the wrong answers and group them by why they are wrong, not by subject. For each group list:
+1. The error type, in one sentence
+2. Item numbers
+3. Likely cause: material not found, misread, rule not written, or a problem in the reference answer itself
+4. If only one thing could be fixed, how many items this fix would solve
+
+If a reference answer looks wrong, say so directly. Do not assume it is correct.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid3-err">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="mid3-check"></section>
+
+<p>You have a test report showing where it fails. None of the counts is zero. Next, arrange a workflow that catches these errors.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module4.html" class="btn btn-success complete-module" style="display: none;">Go to Module 4</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Intermediate Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid3.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

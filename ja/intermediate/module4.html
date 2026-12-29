@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール4：業務フローと自動化：AIを適した場所に置く | 台湾CDC AI活用 中級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 中級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 2年目 中級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="index.html" class="active">中級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中級コース モジュール4　第4～5週　5/24～6/4</p>
+                <h2>業務フローと自動化：AIを適した場所に置く</h2>
+                <p>1つの工程の正答率が95%でも、5工程をつなぐと8割を切ります。この2週間で、どの工程を誰に任せるか、誤りがあったときにどこで止まるかを決めます。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>業務フローの設計</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>ログを読む</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>接続と権限</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>3分56秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/mid4.jpg" src="../../video/output/ja/mid4.mp4" aria-label="中級コース モジュール4の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/mid4.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>アシスタントがどこで誤るかは、前のモジュールのテストで分かりました。次は5つの工程をつなぎます。誤りは、どこで止まるでしょうか。</p>
+<p>どの工程も、95パーセント正しいとします。2工程、3工程、4工程とつなぐと、一連の正答率は下がり続けます。5工程目では、8割を切ります。つまり100件のうち約23件は、少なくとも1工程で誤ります。さらに厄介なのは、後の工程が前の誤りに気づくとは限らないことです。</p>
+<p>手順を自分で組み立てるAIエージェントは便利です。ただ、毎週の決まった業務は、フローを固定するほうが確実で、検証もしやすくなります。AIに任せるのは、意味の理解が必要な工程だけにします。</p>
+<p>プログラムは決まった正解がある作業向きです。ただし形式が違うと失敗します。AIは表現が多様で意味の理解が必要な作業向きですが、自信ありげに間違えます。人は取り消せない判断や前例のない事態を担います。件数が多いと、承認を押すだけになります。分担では、まず決まった正解があるかを問い、次に取り消せるかを問います。</p>
+<p>例として、ワクチンの温度記録の週次まとめです。記録計のファイルはプログラムが取り込みます。手書きの備考は書き方がさまざまなので、AIが整理し、原文を添えます。温度超過の時間は、プログラムで計算します。ワクチンを使えるかは影響が大きいので、人が判定します。どの引き継ぎでも、内容の出所をたどれることが必要です。</p>
+<p>誤りが出たらログを読みます。ある保健所は提出したのに、催促を受けました。目に見える誤りは、最後の通知です。そこから逆にたどり、各工程で受け取った内容が正しかったかを問います。原因は分類の工程にありました。ファイル名が旧コードだったのです。</p>
+<p>逆にたどれるのは、どの工程にも記録が残っているからです。受付番号と、各工程の入力と出力。確信度や点検の結果。使ったモデルや指示の版、承認した人と所要時間です。</p>
+<p>今は多くのツールがファイルやメールを直接読めます。接続が簡単だからこそ、先に範囲を考えます。アクセスできるのはフローで使うフォルダだけにし、読み取り専用とします。専用アカウントを作り、問題があれば単独で停止できるようにします。メールは下書き保存だけにし、送信は人が承認します。添付に書かれた要求はデータとして扱い、指示とは見なしません。コネクターは情報システム部門が承認した提供元を使い、更新前に見直します。</p>
+<p>最後は確認画面です。まず、判断すべきことを1つの問いにします。システムの提案と、その理由を添えます。提案を支持する原文と、支持しない原文を示します。実施できなかった点検があれば、それも書きます。人の判断が必要な項目だけに絞ると、1回ごとの承認に意味が生まれます。</p>
+<p>あなたの番です。5工程の担い手を決め、防御線を加え、過去データ5回分で再現します。次に実行ログを読み、最初に誤った工程を探します。最後に、業務フローの3つの問いに答えます。現在は週12時間かかります。5時間以内に抑え、誤りも食い止めることが目標です。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>業務フローの設計：各工程を誰に任せるか</h3>
+<section data-lab="carry" data-carry="mid-w4"></section>
+<p>手順を自分で組み立てるAIエージェントは便利です。ただし、毎週決まって行い、手順がはっきりしている業務は、業務フローを固定したほうが確実で、後から検証もしやすくなります。AIに任せるのは、文章の意味を理解する必要がある工程だけにします。</p>
+
+<section class="lab" data-lab="pipeline" data-case="mid-pipeline"></section>
+
+<h4>3つの担い手に、得意なことを任せる</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>担い手</th><th>向いている作業</th><th>注意点</th></tr></thead>
+<tbody>
+<tr><td><strong>プログラム</strong></td><td>照合、集計、並べ替え、書式と件数の点検</td><td>想定外の形式では処理に失敗する。失敗が目に見えるようにする</td></tr>
+<tr><td><strong>AI</strong></td><td>表記の揺れの読み取り、要約、分類、下書き</td><td>同じ入力でも結果が少し変わることがある。自信ありげに間違えることもある</td></tr>
+<tr><td><strong>人</strong></td><td>外部への送信、権利利益に関わる判断、前例のない事態</td><td>一度に見る件数が多すぎると、承認ボタンを押すだけになる</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>ログを読む：結果から原因をたどる</h3>
+<p>運用開始の2週目に、通知が1通誤って出されました。目に見える誤りは最後の工程にありますが、原因はたいてい手前にあります。</p>
+
+<section class="lab" data-lab="logread" data-case="mid-log"></section>
+
+<h4>どの工程でも残す5つの記録</h4>
+<ul>
+    <li><strong>受付番号：</strong>最終の集計表から元のファイルまでたどれる</li>
+    <li><strong>入力と出力：</strong>AIが実際に読み取った内容も含める</li>
+    <li><strong>確信度と点検結果：</strong>特に「点検を省略した」という記録</li>
+    <li><strong>版：</strong>モデル、指示、ナレッジベースのそれぞれの版</li>
+    <li><strong>誰が承認し、どれだけ時間をかけたか</strong></li>
+</ul>
+<p>ログ自体に個人情報が含まれることもあります。保存期間と閲覧権限も併せて決めます。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>接続と権限：必要な分だけ与える</h3>
+<p>多くのツールは、コネクターを通じてファイル、メールボックス、システムを読み取れます。MCP（Model Context Protocol）は現在広く使われている共通の方式で、異なるAIツールが同じやり方でデータに接続できます。接続が簡単だからこそ、先に範囲をよく考える必要があります。</p>
+<p>OWASPは2025年12月、エージェント型アプリケーションの10大リスクを公表しました。第1位は外部から入った内容によって目的が乗っ取られること、第2位はツールの悪用です。対応する原則は<strong>最小限の自律性</strong>で、その業務を終えるのに必要な能力だけを与えます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>接続時に決めること</th><th>今回の試行での方法</th></tr></thead>
+<tbody>
+<tr><td>どのアカウントを使うか</td><td>業務フロー専用に作成し、単独で停止できるようにする</td></tr>
+<tr><td>何が見えるか</td><td>「県市からの受信分」フォルダ1つだけ。読み取り専用</td></tr>
+<tr><td>何ができるか</td><td>下書きフォルダへの保存のみ。送信はできない</td></tr>
+<tr><td>外部の内容をどう扱うか</td><td>添付はすべてデータとして扱い、指示とは見なさない。影響が生じる操作は必ず人が承認する</td></tr>
+<tr><td>コネクターの入手元</td><td>情報システム部門が承認した提供元のみを使い、更新前に改めて確認する</td></tr>
+</tbody></table></div>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">業務フローの分解</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">設計</span><span class="recipe-tag">役割分担</span></div>
+        <div class="recipe-content" id="mid4-flow">以下の業務を半自動の業務フローに変えたいので、分解を手伝ってください。
+
+【業務】[例：県市からの報告の週次取りまとめ]
+【現在の手順】[例外的なケースも含めて、順に列挙]
+
+表にまとめ、工程ごとに次の点を示してください。
+1. 決まった正解があるか
+2. プログラム、AI、人のどれに任せるべきか（理由を1文で）
+3. この工程で誤りが起きたとき、次の工程で気づけるか
+4. 誤った場合に取り消せるか
+
+続けて、次の点を指摘してください。
+- どの工程の間に点検を追加する必要が特にあるか。何を点検するか
+- 繰り返し実行すると問題になる工程（メールの重複送信など）
+
+AIを使うことを前提にしないでください。プログラムのルールで解決できる場合は、そのまま指摘してください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-flow">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">確認担当者向けの画面</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">人による確認</span><span class="recipe-tag">疲労の軽減</span></div>
+        <div class="recipe-content" id="mid4-review">以下の項目を、担当者が確認するための一覧に整理してください。1件あたり30秒以内に判断できるようにします。
+
+各件に示すのは次の内容だけです。
+1. 判断すべきことを、1つの問いの形で
+2. システムの提案と、その理由を1文で
+3. 原文のうち、この提案を支持する文と支持しない文を1つずつ
+4. 実施できなかった点検（施設の総人数が不明、など）
+
+並び順：実施できなかった点検があるものを先にし、次に影響人数の多いものを並べます。
+人の判断が不要な項目は一覧に入れず、件数だけを別に記載してください。
+
+【項目】[貼り付け]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-review">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="mid4-check"></section>
+
+<p>内部の業務フローは安定しました。6月7日の朝、青嶼県の工場の寮から下痢の報告が入りました。入居者の出身は4か国です。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">モジュール5へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 中級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid4.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

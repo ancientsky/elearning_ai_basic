@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール4：データとエビデンス：検算、読み解き、検証 | 台湾CDC AI活用 基礎コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 基礎コース</h1>
+                        <span class="logo-subtitle">台湾CDC 1年目 基礎コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">モジュール4　10/22（木）</p>
+                <h2>データとエビデンス：検算、読み解き、検証</h2>
+                <p>明日は副署長への報告があります。今日は、数式が誤解を生まないこと、グラフの説明が言い過ぎていないこと、引用文献が実在することを確かめます。</p>
+                <p class="drill-note">演習シナリオです。青嶼県、登場する人物、組織、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>数式と計算</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>曲線を読む</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>引用の検証</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>その他のテンプレート</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>4分08秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/module4.jpg" src="../../video/output/ja/module4.mp4" aria-label="モジュール4の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/module4.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>明日は副署長への報告です。数式もグラフも文献も、AIがそろえてくれました。どれも整って見えます。でも質問に答えるのは、あなたです。</p>
+<p>まず数式です。講座4回分の参加者数を、同僚がAIの式で合計しました。</p>
+<p><strong>同僚</strong>　貼ったら数字が出ました。65人、エラーなしです。</p>
+<p>ところが第2回の欄は「約30」です。これは文字なので、合計は素通りします。第4回は空欄ですが、何の警告も出ません。数式が動いても、計算が正しいとは限りません。</p>
+<p>きれいなデータで試すと、どの数式も合格します。そこで、わざと空欄、文字、ゼロを1つずつ入れます。さらに、分子が分母より大きい行と、重複した行も入れます。各行に出るべき結果を先に書き、それから貼って比べます。答え合わせでは、問題のある行が見て分かるかを確かめます。</p>
+<p>2つ目は、青嶼県の今回の事案の流行曲線です。発症日別の集計で、今日までのデータは81例です。</p>
+<p><strong>部長</strong>　曲線が下がったね。明日の資料に、収まってきたと書けるか。</p>
+<p>答える前に確かめます。この数字は、どうやって図に載ったのでしょうか。</p>
+<p>別の小さな事案を見ます。松崗町の学童保育で、先生が4日目の夜に下痢を始めました。まず自宅で休み、受診したのは6日目でした。診療所が届け出て名簿に載ったのは、7日目です。ですから5日目に描いた図に、彼女はいません。とうに発症していたのに、まだ数えられていなかったのです。</p>
+<p>学童保育の5日目の図です。14例から2例まで下がっています。もうすぐ終わりそうに見えます。1週間後、遅れて届いた報告が加わりました。赤い部分は後からの追加です。5日目の症例は、2例から9例になりました。図の右端は、データがまだ不完全です。AIには棒が短くなったことしか見えません。</p>
+<p>こうした背景は図から読み取れません。先にAIへ伝えます。1つ目は、どの日付で集計したかです。発症日と報告日では、別の図になります。2つ目は、データの締め時点と、報告の通常の遅れです。3つ目は、ルールの変更です。聞き取りを始めれば、症例は自然に増えます。4つ目は、原因や効果を推論せず、予測もしないよう頼むことです。</p>
+<p>3つ目は文献です。著者も発行年もあり、論文は実際に見つかります。ところが原文を開くと、手洗い率は40%から45%への上昇です。増えたのは5ポイントだけなのに、草稿は45%上がると書いています。しかも8週目には元の水準に戻りました。草稿はそれに触れていません。</p>
+<p>ですから引用1件は、3段階で確認します。まず実在するか。表題で自分で検索し、リンクの文字だけで信じないようにします。次に裏づけるか。該当箇所を探し、原文がそう述べているか確かめます。最後は今も有効か。撤回や訂正の有無と、指針が最新版かを調べます。論文が見つかると安心しがちですが、通ったのは1段階目だけです。</p>
+<p>ここからはあなたの番です。まず壊れたデータで、AIの3つの数式を試します。次に、流行曲線の説明文を会議資料に載せられるか判断します。最後は5件の引用です。どれも本物らしく見えます。確認には毎回時間がかかります。何をどこまで調べるかは、あなたが決めます。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>数式と計算：正常なデータでは問題が見つからない</h3>
+<p>今のAIが書く数式やプログラムは、ほとんどが動きます。厄介なのは、動くことと正しいことは別だという点です。しかも、実際の報告データがきれいにそろっていることはありません。</p>
+
+<section class="lab" data-lab="bench" data-case="bench"></section>
+
+<h4>計算を任せるときの3つの条件</h4>
+<ol>
+    <li><strong>目で読ませず、プログラムを書いて計算させる。</strong>コードと実際に読み込んだ行数も出させます。</li>
+    <li><strong>まずデータの状態を聞く。</strong>何行あるか、どの列に空欄があるか、不合理な値はないか。先に報告させてから計算を始めます。</li>
+    <li><strong>例外は見えるようにする。</strong>欠損は要確認と表示します。0で埋めたり、黙って削除したりしないようにします。</li>
+</ol>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">データ分析の最初の指示</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">確認してから計算</span></div>
+        <div class="recipe-content" id="m4-start">添付ファイルは、非識別化した報告データです。まだ分析しないでください。プログラムで確認して、次を報告してください。
+
+1. 総行数、列名、各列の空欄の数
+2. 型がそろっていない値（数値の列に文字があるなど）と、その行番号
+3. 重複行、不合理な値（負の数、分子が分母より大きい、未来の日付）
+4. 各列の意味をどう理解したか。特に分母にどの列を使うか
+
+私が確認してから計算してください。計算では：
+- 問題のある行は別に一覧にし、値を補ったり削除したりしない
+- コードを添付する
+- すべての割合に分子と分母を示す</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-start">コピー</button></div>
+</div>
+
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>曲線を読む：データはどこから来たのか</h3>
+<p>AIはグラフの説明が得意です。最高値、最低値、変化の幅を指摘し、滑らかな文章にまとめます。AIが知らないのは、その数値がどのようにしてグラフに載ったのかです。</p>
+
+<section class="lab" data-lab="curve" data-case="curve"></section>
+
+<h4>グラフの説明を頼む前に、AIに伝える4つのこと</h4>
+<ul>
+    <li><strong>どの日付で集計したか：</strong>発症日、受診日、報告日、検査確定日のいずれか</li>
+    <li><strong>データの締め時点と、報告が通常どれくらい遅れるか</strong></li>
+    <li><strong>期間中にルールを変えたか：</strong>報告基準の緩和や積極的なスクリーニングの開始は、曲線の形を変えます</li>
+    <li><strong>推論してはいけないこと：</strong>原因、効果、予測</li>
+</ul>
+<p>ここが感染症対策に携わる人の専門性です。AIは10秒でグラフを描けますが、月曜の報告数がいつも多い理由を知っているのはあなたです。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>引用の検証：実在するか、裏づけるか、今も有効か</h3>
+<p>ディープリサーチのツールは、数日分の情報収集を省いてくれます。その代わり、新しい仕事も生まれます。引用はどれも専門的に見えますが、質はまちまちです。</p>
+
+<section class="lab" data-lab="cite" data-case="cite"></section>
+
+<h4>引用1件につき3段階の確認</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>確認</th><th>問うこと</th><th>調べ方</th></tr></thead>
+<tbody>
+<tr><td>実在</td><td>その文献は本当にあるか</td><td>DOIや表題を使い、PubMedや学術誌のサイトで検索する。AIが示したリンクの文字だけで判断しない</td></tr>
+<tr><td>裏づけ</td><td>原文は本当にそう述べているか</td><td>該当する箇所を探し、対象、数値の意味、適用条件を照合する</td></tr>
+<tr><td>有効性</td><td>今も有効か</td><td>撤回や訂正の有無を調べ、指針が最新版かを確かめる</td></tr>
+</tbody></table></div>
+
+<p>2段階目はAIに手伝わせることができます。「この全文から、この記述を裏づける箇所を原文のまま引用してください。直接裏づける箇所がなければ、ないと答えてください。」ただし、AIに全文を渡すことが前提です。記憶を頼りに答えさせてはいけません。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>持ち帰って使えるテンプレート</h3>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">長い報告書の要約</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">WHO</span><span class="recipe-tag">出典付き</span></div>
+        <div class="recipe-content" id="m4-sum">添付の報告書を読み、【読み手：例、署長】向けの1ページの要約を作成してください。【下すべき判断】を決めるための資料です。
+
+手順1：この判断に最も関係する箇所を、報告書から原文のまま5～8か所、ページ番号を付けて引用してください。
+手順2：その引用だけを根拠に要約を書き、各項目の後にページ番号を示してください。
+
+あわせて次に答えてください。
+- 報告書自身が認めている限界は何か
+- この報告書が答えていない重要な問いは何か
+
+報告書に書かれていないことは補わないでください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-sum">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">グラフの説明文</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">グラフ</span><span class="recipe-tag">過剰な推論を防ぐ</span></div>
+        <div class="recipe-content" id="m4-chart">このグラフの説明文を100字以内で書いてください。
+
+【グラフの内容】【発症日】で集計した日ごとの症例数
+【データの締め】【日時】。発症から報告まで平均【何】日の遅れ
+【期間中のルール変更】【なし／記入】
+【数値】
+（画像だけでなく、数値を貼り付ける）
+
+条件：
+- 目に見える変化だけを述べ、原因、効果、予測は書かない
+- 報告の遅れの影響を受ける日付は、まだ解釈できないと明記する
+- 最後に1行、「このグラフでは答えられない問いは……」を加える</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-chart">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">文献比較表</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">研究</span><span class="recipe-tag">1本ずつ確認</span></div>
+        <div class="recipe-content" id="m4-lit">添付は、実在を確認済みの文献6本の全文です。1本を1行にして、次の項目の比較表にしてください。
+対象と人数、研究デザイン、主な結果（数値と信頼区間を含む）、著者が述べた限界、台湾の状況との違い。
+
+数値には必ず原文のページ番号を付けてください。原文に報告がないものは「未報告」とし、推計しないでください。
+
+表の後に、3つの文で次を説明してください。
+1. 複数の文献で一致している結論
+2. 互いに矛盾する結論と、考えられる理由
+3. 台湾にそのまま当てはめにくいと最も考える文献と、その理由</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-lit">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">数式を書かせる</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Excel</span><span class="recipe-tag">テスト付き</span></div>
+        <div class="recipe-content" id="m4-xl">Excelの数式を1つ書いてください。
+
+【列】A 組織名、B 給食提供人数、C 有症状者数。データは2～60行目
+【求めるもの】発症率 = C ÷ B
+【例外処理】Bが空欄、文字、または0以下の場合は「要確認」と表示する。CがBより大きい場合は「分子が分母を超過」と表示する。0で代用しない。
+
+数式のほかに、すべての例外を含むテストデータを6行作り、各行の期待される結果を示してください。貼り付けて検証します。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-xl">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 4.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="check4"></section>
+
+<p>報告資料の準備ができました。明日は当直の最終日です。部長は「自分で作業してくれる」新しいツールを渡すと言っています。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">モジュール5へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 基礎コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m4.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>

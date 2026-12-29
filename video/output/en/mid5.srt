@@ -1,0 +1,271 @@
+1
+00:00:00,500 --> 00:00:01,836
+Week 6 of the pilot.
+
+2
+00:00:01,836 --> 00:00:04,948
+Notices must go out in languages you cannot read.
+
+3
+00:00:04,948 --> 00:00:07,739
+The website will soon answer the public.
+
+4
+00:00:09,339 --> 00:00:10,615
+You wrote the original.
+
+5
+00:00:10,615 --> 00:00:13,456
+You cannot read a single word of the translation.
+
+6
+00:00:13,606 --> 00:00:16,550
+People will use it to decide whether to see a doctor
+
+7
+00:00:16,550 --> 00:00:18,575
+go to work, or drink the water.
+
+8
+00:00:18,725 --> 00:00:20,597
+You cannot check it word by word.
+
+9
+00:00:20,597 --> 00:00:23,504
+If it is wrong, it is still your responsibility.
+
+10
+00:00:25,104 --> 00:00:28,654
+A 2025 study compared machine and professional
+
+11
+00:00:28,654 --> 00:00:32,582
+translation of emergency discharge instructions.
+
+12
+00:00:32,732 --> 00:00:35,009
+For Spanish, the two were about the same.
+
+13
+00:00:35,159 --> 00:00:37,564
+For other languages, the gap was large.
+
+14
+00:00:37,564 --> 00:00:41,318
+Good results in one language do not carry over to another.
+
+15
+00:00:41,468 --> 00:00:44,032
+The study used older translation services.
+
+16
+00:00:44,032 --> 00:00:47,880
+You still need to check your own tool, language by language.
+
+17
+00:00:49,480 --> 00:00:51,647
+Take a notice about a water shutoff.
+
+18
+00:00:51,647 --> 00:00:53,586
+Both versions read smoothly.
+
+19
+00:00:53,736 --> 00:00:54,907
+Until became after.
+
+20
+00:00:54,907 --> 00:00:58,671
+Residents would drink the water exactly when they should not.
+
+21
+00:00:58,821 --> 00:01:01,410
+Go and collect it became someone will bring it.
+
+22
+00:01:01,410 --> 00:01:03,274
+Residents would wait at home.
+
+23
+00:01:04,874 --> 00:01:08,334
+If you cannot read a translation, you can translate it back.
+
+24
+00:01:08,484 --> 00:01:11,800
+First, ask one conversation to translate the notice.
+
+25
+00:01:11,950 --> 00:01:13,914
+Then open a new conversation.
+
+26
+00:01:13,914 --> 00:01:18,468
+Paste only the translation and ask for a literal back-translation.
+
+27
+00:01:18,618 --> 00:01:20,739
+Finally, compare it with the original.
+
+28
+00:01:20,739 --> 00:01:23,942
+Look for differences that would change what people do.
+
+29
+00:01:25,542 --> 00:01:27,826
+Back-translation is only one gate.
+
+30
+00:01:27,826 --> 00:01:30,621
+The first is automated matching of numbers
+
+31
+00:01:30,621 --> 00:01:33,008
+phone numbers and web addresses.
+
+32
+00:01:33,158 --> 00:01:35,193
+The second is back-translation.
+
+33
+00:01:35,193 --> 00:01:39,195
+Check whether negations, conditions or actors have changed.
+
+34
+00:01:39,345 --> 00:01:42,904
+The third is a native speaker, who checks tone and wording.
+
+35
+00:01:42,904 --> 00:01:45,464
+Attach the original with explanations.
+
+36
+00:01:45,614 --> 00:01:47,929
+What one gate misses is left to the next.
+
+37
+00:01:47,929 --> 00:01:50,096
+No gate can replace the other two.
+
+38
+00:01:51,696 --> 00:01:53,242
+It depends on the use.
+
+39
+00:01:53,392 --> 00:01:56,532
+If it affects health actions or rights, use all three.
+
+40
+00:01:56,682 --> 00:01:58,300
+For general health education
+
+41
+00:01:58,300 --> 00:02:00,962
+use the first two and spot check the third.
+
+42
+00:02:01,112 --> 00:02:03,515
+For internal reference, use the first gate.
+
+43
+00:02:03,515 --> 00:02:06,041
+Go back to the original when you cite it.
+
+44
+00:02:07,641 --> 00:02:10,372
+Before translating, go back to the original.
+
+45
+00:02:10,522 --> 00:02:13,531
+A sentence like, return is not permitted unless no
+
+46
+00:02:13,531 --> 00:02:17,060
+discomfort is present, can trip up machines and people.
+
+47
+00:02:17,210 --> 00:02:21,187
+When a sentence does not say who, readers cannot tell who has to act.
+
+48
+00:02:21,337 --> 00:02:25,694
+Replace words like soon, recently or appropriate with something exact.
+
+49
+00:02:25,844 --> 00:02:28,016
+When you shorten, keep the conditions.
+
+50
+00:02:28,016 --> 00:02:30,418
+You can split them into two sentences.
+
+51
+00:02:32,018 --> 00:02:33,770
+Next, public questions.
+
+52
+00:02:33,920 --> 00:02:37,807
+A colleague who sees an odd answer usually gets suspicious.
+
+53
+00:02:37,957 --> 00:02:41,680
+Most members of the public cannot tell, and may simply act on it.
+
+54
+00:02:41,830 --> 00:02:43,125
+So start with limits.
+
+55
+00:02:43,125 --> 00:02:47,263
+Decide which topics it may answer, and where it must not improvise.
+
+56
+00:02:47,413 --> 00:02:50,896
+And when it cannot answer, who should the person contact next?
+
+57
+00:02:52,496 --> 00:02:54,968
+Before launch, you must answer some questions.
+
+58
+00:02:54,968 --> 00:02:57,101
+Who approved the content, and when?
+
+59
+00:02:57,251 --> 00:02:59,296
+Do people know they are talking to AI?
+
+60
+00:02:59,296 --> 00:03:01,777
+Can they reach a human when they need one?
+
+61
+00:03:01,927 --> 00:03:05,618
+If something goes wrong, who can switch it off within ten minutes?
+
+62
+00:03:05,618 --> 00:03:08,232
+That person must be reachable after hours.
+
+63
+00:03:09,832 --> 00:03:11,111
+Now it is your turn.
+
+64
+00:03:11,111 --> 00:03:13,972
+Read a back-translation and click the sentences
+
+65
+00:03:13,972 --> 00:03:16,535
+whose shifted meaning affects actions.
+
+66
+00:03:16,685 --> 00:03:19,134
+Then make four decisions for the dormitory
+
+67
+00:03:19,134 --> 00:03:21,533
+outbreak question and answer service.
+
+68
+00:03:21,683 --> 00:03:25,060
+Finally, answer three questions on public services.

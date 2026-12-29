@@ -47,6 +47,8 @@ body {
     background: var(--bg-color);
     overflow-wrap: anywhere;
 }
+body:lang(ja) { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif; }
+body:lang(en) { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; line-height: 1.65; overflow-wrap: break-word; }
 
 a { color: var(--primary-color); text-underline-offset: 3px; transition: var(--transition); }
 a:hover { color: var(--accent-color); }
@@ -82,6 +84,10 @@ header nav ul { display: flex; list-style: none; gap: 4px; }
 header nav a { display: block; color: #dfe9ec; padding: 8px 14px; font-size: 0.95rem; text-decoration: none; border-bottom: 3px solid transparent; }
 header nav a:hover { color: #fff; border-color: #7fa3ad; }
 header nav a.active { color: #fff; border-color: var(--accent-color); }
+.lang-switch { display: flex; gap: 2px; margin-left: auto; margin-right: 14px; }
+.lang-switch a { color: #b9cdd3; padding: 6px 8px; font-size: 0.85rem; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.lang-switch a:hover { color: #fff; text-decoration: underline; }
+.lang-switch a[aria-current] { color: #fff; font-weight: 700; }
 .mobile-menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.5rem; width: 44px; height: 44px; cursor: pointer; }
 
 /* ========== Buttons ========== */
@@ -168,7 +174,8 @@ main > .container > .content-section > h2 { margin-bottom: 10px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
 .tab { padding: 8px 15px; min-height: 42px; background: transparent; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
 .tab:hover { border-color: var(--primary-color); }
-.tab.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+a.tab { color: inherit; text-decoration: none; line-height: 1.5; }
+.tab.active, a.tab.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 .accordion { margin: 18px 0; border-top: 1px solid var(--border-color); }
@@ -248,6 +255,8 @@ footer .link-btn { color: #fff; }
 
 @media (max-width: 768px) {
     .header-content { flex-wrap: wrap; }
+    .lang-switch { margin-right: 0; }
+    .lang-switch a { padding: 6px; font-size: 0.8rem; }
     .mobile-menu-btn { display: block; }
     header nav { display: none; width: 100%; padding-bottom: 12px; }
     header nav.show { display: block; }

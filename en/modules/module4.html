@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Data and evidence: recalculate, interpret, verify | Taiwan CDC AI in Practice: Foundation Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Foundation Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 1 Foundation</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Module 4&emsp;Oct 22 (Thu)</p>
+                <h2>Data and evidence: recalculate, interpret, verify</h2>
+                <p>You brief the Deputy Director-General tomorrow. Today you need to make sure the formulas do not mislead, the charts do not overstate and the cited literature really exists.</p>
+                <p class="drill-note">Exercise scenario. Qingyu County and all people, organizations and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="module4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Formulas</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Reading the curve</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Checking citations</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>More templates</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 30 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/module4.jpg" src="../../video/output/en/module4.mp4" aria-label="Module 4 briefing clip"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/module4.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>Tomorrow you brief the Deputy Director-General. AI has prepared the formulas, the chart and the references. They all look complete. But when someone asks, you are the one who answers.</p>
+<p>First, formulas. A colleague asked AI to total the attendance at four health talks.</p>
+<p><strong>Colleague</strong>&emsp;I pasted it in and got a number, 65. No errors.</p>
+<p>But session two says about 30. That is text, and the sum simply skips it. Session four is blank, and there is no warning either. A formula that runs is not necessarily right.</p>
+<p>Test with clean data, and every formula passes. So plant a blank cell, a text cell and a zero on purpose. Add a row with more cases than people, and a duplicate row. Write down what each row should show first. Then paste it in and compare. When you compare, ask yourself: can I spot the problem row?</p>
+<p>Second is the epidemic curve of this Qingyu County event. It counts by onset date. With data through today, there are 81 cases.</p>
+<p><strong>Division Chief</strong>&emsp;The curve has dropped. Can tomorrow’s slides say the outbreak is subsiding?</p>
+<p>Do not answer yet. First ask how these numbers reached the chart.</p>
+<p>Now a smaller event. A teacher at an after-school program developed diarrhea on the evening of day four. She rested at home first, and did not see a doctor until day six. By the time the clinic reported it and she was listed, it was day seven. So the chart drawn on day five does not include her. She was ill long before. She just had not been counted.</p>
+<p>This is the after-school chart on day five. It falls from 14 cases to 2. It looks as if it is nearly over. A week later, late reports come in. Everything in red was added afterward. Day five goes from 2 cases to 9. The right edge is where data are incomplete. AI only sees the bars getting shorter.</p>
+<p>AI cannot see this background in the chart. You have to tell it first. First, which date is counted. Onset date and report date give two different charts. Second, when the data end, and how many days reporting usually lags. Third, whether rules changed. Once you start asking actively, more cases appear. Fourth, tell it not to infer causes or effectiveness, and not to forecast.</p>
+<p>Third, references. This one has authors and a year, and the article really can be found. But the source text says handwashing rose from 40 to 45 percent. That is a gain of only five points. The draft says it rose by 45 percent. By week eight it was back where it started. The draft left that out.</p>
+<p>So every citation has to pass three checks. First, does it exist? Search for the title yourself. Do not rely on the link text. Second, does it support the claim? Find the passage and confirm what it really says. Last, is it still valid? Look for retractions and corrections, and check the guideline is current. Many people stop once they find the article. That only passes the first check.</p>
+<p>Now it is your turn. First, test three formulas written by AI with bad data. Then judge its caption for the curve. Can it go into the slides? Last, five citations. Every one of them looks real. Each check takes time. What to check, and how much, is up to you.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Formulas and calculation: clean data will not reveal the problems</h3>
+<p>Formulas and code written by AI today almost always run. The trouble is that running and being correct are different things, and real report data is never clean.</p>
+
+<section class="lab" data-lab="bench" data-case="bench"></section>
+
+<h4>Three requirements for calculation tasks</h4>
+<ol>
+    <li><strong>Have it compute with code, not by reading. </strong>Ask for the code and the number of rows actually read.</li>
+    <li><strong>Ask what the data looks like first. </strong>How many rows, which columns have blanks, whether any values are implausible. Have it report before it calculates.</li>
+    <li><strong>Keep exceptions visible. </strong>Mark gaps as to be confirmed. Do not fill in zeros or silently delete.</li>
+</ol>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Opening move for data analysis</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Check before calculating</span></div>
+        <div class="recipe-content" id="m4-start">The attachment is de-identified report data. Do not analyze yet. Check it with code and report:
+
+1. Total rows, column names and the number of blanks in each column
+2. Values of inconsistent type (for example, text in a numeric column), with row numbers
+3. Duplicate rows and implausible values (negatives, numerator larger than denominator, future dates)
+4. Your understanding of what each column means, especially which column is the denominator
+
+Wait for my confirmation before calculating. When you calculate:
+- List problem rows separately. Do not impute or delete
+- Attach the code
+- Show the numerator and denominator for every percentage</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-start">Copy</button></div>
+</div>
+
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Reading the curve: where the data came from</h3>
+<p>AI is good at describing charts. It can name the peaks, the troughs and the size of changes, and write them up fluently. What it does not know is how the numbers got onto the chart.</p>
+
+<section class="lab" data-lab="curve" data-case="curve"></section>
+
+<h4>Tell AI four things before asking it to describe a chart</h4>
+<ul>
+    <li><strong>Which date is counted: </strong>onset, care-seeking, report or laboratory confirmation date</li>
+    <li><strong>The data cut-off time, and the usual reporting delay</strong></li>
+    <li><strong>Whether rules changed during the period: </strong>a broader case definition or the start of active screening will distort the curve</li>
+    <li><strong>What not to infer: </strong>causes, effectiveness, forecasts</li>
+</ul>
+<p>This is where disease control expertise comes in. AI can draw the chart in ten seconds, but only you know why Monday report counts are always higher.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Checking citations: exists, supports, still valid</h3>
+<p>Deep research tools save days of searching and bring new work: the citations all look professional, but their quality varies.</p>
+
+<section class="lab" data-lab="cite" data-case="cite"></section>
+
+<h4>Three checks for each citation</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Question</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Exists</td><td>Is there really such a paper?</td><td>Search the DOI or title in PubMed or the journal website. Do not rely on the link text AI gives</td></tr>
+<tr><td>Supports</td><td>Does the source really say this?</td><td>Find the passage and check the population, what the figures mean and the conditions that apply</td></tr>
+<tr><td>Still valid</td><td>Does it still hold?</td><td>Check for retractions and corrections, and confirm that a guideline is the latest version</td></tr>
+</tbody></table></div>
+
+<p>AI can help with the second check: "From this full text, quote verbatim the passage that supports this statement. If no passage directly supports it, say so." This works only if you give it the full text instead of letting it answer from memory.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>More templates to take with you</h3>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Summarize a long report</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">WHO</span><span class="recipe-tag">With page references</span></div>
+        <div class="recipe-content" id="m4-sum">Please read the attached report and write a one-page summary for [audience, e.g. the Director-General] to support [the decision to be made].
+
+Step 1: quote verbatim from the report the 5 to 8 passages most relevant to this decision, with page numbers.
+Step 2: write the summary from those passages only, noting the page number after each point.
+
+Also answer:
+- What limitations does the report itself acknowledge?
+- What important questions does it leave unanswered?
+
+Do not add anything the report does not say.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-sum">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Write a chart caption</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Charts</span><span class="recipe-tag">No overreach</span></div>
+        <div class="recipe-content" id="m4-chart">Please write a description of this chart in 60 words or fewer.
+
+[What the chart shows] Daily case counts by [onset date]
+[Data cut-off] [date and time]; average delay from onset to report is [number] days
+[Rule changes during the period] [none / fill in]
+[Data]
+(paste the values, not just the image)
+
+Requirements:
+- Describe only visible changes. No causes, effectiveness or forecasts
+- For dates affected by reporting delay, state clearly that they cannot yet be interpreted
+- Add a final line: "This chart cannot answer..."</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-chart">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Literature comparison table</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Research</span><span class="recipe-tag">Paper-by-paper check</span></div>
+        <div class="recipe-content" id="m4-lit">Attached are the full texts of 6 papers I have confirmed exist. Please make a comparison table with one row per paper:
+study population and size, study design, main results (with figures and confidence intervals), limitations stated by the authors, differences from the situation in Taiwan.
+
+Give the source page number after every figure. Write "not reported" where the paper does not report something. Do not calculate it yourself.
+
+After the table, explain in three sentences:
+1. Which conclusions are consistent across several papers
+2. Which contradict each other, and possible reasons
+3. Which paper you think is least directly applicable to Taiwan, and why</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-lit">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Ask it for a formula</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Excel</span><span class="recipe-tag">With tests</span></div>
+        <div class="recipe-content" id="m4-xl">Please write an Excel formula.
+
+[Columns] A unit name, B number served meals, C number symptomatic; data in rows 2 to 60
+[To calculate] attack rate = C ÷ B
+[Exceptions] If B is blank, text, or 0 or less, show "To be confirmed". If C is greater than B, show "Numerator exceeds denominator". Do not substitute 0.
+
+Besides the formula, give me 6 rows of test data covering every exception, with the expected result for each row, so I can paste them in and verify.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="m4-xl">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="check4"></section>
+
+<p>The briefing materials are ready. Tomorrow is your last day on duty, and the Division Chief says you will get a new tool that "does things on its own".</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">Go to Module 5</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Foundation Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/m4.js"></script>
+    <script src="../../js/lab.js"></script>
+</body>
+</html>

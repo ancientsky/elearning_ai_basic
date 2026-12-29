@@ -87,3 +87,9 @@ td { border-bottom: 2px solid var(--line); padding: 24px 24px 24px 0; vertical-a
 .days span { padding: 10px 26px; font-size: 32px; background: rgba(255, 255, 255, 0.13); color: #d3e2e7; }
 .days span.on { background: var(--red); color: #fff; font-weight: 700; }
 .end-note { font-size: 28px; color: #bcd3da; }
+
+/* 語言：字型與字幕大小 */
+#stage:lang(en) { font-family: "Liberation Sans", Arial, "Noto Sans CJK TC", sans-serif; line-height: 1.45; }
+#stage:lang(ja) { font-family: "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif; }
+#cap:lang(en) { font-size: 42px; letter-spacing: 0; }
+#cap:lang(en) .who, #cap:lang(ja) .who { font-size: 34px; }

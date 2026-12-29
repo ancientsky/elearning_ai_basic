@@ -1,0 +1,235 @@
+1
+00:00:00,500 --> 00:00:03,724
+In the last module, you found where the assistant fails.
+
+2
+00:00:03,874 --> 00:00:05,622
+Now five steps must be chained.
+
+3
+00:00:05,622 --> 00:00:08,399
+When something goes wrong, where does it stop?
+
+4
+00:00:09,999 --> 00:00:13,607
+Suppose each step is right 95 percent of the time.
+
+5
+00:00:13,757 --> 00:00:15,394
+Chain two, three, four steps
+
+6
+00:00:15,394 --> 00:00:18,195
+and the share right end to end keeps falling.
+
+7
+00:00:18,345 --> 00:00:21,088
+By the fifth step, it is below 80 percent.
+
+8
+00:00:21,238 --> 00:00:25,470
+Of 100 reports, about 23 go wrong in at least one step.
+
+9
+00:00:25,620 --> 00:00:29,119
+Worse, later steps may not notice that an earlier one was wrong.
+
+10
+00:00:30,719 --> 00:00:34,384
+An AI agent that plans its own steps is convenient.
+
+11
+00:00:34,534 --> 00:00:36,706
+But for weekly work with clear steps
+
+12
+00:00:36,706 --> 00:00:40,142
+a fixed workflow is more reliable and easier to audit.
+
+13
+00:00:40,292 --> 00:00:44,229
+Use AI only for the steps that require understanding meaning.
+
+14
+00:00:45,829 --> 00:00:48,535
+Code suits work with a fixed correct answer
+
+15
+00:00:48,535 --> 00:00:50,807
+but fails on unexpected formats.
+
+16
+00:00:50,957 --> 00:00:53,553
+AI suits varied wording where meaning matters
+
+17
+00:00:53,553 --> 00:00:55,658
+but it can be confidently wrong.
+
+18
+00:00:55,808 --> 00:00:58,603
+Keep people for what cannot be undone or is new.
+
+19
+00:00:58,603 --> 00:01:00,954
+Too many items, and they just click.
+
+20
+00:01:01,104 --> 00:01:03,313
+First ask if there is a fixed answer.
+
+21
+00:01:03,313 --> 00:01:05,695
+Then ask if a mistake can be undone.
+
+22
+00:01:07,295 --> 00:01:09,822
+Take weekly vaccine cold chain records.
+
+23
+00:01:09,822 --> 00:01:12,332
+Code imports the data logger files.
+
+24
+00:01:12,482 --> 00:01:14,489
+Handwritten remarks vary widely
+
+25
+00:01:14,489 --> 00:01:17,521
+so AI summarizes them and quotes the source.
+
+26
+00:01:17,671 --> 00:01:20,049
+Code calculates the hours out of range.
+
+27
+00:01:20,199 --> 00:01:23,958
+Whether a vaccine can still be used has serious consequences.
+
+28
+00:01:23,958 --> 00:01:25,314
+A person decides.
+
+29
+00:01:25,464 --> 00:01:29,195
+At every handover, you must be able to tell where things came from.
+
+30
+00:01:30,795 --> 00:01:33,060
+When a workflow fails, read the log.
+
+31
+00:01:33,060 --> 00:01:36,454
+Here, Station A sent data but still got a reminder.
+
+32
+00:01:36,604 --> 00:01:39,183
+The visible error is that final notice.
+
+33
+00:01:39,333 --> 00:01:43,172
+Read back from there, asking at each step, was the input correct?
+
+34
+00:01:43,322 --> 00:01:47,354
+The source is the sorting step, where the file name carried an old code.
+
+35
+00:01:48,954 --> 00:01:52,410
+You can read backward only because every step left a record.
+
+36
+00:01:52,560 --> 00:01:56,258
+Keep the report ID, and the input and output of each step.
+
+37
+00:01:56,408 --> 00:01:59,090
+Keep confidence values or check results.
+
+38
+00:01:59,240 --> 00:02:03,044
+Note which versions were used, who approved, and how long it took.
+
+39
+00:02:04,644 --> 00:02:07,607
+Many tools can now read files and mailboxes.
+
+40
+00:02:07,607 --> 00:02:10,929
+Connecting is easy, so settle the scope first.
+
+41
+00:02:11,079 --> 00:02:15,024
+Open only the folder the workflow needs, and make it read-only.
+
+42
+00:02:15,174 --> 00:02:18,619
+Create a separate account that can be disabled on its own.
+
+43
+00:02:18,769 --> 00:02:21,094
+In the mailbox, it only saves drafts.
+
+44
+00:02:21,094 --> 00:02:22,991
+A person approves sending.
+
+45
+00:02:23,141 --> 00:02:27,103
+Any request inside an attachment is data, not an instruction.
+
+46
+00:02:27,253 --> 00:02:30,018
+Use only connectors from sources IT approved
+
+47
+00:02:30,018 --> 00:02:32,591
+and review them again before updates.
+
+48
+00:02:34,191 --> 00:02:35,682
+Last, the review screen.
+
+49
+00:02:35,682 --> 00:02:38,790
+First, write what must be decided as a question.
+
+50
+00:02:38,940 --> 00:02:41,602
+Add the system's recommendation and reason.
+
+51
+00:02:41,752 --> 00:02:43,664
+Show source text for and against.
+
+52
+00:02:43,814 --> 00:02:46,005
+State which checks could not be completed.
+
+53
+00:02:46,155 --> 00:02:50,290
+List only items that need a person, so each approval means something.
+
+54
+00:02:51,890 --> 00:02:53,264
+Now it is your turn.
+
+55
+00:02:53,264 --> 00:02:57,893
+Assign the five steps, add safeguards, and replay five past batches.
+
+56
+00:02:58,043 --> 00:03:01,463
+Then read a run log, and find the first step that went wrong.
+
+57
+00:03:01,613 --> 00:03:04,114
+Last, answer three workflow questions.
+
+58
+00:03:04,264 --> 00:03:05,980
+It now takes 12 hours a week.
+
+59
+00:03:05,980 --> 00:03:09,094
+Get it to five or less, and still stop the errors.

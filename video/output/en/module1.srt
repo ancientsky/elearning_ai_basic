@@ -1,0 +1,235 @@
+1
+00:00:00,500 --> 00:00:02,844
+It is your first afternoon on duty.
+
+2
+00:00:02,844 --> 00:00:04,424
+You will get two items.
+
+3
+00:00:04,424 --> 00:00:07,826
+Both involve AI, and neither can be taken as is.
+
+4
+00:00:09,426 --> 00:00:13,837
+At 5:20 p.m., your chief looks in from the corridor.
+
+5
+00:00:13,987 --> 00:00:16,669
+Division Chief: The press release goes out at 5:30.
+
+6
+00:00:16,669 --> 00:00:18,113
+Division Chief: AI has drafted it.
+
+7
+00:00:18,113 --> 00:00:20,297
+Division Chief: Look it over and send it.
+
+8
+00:00:20,447 --> 00:00:22,853
+So what exactly are you supposed to look at?
+
+9
+00:00:24,453 --> 00:00:29,498
+If your picture of AI dates from 2023, several things have changed.
+
+10
+00:00:29,648 --> 00:00:31,714
+It usually searches the web itself.
+
+11
+00:00:31,714 --> 00:00:34,853
+What you must confirm is whether it did this time.
+
+12
+00:00:35,003 --> 00:00:36,776
+It can write code to calculate.
+
+13
+00:00:36,776 --> 00:00:39,644
+Ask for the code, and you can check the result.
+
+14
+00:00:39,794 --> 00:00:41,383
+It also makes fewer errors.
+
+15
+00:00:41,383 --> 00:00:43,809
+But the ones left are harder to sense.
+
+16
+00:00:45,409 --> 00:00:48,479
+To know where to look, first see how it produces words.
+
+17
+00:00:48,629 --> 00:00:50,427
+It writes a small piece at a time
+
+18
+00:00:50,427 --> 00:00:52,919
+based on what is most likely to come next.
+
+19
+00:00:53,069 --> 00:00:56,767
+For common questions, the likeliest wording is usually right.
+
+20
+00:00:56,767 --> 00:00:58,575
+That is why it is useful.
+
+21
+00:01:00,175 --> 00:01:02,641
+What about a question it cannot possibly know?
+
+22
+00:01:02,791 --> 00:01:06,503
+It still fills in a number, in the same tone as when it is right.
+
+23
+00:01:06,653 --> 00:01:11,999
+OpenAI research in 2025 found that models are scored like exam takers.
+
+24
+00:01:11,999 --> 00:01:13,697
+A lucky guess scores.
+
+25
+00:01:13,697 --> 00:01:16,444
+Saying I don't know scores zero.
+
+26
+00:01:16,594 --> 00:01:19,666
+So it learned to give an answer even when it is unsure.
+
+27
+00:01:21,266 --> 00:01:23,775
+Practice on a report about a health talk.
+
+28
+00:01:23,775 --> 00:01:27,274
+The source is on the left, the AI report on the right.
+
+29
+00:01:27,424 --> 00:01:29,793
+Skip the question of whether it reads well.
+
+30
+00:01:29,793 --> 00:01:32,180
+Ask which line of the source says this.
+
+31
+00:01:32,330 --> 00:01:35,103
+120 is the number who signed up.
+
+32
+00:01:35,103 --> 00:01:36,875
+Only 86 attended.
+
+33
+00:01:37,025 --> 00:01:38,724
+High satisfaction is worse.
+
+34
+00:01:38,724 --> 00:01:42,773
+The survey is not back yet, so that claim has no source at all.
+
+35
+00:01:44,373 --> 00:01:46,870
+When time is short, do not read straight through.
+
+36
+00:01:46,870 --> 00:01:49,352
+First check what would hurt people if wrong.
+
+37
+00:01:49,502 --> 00:01:52,285
+First, sentences saying who is responsible.
+
+38
+00:01:52,435 --> 00:01:55,511
+Second, instructions the public is asked to follow.
+
+39
+00:01:55,661 --> 00:01:58,839
+Third, figures, with their units and cutoff times.
+
+40
+00:01:58,989 --> 00:02:02,742
+Fourth, legal articles, document numbers and literature.
+
+41
+00:02:02,742 --> 00:02:05,167
+Leave tone and typos to the end.
+
+42
+00:02:06,767 --> 00:02:09,210
+The second item is an interview record.
+
+43
+00:02:09,210 --> 00:02:13,379
+You want AI to help summarize it, but it contains personal data.
+
+44
+00:02:13,529 --> 00:02:15,278
+Is removing the name enough?
+
+45
+00:02:15,278 --> 00:02:17,491
+There are 63 symptomatic people.
+
+46
+00:02:17,641 --> 00:02:20,345
+Add that the person teaches at a junior high school
+
+47
+00:02:20,345 --> 00:02:21,948
+and perhaps eight remain.
+
+48
+00:02:22,098 --> 00:02:24,401
+Add that they led a winning team last week
+
+49
+00:02:24,401 --> 00:02:26,513
+and any colleague knows who it is.
+
+50
+00:02:26,663 --> 00:02:28,996
+So count how many people still fit all the
+
+51
+00:02:28,996 --> 00:02:31,452
+clues together, not one field at a time.
+
+52
+00:02:33,052 --> 00:02:34,401
+Now it is your turn.
+
+53
+00:02:34,551 --> 00:02:36,328
+First, stop that press release.
+
+54
+00:02:36,328 --> 00:02:39,146
+You will not be told how many problems it has.
+
+55
+00:02:39,296 --> 00:02:41,399
+Then handle the interview record.
+
+56
+00:02:41,399 --> 00:02:44,167
+Remove too little and people are recognized.
+
+57
+00:02:44,167 --> 00:02:46,560
+Remove too much and AI is no help.
+
+58
+00:02:46,710 --> 00:02:47,954
+Your judgments are kept.
+
+59
+00:02:47,954 --> 00:02:51,019
+If you miss something, someone will phone about it later.

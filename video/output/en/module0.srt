@@ -1,0 +1,223 @@
+1
+00:00:00,500 --> 00:00:01,793
+Monday, 8:30 a.m.
+
+2
+00:00:01,793 --> 00:00:05,309
+You have just taken over, and the phone rings.
+
+3
+00:00:06,909 --> 00:00:10,073
+Caller: This is the Qingyu County Public Health Bureau.
+
+4
+00:00:10,073 --> 00:00:14,568
+Caller: After the sports games, 47 people are vomiting or have diarrhea.
+
+5
+00:00:14,718 --> 00:00:18,869
+The weekend's Joint Sports Games had 812 participants.
+
+6
+00:00:19,019 --> 00:00:22,039
+The cause is unknown, and there are no lab results.
+
+7
+00:00:22,039 --> 00:00:24,603
+You are on duty for the next five days.
+
+8
+00:00:26,203 --> 00:00:28,442
+This course does not start with theory.
+
+9
+00:00:28,442 --> 00:00:30,967
+The whole course is a five-day exercise.
+
+10
+00:00:31,117 --> 00:00:34,742
+You will meet an urgent press release, schools waiting for notice
+
+11
+00:00:34,742 --> 00:00:36,860
+and a meeting with no conclusion.
+
+12
+00:00:37,010 --> 00:00:39,699
+There is also a curve that seems to be falling
+
+13
+00:00:39,699 --> 00:00:42,112
+and an AI that sends mail on its own.
+
+14
+00:00:42,262 --> 00:00:43,948
+Earlier decisions stay with you.
+
+15
+00:00:43,948 --> 00:00:47,209
+Miss an error today, and someone will phone about it later.
+
+16
+00:00:48,809 --> 00:00:50,335
+Colleague: AI can write all of these.
+
+17
+00:00:50,335 --> 00:00:52,420
+Colleague: Why not just use what it writes?
+
+18
+00:00:52,570 --> 00:00:54,134
+It can write them, and fast.
+
+19
+00:00:54,134 --> 00:00:56,506
+But what it gives you is a first draft.
+
+20
+00:00:56,656 --> 00:00:58,395
+Before it, you brief clearly.
+
+21
+00:00:58,395 --> 00:01:01,606
+After it, you check sources, revise, and then send.
+
+22
+00:01:01,756 --> 00:01:04,874
+Because you are the one who signs it and takes the calls.
+
+23
+00:01:06,474 --> 00:01:07,950
+Here is a small example.
+
+24
+00:01:07,950 --> 00:01:09,999
+On the left is a colleague's note.
+
+25
+00:01:09,999 --> 00:01:12,048
+On the right, AI tidied it up.
+
+26
+00:01:12,198 --> 00:01:14,881
+The note says the vendor will try to come Tuesday.
+
+27
+00:01:14,881 --> 00:01:16,914
+The AI says the vendor will come.
+
+28
+00:01:17,064 --> 00:01:18,717
+Nobody has asked about Room B
+
+29
+00:01:18,717 --> 00:01:21,404
+yet it has already moved your meeting there.
+
+30
+00:01:21,554 --> 00:01:23,963
+Both sentences read well and sound sure.
+
+31
+00:01:23,963 --> 00:01:26,891
+Sounding sure does not mean there is a basis.
+
+32
+00:01:28,491 --> 00:01:29,897
+AI always sounds sure.
+
+33
+00:01:29,897 --> 00:01:34,427
+So what gets checked depends on how well you judge your own confidence.
+
+34
+00:01:34,577 --> 00:01:36,940
+Forecasters practice this daily.
+
+35
+00:01:36,940 --> 00:01:39,304
+When they say 70% chance of rain
+
+36
+00:01:39,304 --> 00:01:42,457
+over time it rains on 70% of those days.
+
+37
+00:01:44,057 --> 00:01:45,356
+Now take ourselves.
+
+38
+00:01:45,356 --> 00:01:49,005
+This colleague says he is 90% sure on every question.
+
+39
+00:01:49,155 --> 00:01:51,221
+He gets only 60% right.
+
+40
+00:01:51,371 --> 00:01:55,680
+The bigger trouble with the wrong 40% is that he sees no need to check.
+
+41
+00:01:55,830 --> 00:01:59,114
+Another says 70% and is right 70% of the time.
+
+42
+00:01:59,114 --> 00:02:01,117
+She knows what to check.
+
+43
+00:02:02,717 --> 00:02:04,452
+The course takes about three hours
+
+44
+00:02:04,452 --> 00:02:06,852
+and you can split it into several sittings.
+
+45
+00:02:07,002 --> 00:02:09,615
+Complete all six modules and score 80%
+
+46
+00:02:09,615 --> 00:02:12,918
+on the final assessment to get a certificate.
+
+47
+00:02:13,068 --> 00:02:16,050
+You can rerun any exercise, try another approach
+
+48
+00:02:16,050 --> 00:02:18,543
+and see how the consequences differ.
+
+49
+00:02:18,693 --> 00:02:20,250
+Records stay in your browser.
+
+50
+00:02:20,250 --> 00:02:22,188
+No one else sees what you chose.
+
+51
+00:02:23,788 --> 00:02:25,028
+Now it is your turn.
+
+52
+00:02:25,028 --> 00:02:29,338
+Choose tools for five tasks, and consider whether any should use none.
+
+53
+00:02:29,488 --> 00:02:31,081
+Then answer eight questions.
+
+54
+00:02:31,081 --> 00:02:33,384
+For each one, state how sure you are.
+
+55
+00:02:33,534 --> 00:02:35,410
+Look at the gap before the score.
+
+56
+00:02:35,410 --> 00:02:38,377
+This afternoon, your first press release arrives.

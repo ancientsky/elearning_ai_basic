@@ -1,0 +1,271 @@
+1
+00:00:00,500 --> 00:00:02,685
+Yesterday you checked a press release.
+
+2
+00:00:02,685 --> 00:00:04,770
+Today you brief the AI yourself.
+
+3
+00:00:06,370 --> 00:00:09,965
+At 8:40 a.m., your chief comes to your desk.
+
+4
+00:00:10,115 --> 00:00:13,258
+Division Chief: All 23 schools must get the notice today.
+
+5
+00:00:13,258 --> 00:00:15,824
+Division Chief: Have AI draft a version first.
+
+6
+00:00:15,974 --> 00:00:18,961
+Colleague: Last time training moved, I had it write the notice.
+
+7
+00:00:18,961 --> 00:00:21,900
+Colleague: Very polite, and people went to the wrong room.
+
+8
+00:00:22,050 --> 00:00:25,013
+Before you start, look at how she briefed it that time.
+
+9
+00:00:26,613 --> 00:00:28,213
+She gave it one sentence.
+
+10
+00:00:28,213 --> 00:00:30,877
+The AI wrote quickly, in a proper tone.
+
+11
+00:00:31,027 --> 00:00:33,231
+But readers will ask: moved to when?
+
+12
+00:00:33,231 --> 00:00:33,687
+Where?
+
+13
+00:00:33,687 --> 00:00:35,654
+Do I need to register again?
+
+14
+00:00:35,804 --> 00:00:38,431
+It cannot answer, because nobody told it.
+
+15
+00:00:40,031 --> 00:00:43,807
+You may know the four elements: role, task, format and constraints.
+
+16
+00:00:43,807 --> 00:00:46,003
+They still work, with new weights.
+
+17
+00:00:46,153 --> 00:00:48,254
+One sentence is enough for the role.
+
+18
+00:00:48,254 --> 00:00:51,364
+It affects tone and does not make content correct.
+
+19
+00:00:51,514 --> 00:00:55,649
+Describe the task more fully: who reads it, and what they must decide.
+
+20
+00:00:55,799 --> 00:00:57,279
+Format matters as before.
+
+21
+00:00:57,279 --> 00:01:00,810
+An example you approve of works better than a description.
+
+22
+00:01:00,960 --> 00:01:02,635
+Give reasons with your constraints.
+
+23
+00:01:02,635 --> 00:01:04,586
+You will see the difference shortly.
+
+24
+00:01:06,186 --> 00:01:08,358
+The same notice, briefed differently.
+
+25
+00:01:08,358 --> 00:01:11,432
+First say who reads it and what they must decide.
+
+26
+00:01:11,582 --> 00:01:13,200
+The title changes at once.
+
+27
+00:01:13,200 --> 00:01:15,456
+Readers can see it concerns them.
+
+28
+00:01:15,606 --> 00:01:18,412
+Then give the material, and say to use only that.
+
+29
+00:01:18,412 --> 00:01:20,565
+Now the date and place are there.
+
+30
+00:01:20,715 --> 00:01:23,458
+Last, give the form: a title and three lines.
+
+31
+00:01:23,458 --> 00:01:26,256
+The pleasantries go, and the actions stay.
+
+32
+00:01:27,856 --> 00:01:28,953
+Next, constraints.
+
+33
+00:01:28,953 --> 00:01:32,990
+The speaker has not confirmed, so you say: do not name the speaker.
+
+34
+00:01:33,140 --> 00:01:34,938
+It obeys and drops the name.
+
+35
+00:01:34,938 --> 00:01:37,520
+But it writes, the director of infectious
+
+36
+00:01:37,520 --> 00:01:39,729
+diseases at a certain hospital.
+
+37
+00:01:39,879 --> 00:01:43,288
+Now give the reason: the speaker has not accepted yet.
+
+38
+00:01:43,438 --> 00:01:45,585
+This time it leaves out the job title too
+
+39
+00:01:45,585 --> 00:01:47,862
+and says the speaker will be announced.
+
+40
+00:01:48,012 --> 00:01:50,209
+A ban stops only what you thought of.
+
+41
+00:01:50,209 --> 00:01:52,636
+A reason also stops what you did not.
+
+42
+00:01:54,236 --> 00:01:58,221
+You also forgot to say something: do people need to bring a laptop?
+
+43
+00:01:58,371 --> 00:02:01,876
+If you do not say, it may decide for you, and sound sure about it.
+
+44
+00:02:02,026 --> 00:02:04,256
+So add one sentence: mark anything I
+
+45
+00:02:04,256 --> 00:02:06,834
+have not provided as to be determined.
+
+46
+00:02:06,984 --> 00:02:09,313
+The gap is still there, but you can see it.
+
+47
+00:02:09,313 --> 00:02:10,780
+One question fills it.
+
+48
+00:02:12,380 --> 00:02:16,206
+If you cannot say quite what you want, ask it to question you first.
+
+49
+00:02:16,356 --> 00:02:19,639
+Limit the number, keep to questions that change the content
+
+50
+00:02:19,639 --> 00:02:21,802
+and have it state its assumptions.
+
+51
+00:02:21,952 --> 00:02:22,214
+Colleague: Oh.
+
+52
+00:02:22,214 --> 00:02:25,801
+Colleague: I really did forget to say anything about registering again.
+
+53
+00:02:25,951 --> 00:02:29,003
+What it asks is often what you thought did not need saying.
+
+54
+00:02:30,603 --> 00:02:32,969
+Put these together and you have a brief sheet.
+
+55
+00:02:32,969 --> 00:02:35,020
+You have seen the first five items.
+
+56
+00:02:35,170 --> 00:02:38,766
+The sixth is the easiest to miss: how you will check the result.
+
+57
+00:02:38,916 --> 00:02:41,980
+For example, ask it to list every date used at the end
+
+58
+00:02:41,980 --> 00:02:43,956
+so you can check them at once.
+
+59
+00:02:44,106 --> 00:02:47,146
+Give just enough information and it need not guess.
+
+60
+00:02:47,146 --> 00:02:49,093
+This is context engineering.
+
+61
+00:02:50,693 --> 00:02:52,041
+Now it is your turn.
+
+62
+00:02:52,191 --> 00:02:54,185
+First, the teardown experiment.
+
+63
+00:02:54,185 --> 00:02:58,352
+Add pieces one by one, remove them, and watch the draft change.
+
+64
+00:02:58,502 --> 00:02:59,793
+Then write a brief.
+
+65
+00:02:59,793 --> 00:03:02,881
+There are 14 report letters in different formats
+
+66
+00:03:02,881 --> 00:03:05,641
+and the chief wants one table by 3 p.m.
+
+67
+00:03:05,791 --> 00:03:07,294
+This task has no options.
+
+68
+00:03:07,294 --> 00:03:10,708
+Finish your own version before you open the comparison.
