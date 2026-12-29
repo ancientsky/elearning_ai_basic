@@ -4,64 +4,80 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A static e-learning platform for Taiwan CDC (疾病管制署) — "AI 應用基礎班" (AI Application Fundamentals). Pure HTML/CSS/JavaScript with zero dependencies, no build tools, and no backend. All content is in Traditional Chinese (zh-TW).
+A static e-learning platform for Taiwan CDC (疾病管制署), "AI 應用基礎班". Pure HTML/CSS/JavaScript with zero dependencies, no build tools, no backend, and no AI calls. All content is in Traditional Chinese (zh-TW).
+
+The whole course is one continuous fictional exercise: the learner is the duty officer for a five-day diarrhoea cluster in 青嶼縣, and reviews AI-generated drafts, minutes, tables and citations. Earlier results change later scenes.
 
 ## Running Locally
 
-Serve with any static HTTP server:
 ```bash
 python -m http.server 8000
-# then visit http://localhost:8000
 ```
-Or just open `index.html` directly in a browser. There is no build step, no package manager, no install command.
+Or open `index.html` directly. Everything must keep working on `file://`, so use plain `<script>` tags, not ES modules or `fetch`.
 
 ## Architecture
 
-**Single JS file (`js/main.js`)** controls all interactive behavior. It exposes a global `window.CDC_Learning` API object that module HTML pages call directly (e.g., `onclick="CDC_Learning.checkQuizAnswer(...)"`).
+| File | Role |
+|------|------|
+| `js/main.js` | Progress, unit navigation (`#uN` hash), tabs, accordions, checklists, copy buttons, recipe search, exam score, certificate. Exposes `window.CDC_Learning` |
+| `js/lab.js` | Exercise engine. Mounts every `<section class="lab" data-lab="KIND" data-case="ID">` |
+| `js/cases/m0.js`–`m5.js` | Exercise content: `window.CASES[ID]`, plus `window.CARRY[ID]` for consequence scenes |
+| `css/style.css` | Site-wide styles and `:root` tokens (primary `#17566b`, accent `#c93f17`) |
+| `css/lab.css` / `css/home.css` | Exercise components / landing page |
 
-**Global state** lives in `APP_STATE` with progress, current module, and current unit. Persistence uses three `localStorage` keys:
-- `cdc_learning_progress` — module/unit completion status
-- `cdc_quiz_results` — quiz answer records
-- `cdc_checklist` — checklist item states
+Module pages load `main.js`, then their case file, then `lab.js`.
 
-**Initialization chain** in `DOMContentLoaded`: `loadProgress → initMobileMenu → initTabs → initAccordions → initQuizzes → initDragDrop → initFillBlanks → initChecklists → initCopyButtons → initModuleNavigation → updateProgressDisplay → initLearningMap`.
+`MODULES` in `main.js` holds each module's title and unit count (module0: 3, others: 5). Change it when adding or removing a unit.
 
-**Single CSS file (`css/style.css`)** uses CSS custom properties defined on `:root` for theming (primary: `#1a5f7a`, secondary: `#57c5b6`, accent: `#159895`). Responsive breakpoints at 1024px, 860px, 768px, and 480px.
+**localStorage keys** (all in `STORAGE_KEYS`, cleared by `resetProgress`):
+`cdc_learning_progress`, `cdc_lab_results`, `cdc_exam_best`, `cdc_checklist`, `cdc_ai_plan`, `cdc_brief_draft`, and `cdc_quiz_results` (first-version exam; a pass there still counts).
 
-## Content Structure
+Do not change how `generateCertificateId` builds its input string, or issued certificate IDs will no longer match.
 
-- `index.html` — Landing page with learning map and module grid
-- `modules/module0-5.html` — 6 course modules, each with sidebar unit navigation and a main content area containing units
-- `certificate.html` — Graduation certificate page (unlocked when all modules complete and final quiz ≥ 80%)
-- `recipes/prompt-recipes.html` — 124 reusable prompt templates across 11 categories (文書類、資料類、溝通類、其他、疫情應變、防疫衛教、檢疫檢驗、政策法規、國際合作、行政管理、專業研究), each with copy-to-clipboard
-- `resources/links.html` — Curated external learning resources
-- `docs/影片腳本.md` — Video scripts for all modules (production reference)
-- `slides/` — Python slide generation scripts (python-pptx, managed via `uv`)
-  - `shared.py` — Brand constants and 15 reusable slide builder functions
-  - `generate_module0-5.py` — One script per module
-  - `generate_all.py` — Batch runner (`cd slides && uv run python generate_all.py`)
-  - `output/` — 6 generated `.pptx` files (115 slides total, 56–64 KB each)
-  - `output/pdf/` — PDF versions of slides (exported by user after generation)
+## Exercise Kinds (`data-lab`)
 
-## Interactive Components
+| Kind | What the learner does |
+|------|------|
+| `calibrate` | Judge statements and state confidence |
+| `tokens` | Sample next-token probabilities at different temperatures |
+| `hunt` | Flag sentences in a draft that the source does not support |
+| `redact` | Generalise or remove fields, trading re-identification risk against usefulness |
+| `workbench` | Toggle prompt parts and see what the draft gets wrong |
+| `brief` | Write a prompt; keyword rules check it, then compare with an expert version |
+| `desk` | Decide how to handle each paragraph of a document |
+| `trace` | Match minutes to the transcript |
+| `story` | Branching scenario with meters and an after-action review |
+| `bench` | Stress-test formulas with bad data |
+| `curve` | Read an epi curve, then move the data cut-off date |
+| `cite` | Verify citations, spending time per check |
+| `agent` | Set agent permissions and run it against an injected email |
+| `planner` | Write a one-page working rule |
+| `check` | End-of-module questions with per-question feedback |
+| `exam` | Final exam, draws 10 of 20 |
+| `carry` | Scene that depends on earlier results (`data-carry`) |
 
-Each module page may contain these component types, all driven by `main.js`:
+## 演習設定 (keep these consistent across all files)
 
-| Component | HTML Pattern | JS Handler |
-|-----------|-------------|------------|
-| Single/multi-select quiz | `.quiz-container` with radio/checkbox | `checkQuizAnswer()` |
-| Drag-and-drop ordering | `.drag-drop-container` with `.drag-item` | `checkDragDropAnswer()` / `resetDragDrop()` |
-| Fill-in-the-blank | `.fill-blank-container` with inputs/selects | `checkFillBlankAnswer()` / `showFillBlankAnswers()` |
-| Scenario questions | `.scenario-container` | `checkScenarioAnswer()` |
-| Checklists | `.checklist` with checkboxes | `initChecklists()` (auto-persisted) |
-| Copy buttons | `.btn-copy` with `data-copy-target` | `initCopyButtons()` |
-| Tabs / Accordions | `.tab-btn` / `.accordion-header` | `initTabs()` / `initAccordions()` |
+- 青嶼縣聯合運動會 10/17（六）至 10/18（日），812 人，23 所參賽學校
+- 10/19 08:00：47 人有症狀。10/19 17:00：63 人有症狀、18 人就醫、2 人住院、無重症或死亡（侵襲率 7.8%）
+- 送驗 8 件，10/20 下午得知 6 件諾羅病毒 GII 陽性。10/20 17:00：69 人有症狀
+- 依發病日統計，截至 10/22：4、31、28、12、4、2（共 81）。10/23 早上名單 92 列。截至 10/29 共 123
+- 跨單位會議：10/21 10:00 與 10/23 14:00。留樣食品 10/23 未檢出
+- 供膳人員症狀解除至少 48 小時後復工；酒精對諾羅病毒效果不佳
 
-## Key Conventions
+## Content Conventions
 
-- Module pages follow a consistent structure: sidebar nav listing units + main area with `#unit-N` containers
-- Quiz answers are encoded in HTML `data-correct` attributes
-- Fill-in-the-blank accepts multiple answers separated by `|` (pipe), matching is case-insensitive
-- Unit navigation uses `showUnit(moduleId, unitIndex)` — called from sidebar links
-- Completion is tracked per-unit; module auto-completes when all units are done
-- Video sections embed YouTube iframes via `.video-container` (16:9 padding-bottom aspect-ratio wrapper); a PDF slide deck download link (`../slides/output/pdf/`) appears below each video
+- Adult, professional tone. No emoji, sound effects or congratulation screens
+- Distractors must be choices a real colleague might make. Avoid making the correct option the longest one
+- Feedback states the consequence, not just right or wrong
+- Fictional people, organisations, DOIs and domains only (`.example` domains)
+- Regulations and product facts carry a date; re-check them against the original before editing
+- Every wide table goes inside `.table-wrap`
+
+## Other Content
+
+- `certificate.html`: unlocked when all modules are complete and the exam is ≥ 80%
+- `recipes/prompt-recipes.html`: 151 templates in 12 categories (查核與代理、文書類、資料類、溝通類、其他、疫情應變、防疫衛教、檢疫檢驗、政策法規、國際合作、行政管理、專業研究). Update the count in the page, `index.html` and `README.md` when adding one
+- `resources/links.html`: regulations, courses and sources cited in the course
+- `docs/影片腳本.md`, `slides/` and the embedded YouTube videos are still the first version. Modules show them in a collapsed `.video-fold` block
+- Slides: `cd slides && uv run python generate_all.py` (python-pptx, managed by `uv`)

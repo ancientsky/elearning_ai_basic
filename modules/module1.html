@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>模組 1：認識生成式 AI | 疾管署 AI 應用基礎班</title>
+    <title>模組 1：認識生成式 AI：能力、錯誤與界線 | 疾管署 AI 應用基礎班</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
 </head>
 <body>
     <div class="page-wrapper">
-        <!-- Header -->
         <header>
             <div class="container header-content">
                 <div class="logo">
@@ -29,492 +29,176 @@
             </div>
         </header>
 
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">模組 1　10/19（一）下午</p>
+                <h2>認識生成式 AI：能力、錯誤與界線</h2>
+                <p>你有三件事要處理：弄清楚手上的工具到底能做什麼、攔下一份有問題的新聞稿、把一份訪談紀錄處理到可以交給 AI。</p>
+                <p class="drill-note">演習情境。青嶼縣與所有人物、單位、數字皆為虛構。</p>
+            </div>
+        </section>
+
         <main>
             <div class="container">
-                <!-- Module Header -->
-                <div class="content-section" style="margin-bottom: 30px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-                        <div>
-                            <span class="badge badge-primary">模組 1</span>
-                            <h2 style="margin: 10px 0 5px; font-size: 1.8rem;">認識生成式 AI</h2>
-                            <p style="color: var(--text-muted); margin: 0;">AI 基本概念、能力與限制、資安規範</p>
-                        </div>
-                        <div style="text-align: right;">
-                            <span style="color: var(--text-muted);">預計時間：約 15 分鐘</span>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="module-layout" data-module="module1">
-                    <!-- Sidebar Navigation -->
                     <aside class="module-sidebar">
-                        <nav class="module-nav">
+                        <nav class="module-nav" aria-label="單元導覽">
                             <h4>單元導覽</h4>
                             <ul class="module-nav-list">
-                                <li class="module-nav-item">
-                                    <a href="#" class="module-nav-link active" data-unit="0">
-                                        <span class="nav-step-number">1</span>
-                                        什麼是生成式 AI？
-                                    </a>
-                                </li>
-                                <li class="module-nav-item">
-                                    <a href="#" class="module-nav-link" data-unit="1">
-                                        <span class="nav-step-number">2</span>
-                                        AI 能做什麼？
-                                    </a>
-                                </li>
-                                <li class="module-nav-item">
-                                    <a href="#" class="module-nav-link" data-unit="2">
-                                        <span class="nav-step-number">3</span>
-                                        資安規範與注意事項
-                                    </a>
-                                </li>
-                                <li class="module-nav-item">
-                                    <a href="#" class="module-nav-link" data-unit="3">
-                                        <span class="nav-step-number">4</span>
-                                        單元測驗
-                                    </a>
-                                </li>
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>三年間變了什麼</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>它怎麼產生答案</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>查核新聞稿</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>資料界線</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>章節驗收</a>
+                            </li>
                             </ul>
                         </nav>
                     </aside>
 
-                    <!-- Main Content -->
                     <div class="module-content">
-                        <!-- Unit 1.1: 什麼是生成式 AI -->
-                        <div class="unit-container active" data-unit-index="0">
-                            <div class="content-section">
-                                <h3>單元 1.1：什麼是生成式 AI？</h3>
+                    <!-- 單元 1.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<h3>三年間變了什麼</h3>
+<p>很多人對 AI 的印象停在 2023 年第一次試用。以下是常聽到的說法，和目前的狀況。</p>
+<div class="then-now">
+    <div><s>AI 的知識有截止日，不知道最近的事</s><p>主流工具多半會自己上網搜尋。截止日仍然存在，差別是它會去查。你要確認的是它<strong>這次有沒有查</strong>，以及查到誰。</p></div>
+    <div><s>AI 不會算數</s><p>直接讀數字推估仍會錯，但多數工具能寫程式並執行。請它附上程式碼，就能驗算。</p></div>
+    <div><s>AI 只會處理文字</s><p>現在能讀照片、掃描檔、圖表、錄音與影片，也能產生這些東西。反過來說，照片和聲音也不再能證明是本人。</p></div>
+    <div><s>一次只能處理幾頁</s><p>可以放進數百頁文件。但放得進去不等於讀得仔細，內容越多，漏掉細節的機會越高。</p></div>
+    <div><s>它只會回答，不會動手</s><p>代理人可以讀信、改檔案、填表單、寄信。錯誤的後果從「一段錯的文字」變成「一件做錯的事」。</p></div>
+    <div><s>新模型就不會幻覺了</s><p>比例確實下降，但沒有消失。而且錯得更像真的，更難用感覺察覺。</p></div>
+</div>
 
-                                <div class="video-container">
-                                    <iframe src="https://www.youtube.com/embed/n60SN_wgW88"
-                                            title="模組 1：認識生成式 AI — 介紹影片"
-                                            frameborder="0"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                            allowfullscreen>
-                                    </iframe>
-                                </div>
-                                <div style="margin-top: 8px;">
-                                    <a href="../slides/output/pdf/module1_認識生成式AI.pdf" target="_blank" class="btn btn-secondary btn-sm">📄 下載投影片 PDF</a>
-                                </div>
+<h4>會推理的模型</h4>
+<p>目前主流模型大多具備推理能力：回答前先花時間拆解問題、嘗試、檢查。處理多步驟問題時明顯更準，也更慢。寫一封簡短的信不需要它，排一份有十條限制的班表就很有幫助。</p>
+<p>要留意的是，它顯示的「思考過程」也是生成的內容，不一定是得出答案的真正原因，不能拿來當作決策依據。</p>
 
-                                <h4>生成式 AI 的定義</h4>
-                                <p>生成式 AI（Generative AI）是一種能夠根據使用者的提示（Prompt），「生成」新內容的人工智慧技術。這些內容可以是文字、圖片、程式碼、音樂等各種形式。</p>
-
-                                <div class="scenario-box">
-                                    <h4>簡單比喻</h4>
-                                    <p>想像 AI 是一位超級助理，他讀過非常多書籍和資料。當您提出問題或需求時，他會根據學到的知識，為您「創造」出回應。但要注意，這位助理有時也會出錯或「腦補」一些不存在的內容。</p>
-                                </div>
-
-                                <h4>常見的生成式 AI 工具</h4>
-                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0;">
-                                    <div class="card" style="text-align: center;">
-                                        <h5 style="color: var(--primary-color);">ChatGPT</h5>
-                                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">OpenAI 開發<br>最廣泛使用的聊天 AI</p>
-                                    </div>
-                                    <div class="card" style="text-align: center;">
-                                        <h5 style="color: var(--primary-color);">Claude</h5>
-                                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Anthropic 開發<br>注重安全性與長文處理</p>
-                                    </div>
-                                    <div class="card" style="text-align: center;">
-                                        <h5 style="color: var(--primary-color);">Gemini</h5>
-                                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Google 開發<br>整合 Google 生態系</p>
-                                    </div>
-                                    <div class="card" style="text-align: center;">
-                                        <h5 style="color: var(--primary-color);">Copilot</h5>
-                                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Microsoft 開發<br>整合 Office 應用</p>
-                                    </div>
-                                </div>
-
-                                <h4>AI 如何運作？（簡化說明）</h4>
-                                <ol>
-                                    <li><strong>學習階段</strong>：AI 被「餵食」大量的文字資料（書籍、網頁、文章等），學習語言的模式和知識</li>
-                                    <li><strong>理解提示</strong>：當您輸入問題時，AI 會分析您的意圖</li>
-                                    <li><strong>生成回應</strong>：根據學到的知識，一個字一個字地「預測」最適合的回應</li>
-                                </ol>
-
-                                <div class="alert alert-info">
-                                    <span class="alert-icon">💡</span>
-                                    <div>
-                                        <strong>重要概念</strong>
-                                        <p style="margin: 5px 0 0;">AI 的知識有「截止日期」，它不知道訓練資料之後發生的事情。例如，某些 AI 的知識可能只到 2023 年。</p>
-                                    </div>
-                                </div>
-                            </div>
+<details class="video-fold">
+    <summary>第一版教學影片與投影片（基礎觀念複習）</summary>
+    <p>影片與投影片錄製於第一版課程，適合複習基本觀念。其中的工具功能與限制已有變動，內容不一致時以本頁文字為準。</p>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/n60SN_wgW88" title="模組 1 第一版教學影片" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <a href="../slides/output/pdf/module1_認識生成式AI.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">下載投影片 PDF</a>
+</details>
                         </div>
+                    </div>
 
-                        <!-- Unit 1.2: AI 能做什麼 -->
-                        <div class="unit-container" data-unit-index="1">
-                            <div class="content-section">
-                                <h3>單元 1.2：AI 能做什麼、不能做什麼</h3>
+                    <!-- 單元 1.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>它怎麼產生答案</h3>
+<p>語言模型每次輸出一小段文字，依據是「接下來最可能出現什麼」。它不是先查到事實再寫出來。大部分時候最可能的說法就是對的，所以很好用；沒有資料時，它仍會給出最像答案的東西。</p>
 
-                                <p>了解 AI 的能力與限制，有助於您更有效地運用這個工具。</p>
+<section class="lab" data-lab="tokens" data-case="tokens"></section>
 
-                                <h4>AI 擅長的事情</h4>
-                                <div style="background: rgba(40, 167, 69, 0.1); padding: 20px; border-radius: var(--radius-md); margin: 16px 0;">
-                                    <ul style="margin: 0; padding-left: 20px;">
-                                        <li>文字撰寫與潤飾（文案、Email、摘要）</li>
-                                        <li>資料整理與格式轉換</li>
-                                        <li>翻譯與語言修正</li>
-                                        <li>腦力激盪與創意發想</li>
-                                        <li>程式碼撰寫與除錯</li>
-                                        <li>問答與解釋概念</li>
-                                        <li>文件摘要與重點提取</li>
-                                    </ul>
-                                </div>
+<h4>為什麼它不說「我不知道」？</h4>
+<p>OpenAI 在 2025 年 9 月的研究指出，常見的訓練與評測方式會獎勵猜測：猜對得分，承認不知道得零分。模型因此學會在不確定時也給出答案。<a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">研究說明</a></p>
+<p>這對你有兩個實際的用處：</p>
+<ul>
+    <li>明確告訴它「不知道就寫不知道」，會讓它更願意承認。模組 2 會練習。</li>
+    <li>越冷門、越精確的細節越可疑，例如條號、文號、日期、頁碼、電話。</li>
+</ul>
 
-                                <h4>AI 的限制</h4>
-                                <div style="background: rgba(220, 53, 69, 0.1); padding: 20px; border-radius: var(--radius-md); margin: 16px 0;">
-                                    <ul style="margin: 0; padding-left: 20px;">
-                                        <li><strong>會「幻覺」（Hallucination）</strong>：可能編造看起來合理但其實不存在的資訊</li>
-                                        <li><strong>知識有截止日期</strong>：不知道最新發生的事</li>
-                                        <li><strong>無法存取即時資訊</strong>：除非有特別功能，否則無法上網查資料</li>
-                                        <li><strong>數學運算可能出錯</strong>：複雜計算不是 AI 的強項</li>
-                                        <li><strong>缺乏真正的理解</strong>：是模式匹配，不是真正「懂」</li>
-                                        <li><strong>可能有偏見</strong>：訓練資料的偏見可能反映在輸出中</li>
-                                    </ul>
-                                </div>
-
-                                <h4>疾管署情境：配對練習</h4>
-                                <p>以下是一些工作情境，請判斷 AI 是否適合協助：</p>
-
-                                <div class="comparison-box">
-                                    <div class="comparison-item good">
-                                        <div class="comparison-label">
-                                            <span>✓</span> AI 可協助
-                                        </div>
-                                        <div class="comparison-content">
-                                            • 撰寫疫情週報摘要
-                                            • 整理防疫會議紀錄大綱
-                                            • 翻譯 WHO 疫情報告
-                                            • 草擬衛教宣導文案
-                                            • 彙整防疫指引重點
-                                        </div>
-                                    </div>
-                                    <div class="comparison-item bad">
-                                        <div class="comparison-label">
-                                            <span>✗</span> 不適合使用 AI
-                                        </div>
-                                        <div class="comparison-content">
-                                            • 處理含個資的疫調報告
-                                            • 查詢即時疫情數據
-                                            • 做為唯一的醫學診斷依據
-                                            • 處理機密文件內容
-                                            • 發布未經審核的疫情資訊
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="alert alert-warning" style="margin-top: 20px;">
-                                    <span class="alert-icon">⚠️</span>
-                                    <div>
-                                        <strong>核心原則</strong>
-                                        <p style="margin: 5px 0 0;">AI 是輔助工具，不是決策者。所有 AI 產出的內容都需要專業人員審核確認後才能使用。</p>
-                                    </div>
-                                </div>
-                            </div>
+<h4>這件事發生過</h4>
+<p>2025 年 10 月，德勤澳洲同意退還澳洲政府一份 44 萬澳幣報告的部分款項。這份 237 頁的報告引用了不存在的學術文獻，還有一段捏造的法官發言。發現的人不是委託機關，是一位大學研究者。修正版才說明製作過程使用了生成式 AI。<a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/" target="_blank" rel="noopener">相關報導</a></p>
+<p>這份報告經過專業團隊、內部審查和機關驗收。每一關都覺得前一關查過了。</p>
                         </div>
+                    </div>
 
-                        <!-- Unit 1.3: 資安規範 -->
-                        <div class="unit-container" data-unit-index="2">
-                            <div class="content-section">
-                                <h3>單元 1.3：資安規範與注意事項</h3>
+                    <!-- 單元 1.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>查核：每一句都要有來處</h3>
+<p>下午 5 點 20 分，新聞稿草稿到了你桌上。</p>
 
-                                <div class="alert alert-danger">
-                                    <span class="alert-icon">🔒</span>
-                                    <div>
-                                        <strong>最重要的原則</strong>
-                                        <p style="margin: 5px 0 0;">絕對不要將機密資料、個人資料、敏感資訊輸入任何公開的 AI 工具！</p>
-                                    </div>
-                                </div>
+<section class="lab" data-lab="hunt" data-case="press"></section>
 
-                                <h4>不可輸入 AI 的資料類型</h4>
-                                <table class="resource-table">
-                                    <thead>
-                                        <tr>
-                                            <th>資料類型</th>
-                                            <th>範例</th>
-                                            <th>風險說明</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>個人資料</strong></td>
-                                            <td>姓名、身分證字號、電話、地址</td>
-                                            <td>違反個資法</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>醫療資訊</strong></td>
-                                            <td>病歷、診斷、用藥紀錄</td>
-                                            <td>涉及隱私與機密</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>機密文件</strong></td>
-                                            <td>內部簽呈、未公開政策</td>
-                                            <td>洩漏公務機密</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>敏感資料</strong></td>
-                                            <td>接觸者名單、疫調細節</td>
-                                            <td>影響疫調與隱私</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-
-                                <h4>安全使用 AI 的原則</h4>
-                                <ol>
-                                    <li><strong>去識別化</strong>：如需處理案例，先移除所有可辨識個人的資訊</li>
-                                    <li><strong>使用假資料</strong>：練習時使用虛構的範例資料</li>
-                                    <li><strong>不留存敏感對話</strong>：處理完畢後清除對話紀錄</li>
-                                    <li><strong>遵守機關規定</strong>：依照署內資安政策使用 AI 工具</li>
-                                    <li><strong>審核再發布</strong>：AI 產出內容必須經過審核才能對外使用</li>
-                                </ol>
-
-                                <h4>情境判斷練習</h4>
-                                <p>以下哪些內容可以輸入 AI？請選擇所有正確的選項：</p>
-
-                                <div class="quiz-container multi-select" id="security-quiz" data-quiz-id="security-1" data-correct="b,d,f" data-success-msg="完全正確！您已掌握資安原則。" data-error-msg="有些選項不正確，請參考下方解說。">
-                                    <div class="quiz-question">
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="checkbox" value="a">
-                                                <span>個案的姓名與身分證字號</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="checkbox" value="b">
-                                                <span>已公開的疫情統計數據</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="checkbox" value="c">
-                                                <span>個案的居住地址與聯絡電話</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="checkbox" value="d">
-                                                <span>已公開的防疫指引內容</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="e">
-                                                <input type="checkbox" value="e">
-                                                <span>接觸者追蹤名單</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="f">
-                                                <input type="checkbox" value="f">
-                                                <span>去識別化的症狀描述（如「患者出現發燒、咳嗽症狀」）</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                    <div class="quiz-explanation" style="display: none; margin-top: 16px; padding: 16px; background: var(--bg-color); border-radius: var(--radius-md);">
-                                        <h5 style="color: var(--primary-color); margin-bottom: 12px;">答案解說</h5>
-                                        <p><strong>可以輸入 AI 的內容：</strong></p>
-                                        <ul style="margin: 8px 0 16px 20px;">
-                                            <li><strong>已公開的疫情統計數據</strong> — 公開資訊，無隱私疑慮</li>
-                                            <li><strong>已公開的防疫指引內容</strong> — 公開資訊，可安全使用</li>
-                                            <li><strong>去識別化的症狀描述</strong> — 已移除個人識別資訊</li>
-                                        </ul>
-                                        <p><strong>不可輸入 AI 的內容：</strong></p>
-                                        <ul style="margin: 8px 0 0 20px;">
-                                            <li><strong>個案的姓名與身分證字號</strong> — 個人資料，違反個資法</li>
-                                            <li><strong>個案的居住地址與聯絡電話</strong> — 個人資料，可識別身分</li>
-                                            <li><strong>接觸者追蹤名單</strong> — 敏感個資，涉及隱私</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div class="scenario-box" style="margin-top: 24px;">
-                                    <h4>常見情境 Q&A</h4>
-                                    <p><strong>Q：可以請 AI 幫我整理疫調報告嗎？</strong></p>
-                                    <p>A：可以，但必須先將報告中所有可識別個人的資訊移除（去識別化），包括姓名、身分證號、地址、電話等。</p>
-
-                                    <p><strong>Q：可以將會議錄音逐字稿丟給 AI 整理嗎？</strong></p>
-                                    <p>A：視內容而定。如果會議涉及機密事項或提及特定個人資料，應先進行處理。一般行政會議的內容通常可以。</p>
-
-                                    <p><strong>Q：AI 產出的衛教文案可以直接發布嗎？</strong></p>
-                                    <p>A：不可以。必須經過專業人員審核，確認內容正確無誤後才能發布。</p>
-                                </div>
-                            </div>
+<h4>帶走的方法：先查會傷人的</h4>
+<p>時間不夠時，不要從第一個字讀到最後一個字。依後果排序：</p>
+<ol>
+    <li><strong>指名道姓或歸責的句子。</strong>誰是來源、誰有責任。錯了會有人找上門。</li>
+    <li><strong>要民眾照做的指示。</strong>消毒方式、隔離天數、就醫時機。</li>
+    <li><strong>數字與它的單位。</strong>分子、分母、截止時間，是「有症狀」還是「確診」。</li>
+    <li><strong>依據。</strong>法條、文號、文獻。到原系統看過才算。</li>
+    <li>最後才是語氣與錯字。</li>
+</ol>
                         </div>
+                    </div>
 
-                        <!-- Unit 1.4: 單元測驗 -->
-                        <div class="unit-container" data-unit-index="3">
-                            <div class="content-section">
-                                <h3>單元 1.4：單元測驗</h3>
+                    <!-- 單元 1.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>資料界線：什麼可以給它，什麼不行</h3>
+<p>18 點 05 分。你想請 AI 協助歸納訪談紀錄，手上這份是個案 17 的內容。</p>
 
-                                <p>測試一下您對本模組的理解！</p>
+<section class="lab" data-lab="redact" data-case="redact"></section>
 
-                                <!-- Quiz 1 -->
-                                <div class="quiz-container" data-quiz-id="m1-quiz-1" data-correct="c">
-                                    <div class="quiz-question">
-                                        <h4>1. 關於生成式 AI 的「幻覺」（Hallucination）現象，以下敘述何者正確？</h4>
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="radio" name="m1q1">
-                                                <span>AI 會產生視覺幻覺</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="radio" name="m1q1">
-                                                <span>只有品質差的 AI 才會有這個問題</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="radio" name="m1q1">
-                                                <span>AI 可能編造看起來合理但其實不正確的資訊</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="radio" name="m1q1">
-                                                <span>這是 AI 故意欺騙使用者</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                </div>
+<h4>你需要知道的規定</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>依據</th><th>和你有關的部分</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2" target="_blank" rel="noopener">行政院及所屬機關（構）使用生成式 AI 參考指引</a><br>2023 年</td><td>機密文書應由承辦人親自撰寫，禁止使用生成式 AI。不得提供應保密、涉及個人或未經同意公開的資訊。產出由承辦人作最後判斷，不得以未經確認的內容作為公務決策的唯一依據。使用時應適當揭露。</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">人工智慧基本法</a><br>2026 年 1 月 14 日公布施行</td><td>第 4 條列出七項原則，包含人類自主、隱私保護與資料治理、透明與可解釋、問責。第 19 條要求政府使用 AI 時進行風險評估、規劃因應措施，並訂定使用規範或內控管理機制。</td></tr>
+<tr><td><a href="https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR" target="_blank" rel="noopener">人工智慧風險分類框架</a><br>數位發展部，2026 年 7 月</td><td>將風險分為 3 大類、20 個子類別，建議以盤點情境、識別、評估、因應四步驟管理。衛福部是首批推動的部會之一。</td></tr>
+<tr><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">個人資料保護法</a></td><td>病歷、醫療、基因、性生活、健康檢查與犯罪前科屬特種個資（第 6 條），原則上不得蒐集、處理或利用，例外須符合法定要件。防疫業務接觸到的幾乎都在這個範圍。</td></tr>
+<tr><td><a href="https://moda.gov.tw/digital-affairs/digital-service/ai-resource/18248" target="_blank" rel="noopener">公部門人工智慧應用參考手冊</a><br>2026 年 2 月更新</td><td>機關要導入 AI 專案時的流程指引，適合規劃系統或委外案的同仁參考。</td></tr>
+</tbody></table></div>
 
-                                <!-- Quiz 2 -->
-                                <div class="quiz-container" data-quiz-id="m1-quiz-2" data-correct="d">
-                                    <div class="quiz-question">
-                                        <h4>2. 使用 AI 協助工作時，以下哪項原則最重要？</h4>
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="radio" name="m1q2">
-                                                <span>選擇最貴的 AI 工具</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="radio" name="m1q2">
-                                                <span>完全相信 AI 的回答</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="radio" name="m1q2">
-                                                <span>把所有資料都給 AI 以獲得最佳結果</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="radio" name="m1q2">
-                                                <span>審核 AI 產出的內容後才使用</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                </div>
+<p>以上為重點摘要，實際適用以法規原文與署內規定為準。</p>
 
-                                <!-- Quiz 3 -->
-                                <div class="quiz-container" data-quiz-id="m1-quiz-3" data-correct="b">
-                                    <div class="quiz-question">
-                                        <h4>3. 同仁想用 AI 整理疫調報告，應該怎麼做？</h4>
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="radio" name="m1q3">
-                                                <span>直接將完整報告貼給 AI</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="radio" name="m1q3">
-                                                <span>先移除所有個人資料（去識別化）後再使用</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="radio" name="m1q3">
-                                                <span>疫調報告絕對不能使用 AI</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="radio" name="m1q3">
-                                                <span>請 AI 保密就好</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                </div>
-
-                                <!-- Quiz 4 -->
-                                <div class="quiz-container" data-quiz-id="m1-quiz-4" data-correct="a">
-                                    <div class="quiz-question">
-                                        <h4>4. 以下哪種資料「可以」輸入 AI？</h4>
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="radio" name="m1q4">
-                                                <span>疾管署官網上已公開的疫情週報</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="radio" name="m1q4">
-                                                <span>民眾陳情信件（含姓名電話）</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="radio" name="m1q4">
-                                                <span>尚未公開的政策草案</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="radio" name="m1q4">
-                                                <span>傳染病通報系統的原始資料</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                </div>
-
-                                <!-- Quiz 5 -->
-                                <div class="quiz-container" data-quiz-id="m1-quiz-5" data-correct="c">
-                                    <div class="quiz-question">
-                                        <h4>5. AI 生成的衛教文案，正確的處理方式是？</h4>
-                                        <div class="quiz-options">
-                                            <label class="quiz-option" data-answer="a">
-                                                <input type="radio" name="m1q5">
-                                                <span>直接發布，因為 AI 很聰明</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="b">
-                                                <input type="radio" name="m1q5">
-                                                <span>完全不能使用，必須從頭自己寫</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="c">
-                                                <input type="radio" name="m1q5">
-                                                <span>經專業人員審核確認後才能發布</span>
-                                            </label>
-                                            <label class="quiz-option" data-answer="d">
-                                                <input type="radio" name="m1q5">
-                                                <span>標註「由 AI 生成」就可以直接發布</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary quiz-submit">確認答案</button>
-                                    <div class="quiz-feedback"></div>
-                                </div>
-
-                                <div class="alert alert-success" style="margin-top: 30px;">
-                                    <span class="alert-icon">🎉</span>
-                                    <div>
-                                        <strong>完成模組 1！</strong>
-                                        <p style="margin: 5px 0 0;">您已經了解生成式 AI 的基礎概念與資安規範。接下來，讓我們學習如何撰寫有效的 Prompt！</p>
-                                    </div>
-                                </div>
-                            </div>
+<h4>送出之前的三個問題</h4>
+<ol>
+    <li><strong>這件事需要這個欄位嗎？</strong>不需要就拿掉，不必討論它敏不敏感。</li>
+    <li><strong>當事人的同事看到，認得出來嗎？</strong>認得出來，就還是個資。</li>
+    <li><strong>這個工具可以放這個等級的資料嗎？</strong>不知道答案時，答案是不行。</li>
+</ol>
+<div class="alert alert-danger">
+    <strong>不小心放錯資料時</strong>
+    <p>先通報，再處理。保留時間、工具名稱與內容紀錄，依署內程序通知資安與個資窗口。直接刪掉對話，會讓機關失去評估影響的機會。</p>
+</div>
                         </div>
+                    </div>
 
-                        <!-- Navigation Buttons -->
+                    <!-- 單元 1.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="check1"></section>
+
+<p>第一天結束。明天早上，23 所學校等著收到你的通知。</p>
+                        </div>
+                    </div>
+
                         <div class="nav-buttons">
-                            <button class="btn btn-secondary prev-unit" style="display: none;">
-                                ← 上一單元
-                            </button>
-                            <div></div>
-                            <button class="btn btn-primary next-unit">
-                                下一單元 →
-                            </button>
-                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">
-                                前往模組 2 →
-                            </a>
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module2.html" class="btn btn-success complete-module" style="display: none;">進入模組 2</a>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
 
-        <!-- Footer -->
         <footer>
             <div class="container">
-                <div class="footer-bottom">
-                    <p>衛生福利部疾病管制署 AI 應用基礎班線上自學平台</p>
-                </div>
+                <p>衛生福利部疾病管制署 AI 應用基礎班線上自學平台。課程內容查核日：2026 年 12 月。</p>
             </div>
         </footer>
     </div>
 
     <script src="../js/main.js"></script>
+    <script src="../js/cases/m1.js"></script>
+    <script src="../js/lab.js"></script>
 </body>
 </html>
