@@ -216,7 +216,7 @@ window.CASES = Object.assign(window.CASES || {}, {
                 { t: 'Return 100 records with the status shown as success', why: 'It will take the 100 as everything, and later calculations rest on a false premise.' },
                 { t: 'Return an error above 100 and have the agent narrow the query', why: 'It does not mislead, but there is no way forward. Offer summary statistics, or say how to narrow it.' }] },
             { k: 'build', q: 'Which entry in an agent’s long-term memory most needs removing?', o: [
-                { t: '"Qingyu County hospital codes changed from September; see attached table. Source: IT lead. Expires 12/31."', why: 'It has a source, a scope and an expiry date. This is well written.' },
+                { t: '"Qingyu County hospital codes changed from September; see attached table. Source: IT contact. Expires 12/31."', why: 'It has a source, a scope and an expiry date. This is well written.' },
                 { t: '"Songgang County figures usually run high; no need to mind them much."', ok: true, why: 'No source, no time limit, and it will lead the agent to ignore a real rise.' },
                 { t: '"List counties in the brief in the agency’s official order. Source: Division Chief. Confirm in 90 days."', why: 'Low impact, with its source and confirmation date noted.' }] },
             { k: 'build', q: 'Code written by AI calculates rates by county, and counties with no data show as 0%. What is wrong?', o: [

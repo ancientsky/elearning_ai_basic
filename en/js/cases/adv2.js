@@ -99,8 +99,8 @@ window.CASES = Object.assign(window.CASES || {}, {
 
 window.CARRY = Object.assign(window.CARRY || {}, {
     'adv-w3': [
-        { when: r => r['adv-arch'] && r['adv-arch'].over, tone: 'bad', who: 'IT lead', t: '"With the current setup, it either runs past 90 minutes or costs more than NT$2,000 a day. We will run it as is for these two weeks, but it has to change before launch."' },
-        { when: r => r['adv-arch'] && !r['adv-arch'].over && r['adv-arch'].score === r['adv-arch'].max, tone: 'good', who: 'IT lead', t: '"Your revised setup finishes in 51 minutes at NT$1,240 a day. The vendor asked why you kept several agents in only one place, and I passed your reasons on."' },
+        { when: r => r['adv-arch'] && r['adv-arch'].over, tone: 'bad', who: 'IT contact', t: '"With the current setup, it either runs past 90 minutes or costs more than NT$2,000 a day. We will run it as is for these two weeks, but it has to change before launch."' },
+        { when: r => r['adv-arch'] && !r['adv-arch'].over && r['adv-arch'].score === r['adv-arch'].max, tone: 'good', who: 'IT contact', t: '"Your revised setup finishes in 51 minutes at NT$1,240 a day. The vendor asked why you kept several agents in only one place, and I passed your reasons on."' },
         { when: r => r['adv-autonomy'] && r['adv-autonomy'].score < 5, tone: 'bad', who: 'Security lead', t: '"Some actions in the permission table are still too loose or too tight. I will run with conservative settings until you fix it."' }
     ]
 });

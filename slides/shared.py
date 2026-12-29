@@ -343,13 +343,14 @@ class Deck:
         cw = CW / len(items)
         for i, (n, lab) in enumerate(items):
             red = i == (hot % len(items))
-            num, unit = re.match(r"([\d,.:%/～~+-]*)(.*)", n).groups()   # 單位縮小
+            num, unit = re.match(r"([\d,.:%/～~+–-]*)(.*)", n).groups()   # 單位縮小
             tb = self.text(sl, L + i * cw, TOP + 0.15, cw - 0.3, 1.5, num or n, 80 if len(num) < 6 else 60, RED if red else TEAL, bold=True, line=1.0)
             if num and unit:
                 self.runs(tb.text_frame.paragraphs[0], unit, 32, RED if red else TEAL, bold=True)
             self.text(sl, L + i * cw, TOP + 1.75, cw - 0.4, 1.2, lab, 20)
         h = self.height([takeaway], 24, CW - 0.6) + 0.5
-        self.panel(sl, L, 5.1, CW, h, "", takeaway, size=24)
+        more = max(self.lines([lab], 20, cw - 0.4) for _, lab in items) - 2      # 說明超過兩行時，結論往下讓
+        self.panel(sl, L, min(5.1 + 0.32 * max(0, more), BOTTOM - h), CW, h, "", takeaway, size=24)
         return sl
 
     def chart(self, title: str, cats: list[str], series: list[tuple[str, list[float]]], comment: list[str], notes: str,

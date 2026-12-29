@@ -92,7 +92,7 @@ window.CASES = Object.assign(window.CASES || {}, {
                 { t: 'Switch automatically to the backup data source', fx: 'The backup source holds yesterday’s data. To save a few seconds, the brief used old data.' }] },
             { name: 'Spot check', t: 'In today’s spot check, 3 of 10 items are wrong.', opts: [
                 { t: 'Carry on as now and check for a few more days to rule out chance', fx: 'The briefs for those days rest on classifications that may be wrong.' },
-                { t: 'Notify the IT lead and wait for the vendor’s reply', fx: 'Three days later the vendor wrote that all was normal. They checked whether the system was running, not whether it classified correctly.' },
+                { t: 'Notify the IT contact and wait for the vendor’s reply', fx: 'Three days later the vendor wrote that all was normal. They checked whether the system was running, not whether it classified correctly.' },
                 { t: 'Have people confirm today’s classifications and check recent changes', ok: true, fx: 'Step down one level, let people take over, then find the cause. Someone had updated the judgment rules the day before without rerunning the tests.' }] }
         ],
         after: 'Of the six situations, only one needs someone woken at once, and the system stops itself first. The fewer the alerts, the more likely each one is answered.'
