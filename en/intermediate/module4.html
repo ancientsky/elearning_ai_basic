@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Workflow and automation | Taiwan CDC AI in Practice: Intermediate Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Intermediate Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 2 Intermediate</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="index.html" class="active">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Intermediate Module 4&emsp;Weeks 4 and 5&emsp;May 24 (Mon) to Jun 4 (Fri)</p>
+                <h2>Workflow and automation: putting AI where it belongs</h2>
+                <p>A step that is right 95% of the time leaves you below 80% once five such steps are chained. Over these two weeks you decide who handles each step, and where an error gets stopped.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Design the workflow</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Read the log</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Access and permissions</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/mid4.jpg" src="../../video/output/en/mid4.mp4" aria-label="Briefing video for Intermediate Module 4"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/mid4.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Designing the workflow: who handles each step</h3>
+<section data-lab="carry" data-carry="mid-w4"></section>
+<p>An AI agent that plans its own steps is convenient. For a weekly task with well-understood steps, though, a fixed workflow is more reliable and easier to audit. Use AI only for the steps that require understanding meaning.</p>
+
+<section class="lab" data-lab="pipeline" data-case="mid-pipeline"></section>
+
+<h4>Three roles, each doing what it does well</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Assign to</th><th>Good for</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Code</strong></td><td>Matching, adding up, sorting, checking formats and counts</td><td>It fails outright on unexpected formats, so make the failure visible</td></tr>
+<tr><td><strong>AI</strong></td><td>Reading varied wording, summarizing, classifying, drafting</td><td>The same input may give slightly different results, and it can be confidently wrong</td></tr>
+<tr><td><strong>People</strong></td><td>Sending things outside, decisions that affect rights, situations never seen before</td><td>Given too many items at once, review turns into clicking approve</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Reading the log: tracing a result back to its source</h3>
+<p>In the second week of the live workflow, a notice goes out wrong. The visible error is at the last step. The cause is usually earlier.</p>
+
+<section class="lab" data-lab="logread" data-case="mid-log"></section>
+
+<h4>Five things to record at every step</h4>
+<ul>
+    <li><strong>Incoming report ID:</strong> lets you trace the final table all the way back to the original file</li>
+    <li><strong>Input and output:</strong> including what the AI actually read</li>
+    <li><strong>Confidence or check results:</strong> especially any "check skipped" entry</li>
+    <li><strong>Versions:</strong> which model, instructions and knowledge base were used</li>
+    <li><strong>Who approved it, and how long it took</strong></li>
+</ul>
+<p>The log itself may contain personal data. Set its retention period and access rights together.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Access and permissions: only as much capability as the job needs</h3>
+<p>Many tools can read files, mailboxes and systems through connectors. MCP (Model Context Protocol) is now a common standard that lets different AI tools connect to data in the same way. Connecting is easy, which is all the more reason to settle the scope first.</p>
+<p>In December 2025, OWASP published its top ten risks for agentic applications. The first is an agent's goal being hijacked by outside content, and the second is misuse of tools. The matching principle is <strong>least agency</strong>: grant only the capability needed for this task.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Decide when connecting</th><th>What this pilot does</th></tr></thead>
+<tbody>
+<tr><td>Whose account</td><td>A separate one created for the workflow, which can be disabled on its own</td></tr>
+<tr><td>What it can see</td><td>Only the "county reports" folder, read-only</td></tr>
+<tr><td>What it can do</td><td>Save drafts to the drafts folder only; it cannot send</td></tr>
+<tr><td>How outside content is handled</td><td>Attachments are always treated as data, never as instructions; a person approves every action with consequences</td></tr>
+<tr><td>Where connectors come from</td><td>Only sources approved by the IT unit, reviewed again before any update</td></tr>
+</tbody></table></div>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Break down a workflow</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Design</span><span class="recipe-tag">Division of work</span></div>
+        <div class="recipe-content" id="mid4-flow">I want to turn the task below into a semi-automatic workflow. Help me break it down.
+
+[Task] [e.g. weekly compilation of reports from counties and cities]
+[Current steps] [list in order, including exceptions]
+
+Make a table that shows, for each step:
+1. Whether there is a fixed correct answer
+2. Whether code, AI or a person should handle it, with a one-sentence reason
+3. If this step goes wrong, whether the next step would notice
+4. Whether a mistake can be undone
+
+Then point out:
+- Between which two steps a check is most needed, and what it should check
+- Which steps would cause problems if run twice (for example, sending an email again)
+
+Do not assume AI is required. If a coded rule can do it, say so.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-flow">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Screen for reviewers</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Human review</span><span class="recipe-tag">Less fatigue</span></div>
+        <div class="recipe-content" id="mid4-review">Turn the items below into a review list for a colleague. Each item must be decidable within 30 seconds.
+
+For each item, show only:
+1. What has to be decided, written as a question
+2. The system's recommendation and a one-sentence reason
+3. One sentence from the original that supports the recommendation and one that does not
+4. Any checks that could not be completed (for example, total number of people at the facility is missing)
+
+Order: items with incomplete checks first, then those affecting the most people.
+Leave out items that need no human decision; just state how many there are.
+
+[Items] [paste]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-review">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="mid4-check"></section>
+
+<p>The internal workflow has settled down. On the morning of Jun 7 (Mon), a factory dormitory in Qingyu County reports cases of diarrhea. Its residents come from four countries.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">Go to Module 5</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Intermediate Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid4.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

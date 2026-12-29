@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 4：流程與自動化：把 AI 放在對的位置 | 疾管署 AI 應用中階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用中階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="index.html" class="active">中階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中階班模組 4　第 4 至 5 週　5/24 至 6/4</p>
+                <h2>流程與自動化：把 AI 放在對的位置</h2>
+                <p>一個步驟做對九成五，五個步驟串起來就剩不到八成。這兩週要決定哪一步交給誰，以及錯了會停在哪裡。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid4">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>設計流程</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>讀紀錄</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>連接與權限</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 4.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/mid4.jpg" src="../video/output/mid4.mp4" aria-label="中階班模組 4 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/mid4_流程與自動化.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>設計流程：每一步交給誰</h3>
+<section data-lab="carry" data-carry="mid-w4"></section>
+<p>能自己規劃步驟的 AI 代理很方便，但每週固定要做、步驟已經清楚的工作，把流程寫死比較可靠，也比較容易查。讓 AI 只做需要理解語意的那幾步。</p>
+
+<section class="lab" data-lab="pipeline" data-case="mid-pipeline"></section>
+
+<h4>三種角色，各做擅長的事</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>交給誰</th><th>適合</th><th>要小心</th></tr></thead>
+<tbody>
+<tr><td><strong>程式</strong></td><td>比對、加總、排序、檢查格式與件數</td><td>遇到沒預期的格式會直接失敗，要讓失敗看得見</td></tr>
+<tr><td><strong>AI</strong></td><td>讀懂不同寫法、摘要、分類、擬稿</td><td>同樣的輸入，結果可能略有不同，也會很有把握地出錯</td></tr>
+<tr><td><strong>人</strong></td><td>對外發送、影響權益的決定、從沒見過的狀況</td><td>一次看太多件，就只剩下按核可</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>讀紀錄：從結果追回源頭</h3>
+<p>流程上線的第二週，一封通知出錯了。看得見的錯誤在最後一步，原因通常在前面。</p>
+
+<section class="lab" data-lab="logread" data-case="mid-log"></section>
+
+<h4>每一步都要留下的五樣東西</h4>
+<ul>
+    <li><strong>來件編號：</strong>能從最後的報表，一路追回原始檔案</li>
+    <li><strong>輸入與輸出：</strong>包含 AI 實際讀到的內容</li>
+    <li><strong>信心或檢查結果：</strong>特別是「略過檢查」的紀錄</li>
+    <li><strong>版本：</strong>模型、指示與知識庫各是哪一版</li>
+    <li><strong>誰核可、花了多久</strong></li>
+</ul>
+<p>紀錄本身也可能含有個資。保存期限和查看權限要一起訂。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>連接與權限：能力給到剛好夠用</h3>
+<p>許多工具可以透過連接器讀取檔案、信箱與系統。MCP（Model Context Protocol）是目前常見的共通做法，讓不同的 AI 工具用同一種方式連接資料。連接很容易，所以更要先想清楚範圍。</p>
+<p>OWASP 在 2025 年 12 月公布了代理應用的十大風險，第一項是目標被外來內容挾持，第二項是工具遭到誤用。對應的原則是<strong>最小自主權</strong>：只給完成這件工作所需的能力。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>連接時要決定</th><th>這次試辦的做法</th></tr></thead>
+<tbody>
+<tr><td>用誰的帳號</td><td>為流程另外開立，可以單獨停用</td></tr>
+<tr><td>看得到什麼</td><td>只有「縣市來件」一個資料夾，唯讀</td></tr>
+<tr><td>能做什麼</td><td>只能把草稿存進草稿匣，不能寄出</td></tr>
+<tr><td>外來內容怎麼處理</td><td>附件一律當成資料，不當成指示；會產生後果的動作都由人核可</td></tr>
+<tr><td>連接器從哪裡來</td><td>只用資訊單位核可的來源，更新前重新檢視</td></tr>
+</tbody></table></div>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">流程拆解</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">設計</span><span class="recipe-tag">分工</span></div>
+        <div class="recipe-content" id="mid4-flow">我想把以下工作改成半自動流程，請協助拆解。
+
+【工作】[例如：每週彙整各縣市來件]
+【目前的步驟】[依序列出，含例外狀況]
+
+請做成表格，每一步列出：
+1. 有沒有固定的正確答案
+2. 建議由程式、AI 或人負責，理由一句話
+3. 這一步出錯時，下一步看不看得出來
+4. 錯了能不能收回
+
+接著指出：
+- 哪兩步之間最需要加上檢查，檢查什麼
+- 哪些步驟重複執行會造成問題（例如重複寄信）
+
+不要假設一定要用 AI。能用程式規則解決的，請直接說。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-flow">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">給覆核同仁的畫面</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">人工覆核</span><span class="recipe-tag">減少疲勞</span></div>
+        <div class="recipe-content" id="mid4-review">請把以下項目整理成給同仁覆核用的清單，每件 30 秒內要能做出決定。
+
+每件只呈現：
+1. 要決定的事，寫成一個問題
+2. 系統的建議與一句理由
+3. 原文中支持與不支持這個建議的句子，各一句
+4. 有哪些檢查沒有做成（例如缺機構總人數）
+
+排序：有檢查沒做成的優先，其次是影響人數多的。
+沒有需要人決定的項目，請不要列進來，另外寫出件數即可。
+
+【項目】[貼上]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid4-review">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 4.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="mid4-check"></section>
+
+<p>內部流程穩定下來了。6 月 7 日早上，青嶼縣一間工廠宿舍通報腹瀉，住戶來自四個國家。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module5.html" class="btn btn-success complete-module" style="display: none;">進入模組 5</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/mid4.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+</body>
+</html>

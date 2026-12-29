@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 5：多語與對外服務：看不懂的內容怎麼負責 | 疾管署 AI 應用中階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用中階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="index.html" class="active">中階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中階班模組 5　第 6 週　6/7 至 6/11</p>
+                <h2>多語與對外服務：看不懂的內容怎麼負責</h2>
+                <p>通知要用你看不懂的語言發給民眾，網站也要開始回答問題。你沒有辦法逐字檢查，但仍然要負責。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid5">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>審查譯文</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>三關流程</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>對外問答</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 5.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/mid5.jpg" src="../video/output/mid5.mp4" aria-label="中階班模組 5 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/mid5_多語與對外服務.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>審查譯文：看不懂也要能把關</h3>
+<p>AI 翻譯的流暢度很高，所以錯誤更難察覺。2025 年《JAMA Network Open》的一項研究，比較了兒科急診出院指示的機器翻譯與專業翻譯。西班牙文兩者相近，都有 7% 的段落出現可能影響照護的錯誤。其他語言就差很多：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>譯成的語言</th><th>機器翻譯</th><th>專業翻譯</th></tr></thead>
+<tbody>
+<tr><td>西班牙文</td><td>7%</td><td>7%</td></tr>
+<tr><td>簡體中文</td><td>52%</td><td>20%</td></tr>
+<tr><td>越南文</td><td>41%</td><td>14%</td></tr>
+<tr><td>索馬利文</td><td>92%</td><td>13%</td></tr>
+</tbody></table></div>
+<p>這項研究用的是 2025 年以前的機器翻譯服務，不能直接套用到現在的每一種工具。值得記住的是：在一種語言上表現好，不代表另一種也好。</p>
+
+<section class="lab" data-lab="hunt" data-case="mid-backtrans"></section>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>三關流程：依風險決定要過幾關</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>關卡</th><th>抓得到</th><th>抓不到</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 程式比對</strong></td><td>數字、日期、電話、網址有沒有少</td><td>意思對不對</td></tr>
+<tr><td><strong>2. 回譯檢查</strong></td><td>否定、條件、主詞被改變</td><td>語氣生硬、冒犯、當地人看不懂</td></tr>
+<tr><td><strong>3. 母語審稿</strong></td><td>語氣、用詞、文化差異</td><td>審稿人不熟悉的專業內容，需要附上原文的說明</td></tr>
+</tbody></table></div>
+<h4>內容不同，要過的關也不同</h4>
+<ul>
+    <li><strong>會影響健康行動或權益的：</strong>三關都要。找不到母語審稿人時，先縮短成能確實查核的短句，附上 1922。</li>
+    <li><strong>一般衛教：</strong>前兩關，並抽查第三關。</li>
+    <li><strong>內部參考的外文資料：</strong>第一關，引用時回到原文。</li>
+</ul>
+<h4>原文寫得好，譯文才會好</h4>
+<p>「如無不適始得返校」這樣的句子，AI 可能譯錯，人也可能。翻譯前先把原文改成短句，把否定句改成肯定句，寫出主詞。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">翻譯前先改原文</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">多語</span><span class="recipe-tag">前置處理</span></div>
+        <div class="recipe-content" id="mid5-pre">以下公告即將翻譯成多種語言。請先檢查中文原文，找出容易譯錯的地方，不要翻譯。
+
+逐句檢查：
+1. 雙重否定、條件句、「始得」「方可」這類公文用語
+2. 省略主詞，看不出是誰要做
+3. 「近期」「儘速」「適當」這類不明確的詞
+4. 台灣特有的名稱或制度，外國讀者不會知道的
+
+列成表格：原句、為什麼容易譯錯、建議改寫。
+不要改變任何規定的內容。無法確定原意時，列為問題讓我確認。
+
+【原文】[貼上]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid5-pre">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">獨立回譯與比對</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">多語</span><span class="recipe-tag">查核</span></div>
+        <div class="recipe-content" id="mid5-back">（請在另一個新對話中使用，不要附上原文）
+請把以下內容逐句翻成繁體中文。照字面忠實翻譯，不要修順，也不要更正你認為錯誤的地方。語意不清楚的句子，請在後面標註〔不清楚〕。
+
+【譯文】[貼上]
+
+（取得回譯後，在下一個對話中使用）
+請逐句比對【原文】與【回譯】，只列出會讓讀者做出不同行動的差異，例如否定、條件、時間、對象、權利義務。用詞不同但意思相同的，不要列。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid5-back">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>對外問答：先決定它不回答什麼</h3>
+<p>內部同仁看到奇怪的答案會起疑，民眾通常不會。對外服務的設計要從界線開始。</p>
+
+<section class="lab" data-lab="story" data-case="mid-public"></section>
+
+<h4>上線前要能回答的六個問題</h4>
+<ul class="checklist">
+    <li class="checklist-item" data-item-id="mid5-bot-1"><div class="checklist-checkbox"></div><span class="checklist-text">它回答哪些主題，內容由誰審定、什麼時候審的</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-2"><div class="checklist-checkbox"></div><span class="checklist-text">哪些情況不由 AI 回答，改用固定內容（危險徵兆、個人病情、法律權益）</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-3"><div class="checklist-checkbox"></div><span class="checklist-text">民眾看得出自己在和 AI 對話，也找得到真人</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-4"><div class="checklist-checkbox"></div><span class="checklist-text">各語言版本一起審定、一起更新</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-5"><div class="checklist-checkbox"></div><span class="checklist-text">對話保存什麼、多久、誰能看，頁面上寫清楚</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-6"><div class="checklist-checkbox"></div><span class="checklist-text">誰能在十分鐘內把它關掉</span></li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 5.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="mid5-check"></section>
+
+<p>宿舍事件受到控制，問答服務也穩定了。試辦剩下兩週，副署長的行事曆上已經排好 6 月 25 日的決策會議。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module6.html" class="btn btn-success complete-module" style="display: none;">進入模組 6</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/mid5.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+</body>
+</html>

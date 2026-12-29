@@ -395,7 +395,7 @@
             }).filter(Boolean));
             status.textContent = issues ? T('這份初稿有 {n} 處需要你動手修', { n: issues }) : T('這份初稿可以直接進入審核');
             status.dataset.ok = String(!issues);
-            const all = c.blocks.every(b => on[b.id]);
+            const all = c.blocks.every(b => on[b.id] || b.idle);
             if (all || tried.size >= 4) lab.save(all ? 2 : 1, 2);
         };
         const toggles = c.blocks.map(b => {

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Multilingual and public services | Taiwan CDC AI in Practice: Intermediate Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Intermediate Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 2 Intermediate</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="index.html" class="active">Intermediate</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Intermediate Module 5&emsp;Week 6&emsp;Jun 7 (Mon) to Jun 11 (Fri)</p>
+                <h2>Multilingual and public services: answering for text you cannot read</h2>
+                <p>Notices have to go out to the public in languages you cannot read, and the website is about to start answering questions. You cannot check every word, but you are still responsible.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid5">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Review a translation</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Three gates</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Public Q&amp;A</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 5.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/mid5.jpg" src="../../video/output/en/mid5.mp4" aria-label="Briefing video for Intermediate Module 5"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/mid5.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Reviewing a translation: quality control for a language you cannot read</h3>
+<p>AI translation reads very fluently, which makes errors harder to spot. A 2025 study in <em>JAMA Network Open</em> compared machine and professional translation of pediatric emergency department discharge instructions. For Spanish the two were similar: in each, 7% of passages had errors that could affect care. Other languages were very different:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Target language</th><th>Machine</th><th>Professional</th></tr></thead>
+<tbody>
+<tr><td>Spanish</td><td>7%</td><td>7%</td></tr>
+<tr><td>Simplified Chinese</td><td>52%</td><td>20%</td></tr>
+<tr><td>Vietnamese</td><td>41%</td><td>14%</td></tr>
+<tr><td>Somali</td><td>92%</td><td>13%</td></tr>
+</tbody></table></div>
+<p>The study used machine translation services from before 2025, so its results do not carry over directly to every current tool. The point to remember is that good performance in one language does not mean good performance in another.</p>
+
+<section class="lab" data-lab="hunt" data-case="mid-backtrans"></section>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Three gates: let the risk decide how many to pass</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Gate</th><th>Catches</th><th>Misses</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Automated matching</strong></td><td>Missing numbers, dates, phone numbers or URLs</td><td>Whether the meaning is right</td></tr>
+<tr><td><strong>2. Back-translation</strong></td><td>Changes to negations, conditions or who does what</td><td>Stiff or offensive tone, wording that native readers do not understand</td></tr>
+<tr><td><strong>3. Native-speaker review</strong></td><td>Tone, word choice, cultural differences</td><td>Technical content the reviewer does not know; attach the source text with explanations</td></tr>
+</tbody></table></div>
+<h4>Different content, different gates</h4>
+<ul>
+    <li><strong>Affects health actions or rights:</strong> all three gates. If no native-speaker reviewer can be found, cut it down to short sentences you can reliably verify, and add the 1922 hotline.</li>
+    <li><strong>General health education:</strong> the first two gates, with spot checks at the third.</li>
+    <li><strong>Foreign-language material for internal reference:</strong> the first gate; go back to the original when citing it.</li>
+</ul>
+<h4>A good translation starts with a good source text</h4>
+<p>A sentence such as "Return to school is not permitted unless no discomfort is present" can trip up AI and people alike. Before translating, break the source into short sentences, turn negatives into positives, and say who does what.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Fix the source before translating</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Multilingual</span><span class="recipe-tag">Pre-editing</span></div>
+        <div class="recipe-content" id="mid5-pre">The announcement below is going to be translated into several languages. First check the English source and find places that are likely to be mistranslated. Do not translate it.
+
+Check sentence by sentence for:
+1. Double negatives, conditional sentences, and official phrasing such as "shall not ... unless"
+2. Passive or clipped sentences that do not show who has to act
+3. Vague words such as "recently", "as soon as possible" or "appropriate"
+4. Names or systems specific to Taiwan that foreign readers would not know
+
+Make a table: original sentence, why it is likely to be mistranslated, suggested rewrite.
+Do not change the content of any rule. If you cannot tell what was meant, list it as a question for me to confirm.
+
+[Source] [paste]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid5-pre">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Independent back-translation and comparison</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Multilingual</span><span class="recipe-tag">Verification</span></div>
+        <div class="recipe-content" id="mid5-back">(Use in a separate new conversation. Do not attach the source.)
+Translate the text below into English sentence by sentence. Translate literally and faithfully. Do not smooth the wording or correct anything you think is wrong. Mark any sentence whose meaning is unclear with [unclear].
+
+[Translation] [paste]
+
+(After you have the back-translation, use this in the next conversation.)
+Compare the [Source] and the [Back-translation] sentence by sentence. List only differences that would lead a reader to act differently, such as negation, conditions, timing, who is meant, or rights and obligations. Do not list different wording with the same meaning.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid5-back">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Public Q&amp;A: first decide what it will not answer</h3>
+<p>Colleagues inside the agency get suspicious of an odd answer. Members of the public usually do not. Design of a public service starts with its limits.</p>
+
+<section class="lab" data-lab="story" data-case="mid-public"></section>
+
+<h4>Six questions to answer before launch</h4>
+<ul class="checklist">
+    <li class="checklist-item" data-item-id="mid5-bot-1"><div class="checklist-checkbox"></div><span class="checklist-text">Which topics it answers, and who approved the content and when</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-2"><div class="checklist-checkbox"></div><span class="checklist-text">Which situations get fixed content instead of an AI answer (danger signs, individual medical conditions, legal rights)</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-3"><div class="checklist-checkbox"></div><span class="checklist-text">People can tell they are talking to AI, and can find a human</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-4"><div class="checklist-checkbox"></div><span class="checklist-text">All language versions are approved together and updated together</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-5"><div class="checklist-checkbox"></div><span class="checklist-text">The page states what is kept from conversations, for how long, and who can see it</span></li>
+    <li class="checklist-item" data-item-id="mid5-bot-6"><div class="checklist-checkbox"></div><span class="checklist-text">Who can switch it off within ten minutes</span></li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="mid5-check"></section>
+
+<p>The dormitory outbreak is under control and the Q&amp;A service has settled down. Two weeks of the pilot remain, and a decision meeting on Jun 25 (Fri) is already in the Deputy Director-General's calendar.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module6.html" class="btn btn-success complete-module" style="display: none;">Go to Module 6</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Intermediate Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid5.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

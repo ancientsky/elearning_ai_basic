@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 3：測試與評估：證明它夠好 | 疾管署 AI 應用中階班</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用中階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="index.html" class="active">中階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中階班模組 3　第 3 週　5/17 至 5/21</p>
+                <h2>測試與評估：證明它夠好</h2>
+                <p>試用時看起來都對，因為你給它看的都是整齊的資料。這週要找出它在哪裡會錯，並決定可以接受到什麼程度。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid3">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>測試集</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>門檻</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>評審與重測</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 3.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/mid3.jpg" src="../../video/output/ja/mid3.mp4" aria-label="中階班模組 3 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/mid3.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>測試集：找到它會錯的地方</h3>
+<p>測試集就是一組問題和標準答案。有了它，換模型、改指示、更新文件時，你都能在十分鐘內知道有沒有變差。</p>
+<p>不需要很多。Anthropic 工程團隊 2026 年 1 月的文章建議，從 20 到 50 個取自真實失敗案例的題目開始就很好。重點在於選哪些。</p>
+
+<section class="lab" data-lab="evalset" data-case="mid-evalset"></section>
+
+<h4>題目從哪裡來</h4>
+<ul>
+    <li><strong>人工曾經弄錯的：</strong>人會錯的地方，規則往往本來就不清楚。</li>
+    <li><strong>不照格式來的：</strong>純文字信件、更新件、一封信兩件事。</li>
+    <li><strong>不該回答的：</strong>文件裡沒有的問題，看它會不會承認不知道。</li>
+    <li><strong>試辦中發現的：</strong>每抓到一個新錯誤，就加進測試集。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>門檻：漏掉和多看，代價不一樣</h3>
+<p>測試發現它不會百分之百正確。接下來要決定錯在哪一邊比較能接受。漏掉一起真的群聚，和多花八分鐘看一件沒事的來件，後果差很多。</p>
+
+<section class="lab" data-lab="threshold" data-case="mid-threshold"></section>
+
+<h4>報告時要給主管看的四個數字</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>數字</th><th>回答的問題</th><th>只看它的盲點</th></tr></thead>
+<tbody>
+<tr><td>漏掉幾件</td><td>真的有事時，它抓不抓得到</td><td>全部都標成要看，就不會漏</td></tr>
+<tr><td>多看幾件</td><td>同仁要花多少時間</td><td>全部都不看，就不會多</td></tr>
+<tr><td>正確率</td><td>整體猜對多少</td><td>該追查的很少時，全部猜「沒事」也很高</td></tr>
+<tr><td>樣本有幾件</td><td>這些數字有多可靠</td><td>60 件裡的 12 件，差一件就差 8 個百分點</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>誰來評分，什麼時候重測</h3>
+<p>欄位對不對，程式就能比。摘要寫得好不好，需要有人判斷。題目多的時候，很多團隊會請另一個 AI 當評審。</p>
+<p>AI 評審好用，但有偏好。已發表的研究發現，它會受答案的先後順序與寫法影響，有些還會偏好自己產生的內容。使用前先做三件事：</p>
+<ol>
+    <li><strong>先由人評 20 題，</strong>再看 AI 評審的結果和人是否一致。</li>
+    <li><strong>評分標準拆成是非題。</strong>「有沒有寫出住院人數」比「品質 1 到 10 分」可靠。</li>
+    <li><strong>定期讀它評過的內容。</strong>只看總分，不會知道它評錯了什麼。</li>
+</ol>
+<h4>這四種情況要重跑測試集</h4>
+<ul>
+    <li>模型更新，包含供應商自動更新</li>
+    <li>共用指示修改，即使只改一句</li>
+    <li>知識庫換了文件</li>
+    <li>來件的格式或來源改變</li>
+</ul>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">AI 評審的評分表</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">評估</span><span class="recipe-tag">是非題</span></div>
+        <div class="recipe-content" id="mid3-judge">請依下列標準檢查一份群聚事件摘要。你會看到【原始來件】與【摘要】。
+
+逐項回答「是」或「否」，並引用原始來件中的句子作為依據：
+1. 有症狀人數與原始來件一致
+2. 有住院或重症時，摘要有寫出來
+3. 首例發病日與原始來件一致
+4. 沒有加入原始來件中沒有的內容
+5. 原始來件中不確定的說法，在摘要中仍然保留不確定
+
+規則：
+- 找不到依據時回答「否」，不要推測
+- 不評論文筆與長度
+- 不要給總分
+
+【原始來件】[貼上]
+【摘要】[貼上]</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid3-judge">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">錯誤分類</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">評估</span><span class="recipe-tag">找原因</span></div>
+        <div class="recipe-content" id="mid3-err">附件是測試結果，每列有：題號、輸入、標準答案、系統輸出。
+
+請只看答錯的題目，依「為什麼錯」分組，不要依主題分組。每一組列出：
+1. 錯誤類型，用一句話描述
+2. 題號
+3. 可能的原因：資料沒找到、讀錯、規則沒寫、標準答案本身有問題
+4. 如果只能修一項，修這一項能解決幾題
+
+標準答案看起來有問題時，請直接指出，不要假設它一定正確。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid3-err">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 3.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="mid3-check"></section>
+
+<p>你手上有一份測試報告，寫著它會在哪裡出錯。沒有一項是零。接下來要安排流程，讓這些錯誤被攔下來。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module4.html" class="btn btn-success complete-module" style="display: none;">進入模組 4</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid3.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>

@@ -342,3 +342,5 @@ td:first-child, th:first-child { min-width: 4.4em; }
     .lab-verdict .cal-row { grid-template-columns: minmax(0, 1fr) 3.2em; }
     .lab-verdict .cal-row .cal-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+[data-lab="drift"] .data td:first-child, [data-lab="drift"] .data th:first-child { min-width: 7.5em; }

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 2：脈絡與知識庫：讓系統拿到對的資料 | 疾管署 AI 應用中階班</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用中階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="index.html" class="active">中階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中階班模組 2　第 2 週　5/10 至 5/14</p>
+                <h2>脈絡與知識庫：讓系統拿到對的資料</h2>
+                <p>系統答錯時，多半不是模型不夠聰明，而是它讀到的資料不對。這週整理它的說明書和書架。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>知識庫</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>共用指示</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>查錯順序與模板</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>章節驗收</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../video/output/mid2.jpg" src="../video/output/mid2.mp4" aria-label="中階班模組 2 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../slides/output/pdf/mid2_脈絡與知識庫.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>知識庫：答案來自它找到的那一段</h3>
+<p>把文件放進知識庫後，AI 並不會每次都讀完全部。系統先把文件切成段落，收到問題時找出最相近的幾段，再請 AI 根據這幾段回答。這個做法稱為檢索增強生成（RAG）。</p>
+<p>所以答錯時要先問：它找到的是哪一段？</p>
+
+<section class="lab" data-lab="retrieval" data-case="mid-retrieval"></section>
+
+<h4>放進知識庫之前的檢查表</h4>
+<ul class="checklist">
+    <li class="checklist-item" data-item-id="mid2-kb-1"><div class="checklist-checkbox"></div><span class="checklist-text">只放現行版，舊版另存並標明失效日期</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-2"><div class="checklist-checkbox"></div><span class="checklist-text">每份文件有名稱、版本日期、適用對象</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-3"><div class="checklist-checkbox"></div><span class="checklist-text">表格和但書沒有被切開</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-4"><div class="checklist-checkbox"></div><span class="checklist-text">限閱文件依提問者的權限過濾，並實際用低權限帳號測過</span></li>
+    <li class="checklist-item" data-item-id="mid2-kb-5"><div class="checklist-checkbox"></div><span class="checklist-text">指定一位負責人，文件改版當天更新</span></li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>共用指示：寫給每一次，不是寫給這一次</h3>
+<p>個人使用時，產出不對，你會再補一句。團隊流程沒有這個機會。60 件來件都用同一份指示，寫的時候沒想到的狀況，就由 AI 自己決定。</p>
+
+<section class="lab" data-lab="workbench" data-case="mid-instruct"></section>
+
+<h4>指示、範例、知識，各放在哪裡</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>內容</th><th>放在哪裡</th><th>多久改一次</th></tr></thead>
+<tbody>
+<tr><td>角色、步驟、停下來的條件</td><td>共用指示。多數工具稱為專案指示、自訂助理或技能</td><td>規則改變時</td></tr>
+<tr><td>好的與不好的實例</td><td>共用指示的附件，三到五件就夠，涵蓋不同狀況</td><td>發現新的錯誤類型時</td></tr>
+<tr><td>手冊、公告、表單</td><td>知識庫</td><td>文件改版當天</td></tr>
+<tr><td>這一次的來件</td><td>每次執行時才提供</td><td>每次</td></tr>
+</tbody></table></div>
+<p>「請務必仔細」「不可出錯」這類句子不會帶來新資訊。把字數留給定義和例外。</p>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>答錯了，依這個順序查</h3>
+<ol>
+    <li><strong>文件裡有沒有答案？</strong>沒有，就補文件，或讓它說查無資料。</li>
+    <li><strong>有沒有找到對的段落？</strong>沒有，就調整切段、標示與取回數量。</li>
+    <li><strong>段落對了，讀對了嗎？</strong>沒有，才輪到改指示或換模型。</li>
+</ol>
+<p>多數人會從第三步開始。前兩步通常花的時間更少，也更有效。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">內部手冊問答的共用指示</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">知識庫</span><span class="recipe-tag">可直接改</span></div>
+        <div class="recipe-content" id="mid2-sys">你協助本單位同仁查詢內部作業手冊與公告。
+
+【只依據】知識庫取回的段落。不使用你原本知道的規定，因為外部資料可能是舊版。
+
+【回答方式】
+1. 第一句直接回答
+2. 接著列出適用條件與例外
+3. 最後附上文件名稱、版本日期與條號
+
+【遇到以下情況時】
+- 段落中沒有答案：說明查無資料，列出最接近的文件名稱與負責單位
+- 找到兩個版本：以較新的為準，並說明有舊版存在
+- 問題涉及特定個案或個人資料：請對方洽承辦人，不要引述內容
+- 段落之間互相矛盾：兩段都列出，不要自行判斷哪個正確</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-sys">複製</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">從舊資料找出例外</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">共用指示</span><span class="recipe-tag">前置準備</span></div>
+        <div class="recipe-content" id="mid2-exc">附件是 20 件已去識別化的舊來件，以及人工整理後的正確結果。
+
+我要寫一份固定的整理規則。請先不要寫規則，先比對兩者後列出：
+1. 人工做了哪些原文沒有明說的判斷（例如把兩個數字加總、把更新件合併）
+2. 哪些情況只出現一兩次，但處理方式不同
+3. 同樣的情況，不同件的人工處理是否不一致，列出件號
+
+每一點都附上件號與原文片段。
+我確認後，你再根據這份清單寫規則。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid2-exc">複製</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>章節驗收</h3>
+<section class="lab" data-lab="check" data-case="mid2-check"></section>
+
+<p>知識庫和共用指示都有了第一版。組長問：「所以它現在準不準？」你需要一個比「感覺不錯」更好的回答。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">進入模組 3</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cases/mid2.js"></script>
+    <script src="../js/lab.js"></script>
+    <script src="../js/lab-mid.js"></script>
+</body>
+</html>

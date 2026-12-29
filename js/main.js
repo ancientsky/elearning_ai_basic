@@ -465,9 +465,9 @@ function renderRecord() {
             govern: ['治理與應變', '出事時知道誰做什麼']
         }
     }[pageCourse()];
-    // 中階班的演練代號以 mid- 開頭
+    // 中階班的演練代號以 mid 開頭
     const results = Object.entries(getLabResults())
-        .filter(([id, r]) => r.max > 0 && (id.startsWith('mid-') ? 'mid' : 'basic') === pageCourse()).map(([, r]) => r);
+        .filter(([id, r]) => r.max > 0 && (id.startsWith('mid') ? 'mid' : 'basic') === pageCourse()).map(([, r]) => r);
     Object.entries(skills).forEach(([key, words]) => {
         const [name, desc] = words.map(w => T(w));
         const mine = results.filter(r => r.skill === key);

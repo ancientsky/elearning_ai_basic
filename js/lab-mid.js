@@ -45,7 +45,7 @@
                 el.disabled = true;
                 const x = c.items[i];
                 el.classList.add(['no', 'so', 'ok'][x.fit]);
-                el.append(h('span', { class: 'pf-fx' }, h('b', {}, on.has(i) ? T('八週後：') : T('沒有選：')), x.fx));
+                el.append(h('span', { class: 'pf-fx' }, h('b', {}, on.has(i) ? T('八週後：') : T('如果選它：')), x.fx));
             });
             const panel = verdict({
                 tone: risky ? 'bad' : tone(score / best), score: `${good} / ${best}`,
@@ -165,7 +165,7 @@
         const result = h('div', {});
 
         function draw() {
-            const w = Math.max(300, plot.clientWidth || 640), H = 210, B = 30, L = 8;
+            const w = Math.max(300, plot.clientWidth || 640), H = 160, B = 30, L = 8;
             const x = v => L + v / 100 * (w - L * 2);
             const svg = s('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, role: 'img', 'aria-label': T('{n} 件通報依分數分布，門檻 {c} 分', { n: total, c: cut }) });
             const step = 5, r = Math.min(7, (w - L * 2) / 20 / 2.6);
@@ -293,6 +293,7 @@
             table.replaceChildren(h('table', { class: 'data' },
                 h('thead', {}, h('tr', {}, h('th', {}, T('指標')), seen.map(w => h('th', { class: 'num' }, w.name)), h('th', {}, T('走勢')))),
                 h('tbody', {}, c.metrics.map((m, k) => h('tr', {}, h('td', {}, m.name), seen.map(w => h('td', { class: 'num' }, w.v[k] + (m.unit || ''))), h('td', {}, spark(seen.map(w => w.v[k]), m.max)))))));
+            table.scrollLeft = table.scrollWidth;
             note.replaceChildren(h('b', {}, seen[wk].who), h('p', {}, seen[wk].note));
         };
         const stop = () => {

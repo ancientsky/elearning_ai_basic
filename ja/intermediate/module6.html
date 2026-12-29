@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 6：治理與決策：監測、應變與去留 | 疾管署 AI 應用中階班</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="mid">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI 應用中階班</h1>
+                        <span class="logo-subtitle">疾病管制署 第二年中階班</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎班</a></li>
+                        <li><a href="index.html" class="active">中階班</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt 食譜</a></li>
+                        <li><a href="../resources/links.html">學習資源</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">中階班模組 6　第 7 至 8 週　6/14 至 6/25</p>
+                <h2>治理與決策：監測、應變與去留</h2>
+                <p>系統每天都在跑，也沒有人抱怨。這可能是好消息，也可能是沒有人在看。最後兩週，你要給出一個站得住腳的建議。</p>
+                <p class="drill-note">演習情境。各縣市、單位、人物與數字皆為虛構。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="mid6">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="單元導覽">
+                            <h4>單元導覽</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>監測</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>事故與帳目</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>試辦提案</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>綜合演習</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u5" class="module-nav-link" data-unit="4"><span class="nav-step-number">5</span>結業評量</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- 單元 6.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/mid6.jpg" src="../../video/output/ja/mid6.mp4" aria-label="中階班模組 6 行前簡報影片"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/mid6.pdf" target="_blank" rel="noopener">投影片 PDF</a>
+        <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>監測：安靜不代表正常</h3>
+<p>上線那天通過測試，不代表今天還是一樣。模型會更新，來件會改變，看的人也會習慣。</p>
+
+<section class="lab" data-lab="drift" data-case="mid-drift"></section>
+
+<h4>每週看這四個，就能抓到多數問題</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>指標</th><th>變化可能代表什麼</th><th>搭配什麼一起看</th></tr></thead>
+<tbody>
+<tr><td>人工改動的比例</td><td>下降：變準了，或沒有人細看</td><td>獨立抽查的錯誤數</td></tr>
+<tr><td>每件覆核的時間</td><td>下降：熟練了，或已經疲乏</td><td>一次要看幾件</td></tr>
+<tr><td>低信心轉人工的比例</td><td>上升：來件的類型變了</td><td>來件的來源與格式</td></tr>
+<tr><td>獨立抽查的錯誤</td><td>上升：無論其他數字多好看，都要停下來查</td><td>模型、指示、文件的更新時間</td></tr>
+</tbody></table></div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>事故與帳目：兩張要先準備好的表</h3>
+<h4>出事時的第一個小時</h4>
+<ol>
+    <li><strong>止住。</strong>關掉出問題的功能，不一定要關掉全部。</li>
+    <li><strong>通報。</strong>涉及個資或資安時，依規定通知窗口。要不要告知當事人，由窗口依法判斷，不由承辦人自行決定。</li>
+    <li><strong>保存。</strong>執行紀錄、版本與畫面先留下來，再修正。</li>
+    <li><strong>說明。</strong>告訴受影響的單位發生了什麼、目前怎麼處理、下次什麼時候更新。</li>
+</ol>
+<p>事後檢討寫「流程哪裡讓這件事發生」，不寫「誰不小心」。同仁願意說出差點出錯的事，下一次才攔得住。</p>
+<h4>成本要寫完整</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>試辦前</th><th>試辦後</th><th>由誰負擔</th></tr></thead>
+<tbody>
+<tr><td>整理與覆核</td><td>12 小時／週</td><td>4.5 小時／週</td><td>兩位承辦同仁</td></tr>
+<tr><td>系統維護</td><td>無</td><td>2 小時／週</td><td>資訊單位</td></tr>
+<tr><td>抽查與更新測試集</td><td>無</td><td>1 小時／週</td><td>承辦同仁</td></tr>
+<tr><td><strong>合計</strong></td><td><strong>12 小時／週</strong></td><td><strong>7.5 小時／週</strong></td><td>每週淨省 4.5 小時</td></tr>
+</tbody></table></div>
+<p>《人工智慧基本法》已於 2026 年 1 月 14 日公布施行，要求政府使用 AI 時評估風險，並訂定使用規範或內控機制。試辦留下的基準、測試集、權限表與紀錄，就是這些要求的具體內容。條文請以<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">全國法規資料庫</a>為準。</p>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">事後檢討報告</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">事故</span><span class="recipe-tag">不究責</span></div>
+        <div class="recipe-content" id="mid6-post">請根據以下執行紀錄與當事人說明，寫一份一頁的事後檢討初稿。
+
+【紀錄】[貼上，個資先移除]
+【說明】[貼上]
+
+結構：
+1. 發生什麼事：依時間列出，每一點附上紀錄來源
+2. 影響：哪些人、哪些資料、持續多久。未確認的寫「尚待確認」
+3. 為什麼會發生：流程中哪幾個地方本來可以攔下來，為什麼沒有攔住
+4. 已經做的處理
+5. 接下來要改什麼：每項有負責單位與日期，日期未定的寫「待訂」
+
+寫流程的問題，不寫個人的疏失。紀錄與說明不一致的地方請直接指出，不要選其中一個。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="mid6-post">複製</button></div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>試辦提案：換你自己的題目</h3>
+<p>到目前為止都是別人的情境。挑一件你們單位真正在做的工作，把這幾章的決定寫成一頁。右側會提醒你還沒想清楚的地方。</p>
+
+<section class="lab" data-lab="planner" data-case="mid-plan"></section>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>綜合演習：最後四天</h3>
+<section data-lab="carry" data-carry="mid-before-final"></section>
+<section class="lab" data-lab="story" data-case="mid-final"></section>
+                        </div>
+                    </div>
+
+                    <!-- 單元 6.5 -->
+                    <div class="unit-container" data-unit-index="4">
+                        <div class="content-section">
+<h3>結業評量</h3>
+<p>題目來自六個模組。答錯的題目會說明原因，可以重考。</p>
+
+<section class="lab" data-lab="exam" data-case="mid-exam"></section>
+
+<p>六個模組都完成，而且評量達 80%，就可以領取<a href="../certificate.html?course=mid">中階班結業證書</a>。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">上一單元</button>
+                            <button class="btn btn-primary next-unit">完成，下一單元</button>
+                            <a href="../certificate.html?course=mid" class="btn btn-success complete-module" style="display: none;">查看結業證書</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署 AI 應用中階班線上自學平台。課程內容查核日：2026 年 12 月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/mid6.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+</body>
+</html>
