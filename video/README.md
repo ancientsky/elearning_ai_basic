@@ -14,7 +14,7 @@
 
 需要 [uv](https://docs.astral.sh/uv/)、Node.js 與 Playwright（含 Chromium）、ffmpeg、Noto Sans CJK TC 或微軟正黑體。
 
-代號為 `module0` 至 `module5`（基礎班）、`mid1` 至 `mid6`（中階班），英日文加上語言，例如 `en/module1`、`ja/mid3`。
+代號為 `module0` 至 `module5`（基礎班）、`mid1` 至 `mid6`（中階班）、`adv1` 至 `adv6`（進階班），英日文加上語言，例如 `en/module1`、`ja/mid3`。
 
 英文與日文使用 [Kokoro-82M v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)，另下載 `kokoro-v1.0.onnx` 與 `voices-v1.0.bin` 放進同一資料夾。
 

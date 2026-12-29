@@ -23,6 +23,9 @@
     // 中階班封面用：八週日程，on 為本章所在的週次（1 到 8）
     window.weeks = (...on) => '<div class="days">' + ['5/3', '5/10', '5/17', '5/24', '5/31', '6/7', '6/14', '6/21'].map((d, i) => `<span class="${on.includes(i + 1) ? 'on' : ''}">${d}</span>`).join('') + '</div>';
 
+    // 進階班：六個兩週，on 為模組編號
+    window.terms = (...on) => '<div class="days">' + ['9/6', '9/20', '10/4', '10/18', '11/1', '11/15'].map((d, i) => `<span class="${on.includes(i + 1) ? 'on' : ''}">${d}</span>`).join('') + '</div>';
+
     function build() {
         V = window.VIDEO;
         const stage = document.getElementById('stage');

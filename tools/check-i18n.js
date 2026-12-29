@@ -132,7 +132,7 @@ function ui(lang) {
     src.forEach(p => { for (const m of read(p).matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1]); });
     const main = read('js/main.js');
     for (const m of main.matchAll(/(?:title|start): '([^']+)'/g)) keys.add(m[1]);
-    for (const m of main.matchAll(/^\s+(?:verify|data|brief|govern|scope|build|eval): \['([^']+)', '([^']+)'\]/gm)) { keys.add(m[1]); keys.add(m[2]); }
+    for (const m of main.matchAll(/^\s+(?:verify|data|brief|govern|scope|build|eval|design|assure|run): \['([^']+)', '([^']+)'\]/gm)) { keys.add(m[1]); keys.add(m[2]); }
     for (const m of read('certificate.html').matchAll(/(?:course|file|linkedin): '([^']+)'/g)) keys.add(m[1]);
     keys.forEach(k => {
         if (!(k in U)) return say(f, `缺少「${k}」`);
@@ -143,7 +143,7 @@ function ui(lang) {
     Object.keys(U).filter(k => !keys.has(k)).forEach(k => say(f, `多餘的鍵「${k}」`));
 }
 
-const pages = [...ls('.', /\.html$/), ...ls('modules', /\.html$/), ...ls('intermediate', /\.html$/), ...ls('recipes', /\.html$/), ...ls('resources', /\.html$/)];
+const pages = [...ls('.', /\.html$/), ...ls('modules', /\.html$/), ...ls('intermediate', /\.html$/), ...ls('advanced', /\.html$/), ...ls('recipes', /\.html$/), ...ls('resources', /\.html$/)];
 const data = ls('js/cases', /\.js$/);
 const want = f => !only.length || only.some(o => f.includes(o));
 for (const lang of langs) {

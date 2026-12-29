@@ -113,7 +113,7 @@ python -m http.server 8000
 
 影片的作法見 [video/README.md](video/README.md)。
 
-需要先安裝 [uv](https://docs.astral.sh/uv/)。找得到 LibreOffice 時會一併輸出 PDF。只要幾份時，在後面加代號，例如 `module1 mid2 en/module1 ja/mid3`。
+需要先安裝 [uv](https://docs.astral.sh/uv/)。找得到 LibreOffice 時會一併輸出 PDF。只要幾份時，在後面加代號，例如 `module1 mid2 adv3 en/module1 ja/mid3`。
 
 ```bash
 cd slides && uv run generate_all.py
