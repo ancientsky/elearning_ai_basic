@@ -1,0 +1,263 @@
+1
+00:00:00,500 --> 00:00:02,195
+Signal Desk is going on duty.
+
+2
+00:00:02,195 --> 00:00:05,100
+In these two weeks, something will really go wrong.
+
+3
+00:00:05,100 --> 00:00:09,170
+You deal with it, and make sure it cannot happen the same way again.
+
+4
+00:00:10,770 --> 00:00:12,557
+In testing, the data is tidy.
+
+5
+00:00:12,557 --> 00:00:15,328
+If something fails, you just run it again.
+
+6
+00:00:15,478 --> 00:00:19,689
+In live operation, a data format may change in the middle of the night.
+
+7
+00:00:19,839 --> 00:00:23,887
+At 7:50 in the morning, someone phones to chase you.
+
+8
+00:00:24,037 --> 00:00:27,188
+And an email that has gone out cannot be taken back.
+
+9
+00:00:27,338 --> 00:00:30,767
+So you launch in stages, letting go one step at a time.
+
+10
+00:00:32,367 --> 00:00:34,204
+Signal Desk goes in three steps
+
+11
+00:00:34,204 --> 00:00:37,166
+with more people seeing its output at each one.
+
+12
+00:00:37,316 --> 00:00:38,768
+First, a parallel run.
+
+13
+00:00:38,768 --> 00:00:42,523
+Only you see the output, and the manual brief continues.
+
+14
+00:00:42,673 --> 00:00:44,017
+Then a limited release.
+
+15
+00:00:44,017 --> 00:00:46,783
+People still send anything that goes outside.
+
+16
+00:00:46,933 --> 00:00:50,070
+Full release comes last, and this step needs a review.
+
+17
+00:00:50,220 --> 00:00:52,825
+For every step, write the conditions for moving
+
+18
+00:00:52,825 --> 00:00:55,179
+on and stepping back before you start.
+
+19
+00:00:56,779 --> 00:00:58,332
+Agree on what normal means.
+
+20
+00:00:58,332 --> 00:01:00,584
+Write targets your colleagues care about
+
+21
+00:01:00,584 --> 00:01:02,635
+such as when the brief is ready.
+
+22
+00:01:02,785 --> 00:01:06,049
+Out of twenty working days, at least nineteen are on time.
+
+23
+00:01:06,199 --> 00:01:09,093
+The one day of leeway is for updates and drills.
+
+24
+00:01:09,243 --> 00:01:13,203
+Once it is used up, stop making changes and restore stability.
+
+25
+00:01:14,803 --> 00:01:16,957
+Take a vaccine cold chain example.
+
+26
+00:01:16,957 --> 00:01:19,282
+The system has several functions.
+
+27
+00:01:19,432 --> 00:01:22,035
+If alerts go wrong, turn off sending only.
+
+28
+00:01:22,035 --> 00:01:24,037
+The logs are still compiled.
+
+29
+00:01:24,187 --> 00:01:25,877
+The duty officer turns it off
+
+30
+00:01:25,877 --> 00:01:29,003
+without waiting for the vendor or for office hours.
+
+31
+00:01:30,603 --> 00:01:34,331
+After the system stops, someone still has to get the work done.
+
+32
+00:01:34,481 --> 00:01:37,347
+Decide in advance who takes over, and their deputy.
+
+33
+00:01:37,347 --> 00:01:39,684
+They need to know what to open first.
+
+34
+00:01:39,834 --> 00:01:43,230
+Only by doing it once do you learn how long it takes.
+
+35
+00:01:43,380 --> 00:01:46,797
+Treat a fallback that has never been drilled as no fallback.
+
+36
+00:01:48,397 --> 00:01:52,102
+In an incident, there is no time to leaf through a thick manual.
+
+37
+00:01:52,102 --> 00:01:54,574
+Keep a response card at the duty desk.
+
+38
+00:01:54,724 --> 00:01:56,999
+The card lists the functions of the system.
+
+39
+00:01:57,149 --> 00:02:00,468
+How to stop each one, and what the screen shows afterwards.
+
+40
+00:02:00,618 --> 00:02:03,660
+Whom to contact, by job title and in order.
+
+41
+00:02:03,810 --> 00:02:05,496
+And what not to decide alone.
+
+42
+00:02:05,496 --> 00:02:08,331
+Where information is missing, write "to be added".
+
+43
+00:02:08,331 --> 00:02:09,371
+Do not guess.
+
+44
+00:02:10,971 --> 00:02:14,043
+Early on November 9, a duty officer calls.
+
+45
+00:02:14,193 --> 00:02:18,049
+The system is sending urgent query letters that no one approved.
+
+46
+00:02:18,199 --> 00:02:20,808
+Ten minutes later, another round goes out.
+
+47
+00:02:20,958 --> 00:02:22,393
+Every action takes time.
+
+48
+00:02:22,393 --> 00:02:24,613
+What to do first is your decision.
+
+49
+00:02:26,213 --> 00:02:29,026
+If you send something wrong, send a correction.
+
+50
+00:02:29,026 --> 00:02:32,415
+An apology alone does not tell recipients what to do.
+
+51
+00:02:32,565 --> 00:02:34,700
+State the fact in the first sentence.
+
+52
+00:02:34,850 --> 00:02:37,736
+Then say what they should do and what they should not.
+
+53
+00:02:37,886 --> 00:02:40,134
+Then say when the next update comes.
+
+54
+00:02:40,134 --> 00:02:42,552
+Leave out causes not yet confirmed.
+
+55
+00:02:44,152 --> 00:02:47,595
+The incident review found that the phone did ring that morning.
+
+56
+00:02:47,745 --> 00:02:50,465
+But it had rung 61 times the week before
+
+57
+00:02:50,465 --> 00:02:52,959
+and 58 of those needed no action.
+
+58
+00:02:53,109 --> 00:02:54,744
+An alert worth waking someone
+
+59
+00:02:54,744 --> 00:02:57,458
+for concerns something that needs action now.
+
+60
+00:02:57,608 --> 00:03:00,465
+And the person who gets it can do something about it.
+
+61
+00:03:02,065 --> 00:03:03,373
+Now it is your turn.
+
+62
+00:03:03,373 --> 00:03:06,001
+The incident exercise is against the clock
+
+63
+00:03:06,001 --> 00:03:08,200
+so react as you normally would.
+
+64
+00:03:08,350 --> 00:03:12,184
+Then decide how the system should alert people in six situations.
+
+65
+00:03:12,184 --> 00:03:14,469
+Each choice shows its consequence.
+
+66
+00:03:14,619 --> 00:03:17,528
+Finally, answer three operations questions.

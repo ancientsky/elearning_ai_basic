@@ -84,6 +84,10 @@ def _ja():
 JA_READ = [("青嶼", "せいしょ"), ("松崗", "しょうこう"), ("南湾", "なんわん"), ("県市", "けんし"), ("署内", "しょない"), ("当署", "とうしょ")]      # 地名與易誤讀的詞
 
 
+# 拗音在 misaki 用單一符號（例：りょ＝ᶉo），模型字表沒有，會整個被略過，改寫成兩個符號
+JA_PALATAL = {"ᶄ": "kʲ", "ᶃ": "ɡʲ", "ᶀ": "bʲ", "ᶈ": "pʲ", "ᶆ": "mʲ", "ᶉ": "rj"}
+
+
 def _japanese(text: str) -> str:
     for a, b in JA_READ:
         text = text.replace(a, b)
@@ -92,7 +96,10 @@ def _japanese(text: str) -> str:
     t = re.sub(r"(\d{1,2}):00", r"\1時", t)
     t = re.sub(r"(\d{1,2}):0?(\d{1,2})", r"\1時\2分", t)
     r = _ja()(t)[0]
-    return r[: len(r) // 2].replace("g", "ɡ").replace("ᶄ", "kʲ")      # 後半是音高標記，模型不使用
+    r = r[: len(r) // 2].replace("g", "ɡ")      # 後半是音高標記，模型不使用
+    for a, b in JA_PALATAL.items():
+        r = r.replace(a, b)
+    return r
 
 
 def phonemes(text: str, lang: str = "zh") -> str:
@@ -130,6 +137,8 @@ def synth(text: str, who: str = "旁白", lang: str = "zh") -> tuple[Path, float
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.sha1(f"{ph}|{voice}|{speed}|2".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
+        if lang != "en" and (miss := set(ph) - set(_model("zh" if lang == "zh" else "en").tokenizer.vocab)):
+            raise ValueError(f"音素 {miss} 不在模型字表，合成時會被略過：{text}")
         a, sr = (_model("en").create(ph, voice=voice, speed=speed, lang="en-us") if lang == "en"
                  else _model("zh" if lang == "zh" else "en").create(ph, voice=voice, speed=speed, is_phonemes=True))
         loud = np.where(np.abs(a) > 0.01)[0]                       # 去頭尾靜音

@@ -1,0 +1,283 @@
+1
+00:00:00,500 --> 00:00:02,730
+In twelve weeks, the review board decides
+
+2
+00:00:02,730 --> 00:00:05,398
+whether Signal Desk may run around the clock.
+
+3
+00:00:05,548 --> 00:00:06,998
+You are the system owner.
+
+4
+00:00:06,998 --> 00:00:10,678
+Your first task is to settle the architecture and permissions.
+
+5
+00:00:12,278 --> 00:00:15,399
+Signal Desk sorts messages from four sources.
+
+6
+00:00:15,549 --> 00:00:17,410
+About 180 arrive each day.
+
+7
+00:00:17,410 --> 00:00:21,307
+Two duty officers now spend six person-hours on them.
+
+8
+00:00:21,457 --> 00:00:24,009
+Last flu season had nine important signals.
+
+9
+00:00:24,009 --> 00:00:26,506
+Two were learned later than the media.
+
+10
+00:00:26,656 --> 00:00:30,876
+Launch has four conditions: time, missed signals, approval and cost.
+
+11
+00:00:30,876 --> 00:00:32,485
+All four must be met.
+
+12
+00:00:34,085 --> 00:00:37,285
+The vendor proposes giving all the work to several agents.
+
+13
+00:00:37,285 --> 00:00:39,003
+There are simpler options.
+
+14
+00:00:39,153 --> 00:00:42,708
+Use code where the rules are fixed and there is one right answer.
+
+15
+00:00:42,858 --> 00:00:45,300
+Where meaning must be understood and the
+
+16
+00:00:45,300 --> 00:00:48,148
+material is in hand, one AI call is enough.
+
+17
+00:00:48,298 --> 00:00:50,321
+Use an agent only when it must decide
+
+18
+00:00:50,321 --> 00:00:52,627
+the next step while looking things up.
+
+19
+00:00:52,777 --> 00:00:54,831
+Divide the work only if the parts are
+
+20
+00:00:54,831 --> 00:00:57,116
+independent and there is a lot of it.
+
+21
+00:00:58,716 --> 00:01:00,974
+Take a wastewater sampling schedule.
+
+22
+00:01:00,974 --> 00:01:04,118
+Fixed days, shifted after holidays, go to code.
+
+23
+00:01:04,268 --> 00:01:06,884
+Plants write to reschedule in different ways.
+
+24
+00:01:06,884 --> 00:01:08,835
+Let AI read each letter once.
+
+25
+00:01:08,985 --> 00:01:10,858
+A plant keeps missing samples.
+
+26
+00:01:10,858 --> 00:01:13,020
+Tracing why calls for an agent.
+
+27
+00:01:13,170 --> 00:01:16,731
+Within one job, different steps can use different approaches.
+
+28
+00:01:18,331 --> 00:01:24,131
+A December 2025 study compared 180 agent configurations.
+
+29
+00:01:24,281 --> 00:01:27,609
+Where work could be done in parallel, several agents helped.
+
+30
+00:01:27,759 --> 00:01:30,455
+On work needing sequential reasoning
+
+31
+00:01:30,455 --> 00:01:34,592
+multi-agent designs performed 39 to 70 percent worse.
+
+32
+00:01:34,742 --> 00:01:39,127
+Independent agents with no coordinator amplified errors the most.
+
+33
+00:01:40,727 --> 00:01:44,638
+Asking whether to automate the whole system gets no clear answer.
+
+34
+00:01:44,788 --> 00:01:47,797
+Break it into actions, with four levels: suggest
+
+35
+00:01:47,797 --> 00:01:51,036
+prepare, act then notify, and act automatically.
+
+36
+00:01:51,186 --> 00:01:52,993
+Set the level by two questions.
+
+37
+00:01:52,993 --> 00:01:56,022
+Can a mistake be undone, and whom does it affect?
+
+38
+00:01:57,622 --> 00:01:58,919
+Take a meal service.
+
+39
+00:01:58,919 --> 00:02:01,755
+On changing caterers, it may only suggest.
+
+40
+00:02:01,905 --> 00:02:05,952
+It writes the meal change notice to the hotel, and a person sends it.
+
+41
+00:02:06,102 --> 00:02:08,365
+It merges duplicate meal orders first
+
+42
+00:02:08,365 --> 00:02:10,742
+and tells the case officer at once.
+
+43
+00:02:10,892 --> 00:02:13,123
+It re-sorts the internal delivery list
+
+44
+00:02:13,123 --> 00:02:15,528
+by floor on its own, and keeps a log.
+
+45
+00:02:15,678 --> 00:02:19,723
+So one system can hold different permissions for different actions.
+
+46
+00:02:21,323 --> 00:02:22,814
+Permissions also combine.
+
+47
+00:02:22,814 --> 00:02:26,593
+One agent should have at most two of these three capabilities.
+
+48
+00:02:26,743 --> 00:02:29,850
+Reading untrusted content, seeing internal data
+
+49
+00:02:29,850 --> 00:02:32,550
+and sending outside or changing data.
+
+50
+00:02:32,700 --> 00:02:34,497
+With all three, a passage hidden
+
+51
+00:02:34,497 --> 00:02:37,055
+in a web page could make it send data out.
+
+52
+00:02:37,205 --> 00:02:40,143
+If all three are needed, a person must approve.
+
+53
+00:02:41,743 --> 00:02:43,895
+Relaxing a permission needs grounds.
+
+54
+00:02:43,895 --> 00:02:47,983
+Check how often people changed something before sending, and what.
+
+55
+00:02:48,133 --> 00:02:49,597
+Relax one action at a time
+
+56
+00:02:49,597 --> 00:02:52,345
+so you know the cause if something goes wrong.
+
+57
+00:02:52,495 --> 00:02:55,304
+Before relaxing, write down when to step back.
+
+58
+00:02:56,904 --> 00:03:00,799
+With a vendor proposal, skip the debate about how advanced it is.
+
+59
+00:03:00,799 --> 00:03:02,592
+Ask about each component.
+
+60
+00:03:02,742 --> 00:03:03,963
+Are the rules fixed?
+
+61
+00:03:03,963 --> 00:03:05,637
+If so, why not use code?
+
+62
+00:03:05,787 --> 00:03:08,582
+Must it decide the next step while looking things up?
+
+63
+00:03:08,732 --> 00:03:12,690
+If several agents share the work, are those parts really independent?
+
+64
+00:03:12,840 --> 00:03:15,390
+Does any component have all three capabilities?
+
+65
+00:03:15,390 --> 00:03:18,169
+Take whatever is not stated back to the vendor.
+
+66
+00:03:19,769 --> 00:03:21,052
+Now it is your turn.
+
+67
+00:03:21,052 --> 00:03:25,151
+Choose an approach for six tasks, and trial run one day of data.
+
+68
+00:03:25,301 --> 00:03:28,244
+Then set a level of autonomy for six actions.
+
+69
+00:03:28,394 --> 00:03:31,442
+Finally, answer three questions on architecture.
+
+70
+00:03:31,592 --> 00:03:34,152
+The brief has a 90-minute limit
+
+71
+00:03:34,152 --> 00:03:38,346
+and daily cost must stay within 2,000 NT dollars.

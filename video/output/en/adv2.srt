@@ -1,0 +1,255 @@
+1
+00:00:00,500 --> 00:00:03,079
+Architecture and permissions are settled.
+
+2
+00:00:03,079 --> 00:00:06,189
+Next, what the agent has in hand each morning.
+
+3
+00:00:06,339 --> 00:00:10,387
+When its judgment is wrong, the cause often lies in what it was given.
+
+4
+00:00:11,987 --> 00:00:14,180
+These two weeks cover three things.
+
+5
+00:00:14,180 --> 00:00:17,496
+First is context, the content it is given to read.
+
+6
+00:00:17,646 --> 00:00:18,719
+Second are tools.
+
+7
+00:00:18,719 --> 00:00:21,846
+It uses them to look up data and get things done.
+
+8
+00:00:21,996 --> 00:00:25,085
+Third is memory, the notes kept from earlier days.
+
+9
+00:00:25,235 --> 00:00:28,722
+If any one of them is faulty, the judgment goes wrong with it.
+
+10
+00:00:30,322 --> 00:00:33,419
+Context is everything the model can read this time.
+
+11
+00:00:33,569 --> 00:00:38,326
+At Signal Desk, the coordinator agent can handle 100 units at once.
+
+12
+00:00:38,476 --> 00:00:42,750
+But loading all six kinds of material takes 222 units.
+
+13
+00:00:42,900 --> 00:00:46,788
+Even if it fit, more content makes the key point easier to miss.
+
+14
+00:00:48,388 --> 00:00:49,535
+Treat it as a desk.
+
+15
+00:00:49,535 --> 00:00:51,850
+Put on it only what is needed today.
+
+16
+00:00:52,000 --> 00:00:55,430
+Keep the rest in a labeled cabinet, and fetch it when needed.
+
+17
+00:00:55,580 --> 00:00:59,855
+Criteria, records and past briefs must all show how old they are.
+
+18
+00:01:01,455 --> 00:01:03,510
+Take a weekly cold chain summary.
+
+19
+00:01:03,510 --> 00:01:06,681
+Include only this week's temperature excursions.
+
+20
+00:01:06,831 --> 00:01:10,133
+Include only the relevant rules, with their version date.
+
+21
+00:01:10,283 --> 00:01:12,470
+From past reports, include only the
+
+22
+00:01:12,470 --> 00:01:15,005
+last action on the same refrigerator.
+
+23
+00:01:15,155 --> 00:01:19,168
+Keep lists and IDs for everything else, so it can be found when needed.
+
+24
+00:01:20,768 --> 00:01:21,474
+Now tools.
+
+25
+00:01:21,474 --> 00:01:24,619
+A person who sees an odd result stops to think.
+
+26
+00:01:24,769 --> 00:01:26,505
+An agent usually carries on.
+
+27
+00:01:26,505 --> 00:01:28,995
+It knows only what the tool tells it.
+
+28
+00:01:29,145 --> 00:01:31,436
+So a tool's name, description and output
+
+29
+00:01:31,436 --> 00:01:33,848
+must all speak clearly for themselves.
+
+30
+00:01:35,448 --> 00:01:37,611
+This tool changes a sampling date.
+
+31
+00:01:37,611 --> 00:01:40,186
+Its original description is one line.
+
+32
+00:01:40,336 --> 00:01:43,165
+In the rewrite, the name shows that it changes data
+
+33
+00:01:43,165 --> 00:01:44,777
+and the scope is stated.
+
+34
+00:01:44,927 --> 00:01:47,672
+Say how it differs from the similar query tool.
+
+35
+00:01:47,822 --> 00:01:50,565
+Agree the date format and the output as well.
+
+36
+00:01:50,715 --> 00:01:51,748
+The test is simple.
+
+37
+00:01:51,748 --> 00:01:54,600
+Would a colleague on their first day understand it?
+
+38
+00:01:56,200 --> 00:02:00,196
+When connecting tools, split looking up and changing into two tools.
+
+39
+00:02:00,346 --> 00:02:04,770
+Authorize separately anything that edits data, sends mail or deletes.
+
+40
+00:02:04,920 --> 00:02:08,442
+MCP, a common connection specification
+
+41
+00:02:08,442 --> 00:02:11,841
+had a major revision in July 2026.
+
+42
+00:02:11,991 --> 00:02:14,554
+Older connectors may not be compatible.
+
+43
+00:02:14,554 --> 00:02:17,536
+Ask the IT contact to confirm the version.
+
+44
+00:02:19,136 --> 00:02:23,347
+Memory saves the agent relearning every day, but mistakes stay too.
+
+45
+00:02:23,497 --> 00:02:26,041
+Each note should record who said it, and when.
+
+46
+00:02:26,191 --> 00:02:29,139
+Give an expiry date, and reconfirm after it.
+
+47
+00:02:29,289 --> 00:02:31,729
+Make the scope as specific as possible.
+
+48
+00:02:31,879 --> 00:02:34,692
+And a person must approve it before it takes effect.
+
+49
+00:02:34,842 --> 00:02:37,889
+Written this way, you will later know when to remove it.
+
+50
+00:02:39,489 --> 00:02:41,995
+Once notes are written, audit them regularly.
+
+51
+00:02:41,995 --> 00:02:44,196
+First check that each has a source.
+
+52
+00:02:44,346 --> 00:02:46,133
+Then check the expiry date.
+
+53
+00:02:46,133 --> 00:02:48,583
+Expired notes must be reconfirmed.
+
+54
+00:02:48,733 --> 00:02:50,377
+Where two conflict, show both.
+
+55
+00:02:50,377 --> 00:02:52,198
+Do not let the system choose.
+
+56
+00:02:52,348 --> 00:02:54,566
+Any note that makes it disregard a kind
+
+57
+00:02:54,566 --> 00:02:57,068
+of message needs a person to confirm it.
+
+58
+00:02:58,668 --> 00:03:00,124
+Now it is your turn.
+
+59
+00:03:00,124 --> 00:03:04,945
+Fit six kinds of material into 100 units, then replay six mornings.
+
+60
+00:03:05,095 --> 00:03:08,278
+Then investigate a case where a tool reported success
+
+61
+00:03:08,278 --> 00:03:10,066
+but the result was wrong.
+
+62
+00:03:10,216 --> 00:03:13,486
+Finally, answer three questions on tools and memory.
+
+63
+00:03:13,636 --> 00:03:15,661
+On the context bench, change a setting
+
+64
+00:03:15,661 --> 00:03:18,018
+and replay to see which mornings change.

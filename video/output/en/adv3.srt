@@ -1,0 +1,195 @@
+1
+00:00:00,500 --> 00:00:04,295
+AI has started writing the analysis code for Signal Desk.
+
+2
+00:00:04,445 --> 00:00:07,293
+It writes fast, and most of what it writes runs.
+
+3
+00:00:07,443 --> 00:00:11,112
+The problem is that it does not know the exceptions in your data.
+
+4
+00:00:12,712 --> 00:00:16,748
+For example, you want the latest sample in a wastewater sampling record.
+
+5
+00:00:16,898 --> 00:00:21,433
+If dates are sorted as text, September 10 comes before September 3.
+
+6
+00:00:21,583 --> 00:00:24,937
+The program takes the last row and gets September 8.
+
+7
+00:00:24,937 --> 00:00:27,150
+No error message ever appears.
+
+8
+00:00:28,749 --> 00:00:30,665
+You can review without writing code
+
+9
+00:00:30,665 --> 00:00:33,384
+because you know this data better than the AI.
+
+10
+00:00:33,534 --> 00:00:35,192
+Which fields are often blank
+
+11
+00:00:35,192 --> 00:00:38,471
+which hospital was renamed, what day the week starts.
+
+12
+00:00:38,621 --> 00:00:42,697
+Take these one by one to the program and ask: where is this handled?
+
+13
+00:00:44,297 --> 00:00:46,574
+Five tests need no look at the code.
+
+14
+00:00:46,574 --> 00:00:49,804
+First, count records before and after each step.
+
+15
+00:00:49,954 --> 00:00:51,627
+Second, prepare a few records
+
+16
+00:00:51,627 --> 00:00:54,236
+work out the answer, then run the program.
+
+17
+00:00:54,386 --> 00:00:56,362
+Third, add a blank, a duplicate
+
+18
+00:00:56,362 --> 00:00:59,411
+a negation and a date across a week boundary.
+
+19
+00:00:59,561 --> 00:01:01,118
+Fourth, remove one county.
+
+20
+00:01:01,118 --> 00:01:03,407
+Does it show not received, or zero?
+
+21
+00:01:03,557 --> 00:01:06,383
+Fifth, recalculate figures published last year.
+
+22
+00:01:07,983 --> 00:01:10,172
+Take vaccine cold chain records.
+
+23
+00:01:10,172 --> 00:01:14,726
+Make six, with one resent upload and one excursion past midnight.
+
+24
+00:01:14,876 --> 00:01:18,612
+First work out the excursion hours by hand and write them down.
+
+25
+00:01:18,762 --> 00:01:21,553
+Then run the program and compare the two numbers.
+
+26
+00:01:21,703 --> 00:01:25,349
+Keep this small data set, and rerun it after every change.
+
+27
+00:01:26,949 --> 00:01:30,459
+Correct code is not enough; you must also read the numbers.
+
+28
+00:01:30,459 --> 00:01:33,159
+These are tests received by Friday night.
+
+29
+00:01:33,309 --> 00:01:35,653
+The last two days look like a clear drop.
+
+30
+00:01:35,803 --> 00:01:38,803
+But not everything that happens today arrives today.
+
+31
+00:01:38,953 --> 00:01:41,415
+Fill in the missing part using past records
+
+32
+00:01:41,415 --> 00:01:43,392
+and the week is actually flat.
+
+33
+00:01:43,542 --> 00:01:45,474
+This method is called nowcasting.
+
+34
+00:01:47,074 --> 00:01:48,161
+Back-test first.
+
+35
+00:01:48,161 --> 00:01:52,775
+On past data, do actual figures fall in the range as often as claimed?
+
+36
+00:01:52,925 --> 00:01:57,492
+A new reporting method or a long holiday can break past delay patterns.
+
+37
+00:01:57,642 --> 00:01:59,860
+On the chart, received and estimated
+
+38
+00:01:59,860 --> 00:02:02,484
+figures must be told apart at a glance.
+
+39
+00:02:04,084 --> 00:02:07,873
+An analysis run every week may change hands in three months.
+
+40
+00:02:08,023 --> 00:02:09,973
+Keep the definitions, exclusions
+
+41
+00:02:09,973 --> 00:02:12,614
+code versions and hand-worked test data.
+
+42
+00:02:12,764 --> 00:02:16,093
+Also record when the data were pulled, and who reviewed it.
+
+43
+00:02:16,243 --> 00:02:19,547
+Before starting, have the AI list the specification.
+
+44
+00:02:19,547 --> 00:02:21,914
+It writes code after you confirm.
+
+45
+00:02:23,514 --> 00:02:24,830
+Now it is your turn.
+
+46
+00:02:24,830 --> 00:02:29,089
+First review twelve lines of code, each with a plain explanation.
+
+47
+00:02:29,239 --> 00:02:33,151
+Then judge whether visits in Nanwan County are really falling.
+
+48
+00:02:33,301 --> 00:02:35,915
+Last, answer three analysis questions.
+
+49
+00:02:36,065 --> 00:02:39,478
+Before you start, decide what you will check the answer against.

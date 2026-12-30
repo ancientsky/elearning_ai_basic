@@ -1,0 +1,247 @@
+1
+00:00:00,500 --> 00:00:01,713
+The last two weeks.
+
+2
+00:00:01,713 --> 00:00:04,674
+You have dealt with one system, and now face ten.
+
+3
+00:00:04,674 --> 00:00:08,448
+Review staff are limited, and a contract is up for renewal.
+
+4
+00:00:10,048 --> 00:00:14,079
+In the first inventory, the divisions reported ten tools in use.
+
+5
+00:00:14,229 --> 00:00:17,195
+The IT unit had not known about three of them.
+
+6
+00:00:17,345 --> 00:00:21,040
+Thank the colleagues who wrote them down, or no one will next time.
+
+7
+00:00:22,640 --> 00:00:26,530
+After the inventory, decide how deeply to review each system.
+
+8
+00:00:26,680 --> 00:00:28,670
+Registering takes one person-day
+
+9
+00:00:28,670 --> 00:00:31,595
+a light review three, and a full review ten.
+
+10
+00:00:31,745 --> 00:00:35,253
+A full review of all ten would take 100 person-days.
+
+11
+00:00:35,253 --> 00:00:36,710
+You have only 50.
+
+12
+00:00:36,860 --> 00:00:40,017
+Yet merely registering them all amounts to not looking.
+
+13
+00:00:41,617 --> 00:00:43,945
+Before setting the depth, ask a few things.
+
+14
+00:00:43,945 --> 00:00:45,257
+First, who uses it?
+
+15
+00:00:45,407 --> 00:00:46,686
+Then, who is affected?
+
+16
+00:00:46,686 --> 00:00:48,948
+Often these are not the same people.
+
+17
+00:00:49,098 --> 00:00:52,011
+Does it affect anyone's rights, health or subsidies?
+
+18
+00:00:52,161 --> 00:00:55,325
+When it is wrong, can that person find out and object?
+
+19
+00:00:56,925 --> 00:00:57,926
+Three examples.
+
+20
+00:00:57,926 --> 00:01:00,832
+With a draft roster, the officer can see errors
+
+21
+00:01:00,832 --> 00:01:02,658
+so registering is enough.
+
+22
+00:01:02,808 --> 00:01:07,124
+Sorting reports decides who is handled first, so check how it is used.
+
+23
+00:01:07,274 --> 00:01:11,719
+Suggesting isolation days directly affects a person's movement and work.
+
+24
+00:01:11,719 --> 00:01:13,444
+It needs a full review.
+
+25
+00:01:13,594 --> 00:01:16,716
+Judge the depth by where it is used and whom it affects
+
+26
+00:01:16,716 --> 00:01:18,529
+however new the technology.
+
+27
+00:01:20,129 --> 00:01:25,640
+The Artificial Intelligence Basic Act took effect in January 2026.
+
+28
+00:01:25,790 --> 00:01:28,913
+Government bodies using AI are to assess risks
+
+29
+00:01:28,913 --> 00:01:32,004
+and set rules of use or internal controls.
+
+30
+00:01:32,154 --> 00:01:35,881
+The risk classification framework gives no ready labels.
+
+31
+00:01:35,881 --> 00:01:38,420
+Each agency judges by its own use.
+
+32
+00:01:38,570 --> 00:01:41,372
+The labor guidelines say decisions like hiring
+
+33
+00:01:41,372 --> 00:01:44,755
+and appraisal should ultimately be made by a person.
+
+34
+00:01:46,355 --> 00:01:48,822
+A contract covers things no one reads about
+
+35
+00:01:48,822 --> 00:01:50,804
+until the day they are needed.
+
+36
+00:01:50,954 --> 00:01:53,404
+When you see "may" and "as appropriate", stop.
+
+37
+00:01:53,554 --> 00:01:55,758
+"Where necessary": who decides that?
+
+38
+00:01:55,908 --> 00:01:58,489
+"To be agreed" means it has not been settled.
+
+39
+00:01:58,639 --> 00:02:02,505
+Write it so anyone can tell who acts, when, and how to verify it.
+
+40
+00:02:04,105 --> 00:02:07,401
+Write a one-page system card for each system you keep.
+
+41
+00:02:07,401 --> 00:02:10,869
+Managers and duty officers should both understand it.
+
+42
+00:02:11,019 --> 00:02:14,374
+First, what it does and who is affected when it is wrong.
+
+43
+00:02:14,524 --> 00:02:17,190
+Next, how far it can go and how to stop it.
+
+44
+00:02:17,340 --> 00:02:20,977
+Last, who looks after it, and who deputizes during leave.
+
+45
+00:02:22,577 --> 00:02:25,641
+Over the past ten weeks, you built authority tables
+
+46
+00:02:25,641 --> 00:02:28,356
+a memory list and test data for the code.
+
+47
+00:02:28,506 --> 00:02:31,053
+Also test questions and a response card
+
+48
+00:02:31,053 --> 00:02:33,767
+and now an inventory and system cards.
+
+49
+00:02:33,917 --> 00:02:37,741
+Models and vendors will change, but these documents carry over.
+
+50
+00:02:37,741 --> 00:02:40,910
+When asked why it can go live, answer with them.
+
+51
+00:02:42,510 --> 00:02:44,290
+Five days remain before go-live
+
+52
+00:02:44,290 --> 00:02:46,950
+and each day brings something to your door.
+
+53
+00:02:47,100 --> 00:02:48,843
+Each decision affects safety
+
+54
+00:02:48,843 --> 00:02:51,693
+trust and the capacity to sustain the work.
+
+55
+00:02:51,843 --> 00:02:55,023
+On Friday, you advise the Deputy Director-General.
+
+56
+00:02:55,023 --> 00:02:58,265
+Can Signal Desk run around the clock in flu season?
+
+57
+00:02:58,265 --> 00:02:59,956
+What is your evidence?
+
+58
+00:03:01,556 --> 00:03:02,825
+Now it is your turn.
+
+59
+00:03:02,825 --> 00:03:06,534
+First allocate the review staff, then review the contract.
+
+60
+00:03:06,684 --> 00:03:11,051
+Then pick a system your unit uses or plans to use, and write its card.
+
+61
+00:03:11,201 --> 00:03:14,175
+Work through the last five days and give your advice.
+
+62
+00:03:14,325 --> 00:03:16,376
+The final assessment comes last.
