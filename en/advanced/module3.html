@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Analysis code written by AI | Taiwan CDC AI in Practice: Advanced Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Advanced Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 3 Advanced</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="index.html" class="active">Advanced</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Advanced Module 3&emsp;Weeks 5 and 6&emsp;Oct 4 (Mon) to Oct 15 (Fri)</p>
+                <h2>Analysis code written by AI: running is not the same as correct</h2>
+                <p>AI writes code fast, and most of it runs. The real problem is that it does not know the exceptions in your data. Over these two weeks you learn to review code you cannot fully read, and to interpret figures that have not all arrived.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv3">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Review the code</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Nowcasting</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Reproducible analysis</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 3.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>2 min 39 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/adv3.jpg" src="../../video/output/en/adv3.mp4" aria-label="Advanced Module 3 briefing video"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/adv3.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>AI has started writing the analysis code for Signal Desk. It writes fast, and most of what it writes runs. The problem is that it does not know the exceptions in your data.</p>
+<p>For example, you want the latest sample in a wastewater sampling record. If dates are sorted as text, September 10 comes before September 3. The program takes the last row and gets September 8. No error message ever appears.</p>
+<p>You can review without writing code, because you know this data better than the AI. Which fields are often blank, which hospital was renamed, what day the week starts. Take these one by one to the program and ask: where is this handled?</p>
+<p>Five tests need no look at the code. First, count records before and after each step. Second, prepare a few records, work out the answer, then run the program. Third, add a blank, a duplicate, a negation and a date across a week boundary. Fourth, remove one county. Does it show not received, or zero? Fifth, recalculate figures published last year.</p>
+<p>Take vaccine cold chain records. Make six, with one resent upload and one excursion past midnight. First work out the excursion hours by hand and write them down. Then run the program and compare the two numbers. Keep this small data set, and rerun it after every change.</p>
+<p>Correct code is not enough; you must also read the numbers. These are tests received by Friday night. The last two days look like a clear drop. But not everything that happens today arrives today. Fill in the missing part using past records, and the week is actually flat. This method is called nowcasting.</p>
+<p>Back-test first. On past data, do actual figures fall in the range as often as claimed? A new reporting method or a long holiday can break past delay patterns. On the chart, received and estimated figures must be told apart at a glance.</p>
+<p>An analysis run every week may change hands in three months. Keep the definitions, exclusions, code versions and hand-worked test data. Also record when the data were pulled, and who reviewed it. Before starting, have the AI list the specification. It writes code after you confirm.</p>
+<p>Now it is your turn. First review twelve lines of code, each with a plain explanation. Then judge whether visits in Nanwan County are really falling. Last, answer three analysis questions. Before you start, decide what you will check the answer against.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Reviewing code: you can do it without being able to write it</h3>
+<section data-lab="carry" data-carry="adv-w5"></section>
+<p>You know this data better than the AI does: which fields are often blank, which hospitals have been renamed, what day the week starts. Review is about these things, not syntax.</p>
+
+<section class="lab" data-lab="codereview" data-case="adv-code"></section>
+
+<h4>Five tests that need no coding knowledge</h4>
+<ol>
+    <li><strong>Reconcile record counts:</strong> count records before and after each step; every gain or loss needs a reason.</li>
+    <li><strong>Work it by hand:</strong> prepare five to ten records, work out the answer first, then run.</li>
+    <li><strong>Add awkward data:</strong> one record each with a blank, a duplicate, a negation and a date across a week boundary.</li>
+    <li><strong>Remove one county:</strong> see whether it shows "not received" or 0.</li>
+    <li><strong>Compare with old reports:</strong> recalculate last year's published figures.</li>
+</ol>
+<p>In a 2026 study, AI agents analyzed clinical data. All the code ran and the statistical methods were right, yet errors remained at the boundaries of inclusion criteria and with simultaneous events. The quality of the plan did not predict whether the code was correct (<a href="https://www.jmir.org/2026/1/e99597" target="_blank" rel="noopener">JMIR, 2026</a>).</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Nowcasting: the latest days always look like a decline</h3>
+<p>Not all of today's visits arrive today. Plot only what has been received and the last few days will always drop. Filling in what has not yet arrived is called nowcasting.</p>
+
+<section class="lab" data-lab="nowcast" data-case="adv-nowcast"></section>
+
+<h4>Check three things before adopting an estimate</h4>
+<ul>
+    <li><strong>Has it been back-tested?</strong> On past data, does the actual figure fall within the range as often as claimed?</li>
+    <li><strong>Is the delay still the same?</strong> Changes in reporting method or transmission time, and long holidays, can break past patterns.</li>
+    <li><strong>Can readers see the difference?</strong> Received and estimated figures must look different.</li>
+</ul>
+<p>The US CDC, in <a href="https://www.cdc.gov/cfa-behind-the-model/php/data-research/nowcasting.html" target="_blank" rel="noopener">its explanation of nowcasting</a>, also notes that without it, recent data will almost always appear to be declining because of reporting delays.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Reproducible analysis: so the next person can pick it up</h3>
+<p>Asking an AI for a one-off analysis in a chat is very different from an analysis run every week. In three months another colleague may take over the latter, and no one will remember how the question was asked.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What to keep</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Analysis specification: definitions, denominator, exclusions</td><td>Something to check the code against</td></tr>
+<tr><td>Code and versions</td><td>Shows what changed and when</td></tr>
+<tr><td>Hand-worked test data</td><td>Can be rerun after every change</td></tr>
+<tr><td>When the raw data were extracted</td><td>Figures for one day differ depending on when they are pulled</td></tr>
+<tr><td>Reviewer and review comments</td><td>Writer and reviewer must be separate, even when the writer is AI</td></tr>
+</tbody></table></div>
+<p>Run analysis code in an approved environment with restricted network access and permissions. AI-written code may also install unknown packages or send data outside, so check where it connects before running it.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Specification first, code second</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Data analysis</span><span class="recipe-tag">Specification</span></div>
+        <div class="recipe-content" id="adv3-spec">I want to analyze the following data. Do not write any code yet.
+
+[Purpose] [the question to answer]
+[Fields] [name, meaning, possible values; do not paste real personal data]
+[Known exceptions] [e.g. 3 hospitals renamed; the week starts on Sunday]
+
+First list:
+1. Definitions of numerator, denominator, time and area
+2. Which data will be excluded, and roughly how many records that affects
+3. How blanks, duplicates and text such as "ruled out" are handled
+4. How units that sent no data are shown
+5. Anything you still need to ask me
+
+Once I confirm, write the code to this specification. The code must print the record count before and after every step.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-spec">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Generate test data</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Data analysis</span><span class="recipe-tag">Verification</span></div>
+        <div class="recipe-content" id="adv3-test">Using the specification below, make 10 records of dummy data for testing the code.
+
+[Specification] [paste]
+
+Requirements:
+- Label what each record tests (blank, duplicate, negation, date across a week boundary, unit with no data, and so on)
+- All content must be fictional
+- Do not calculate the answer; leave an empty column for me to fill in
+
+Also list the situations these 10 records do not test.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-test">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="adv3-check"></section>
+
+<p>All the parts of the system are in place. From October 18 you have to show that it is reliable enough, and find its weak points.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module4.html" class="btn btn-success complete-module" style="display: none;">Go to Module 4</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Advanced Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv3.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

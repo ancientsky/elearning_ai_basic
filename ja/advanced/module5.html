@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール5：本番化とインシデント対応：問題が起きても抑え込める | 台湾CDC AI活用 上級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 上級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 3年目 上級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="index.html" class="active">上級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">上級コース モジュール5　第9〜10週　11/1～11/12</p>
+                <h2>本番化とインシデント対応：問題が起きても抑え込める</h2>
+                <p>本番化は一つの時点ではなく、段階的に範囲を広げる過程です。この2週間で実際に事故が起きます。110分以内に対処し、同じ形で再発しないようにします。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv5">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>段階的な本番化</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>インシデント対応</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>アラート設計</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 5.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>4分03秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/adv5.jpg" src="../../video/output/ja/adv5.mp4" aria-label="上級コース モジュール5の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/adv5.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>シグナルデスクが当直に入ります。この2週間で、実際に事故が起きます。対処したうえで、同じ形で再発しないようにします。</p>
+<p>テストではデータが整っていて、誤れば、やり直せば済みます。正式運用では、夜中にデータの形式が変わることがあります。朝の7時50分には、催促の電話がかかってきます。送ってしまったメールは、取り戻せません。そのため本番化は段階に分け、少しずつ範囲を広げます。</p>
+<p>シグナルデスクは3段階で、結果を見る人を少しずつ増やします。まず並行運用です。結果を見るのはあなただけで、朝の報告は人が作ります。次は限定運用です。外部への送信は、引き続き人が行います。最後が全面運用で、その前に審議があります。進む条件と戻る条件は、始める前に書いておきます。</p>
+<p>何が正常かも、先に決めます。目標は、朝の報告の完成時刻のように、職員が重視することで書きます。20営業日のうち、少なくとも19日は定刻にします。許される1日は、更新と訓練に充てます。使い切ったら変更をいったん止め、安定性を取り戻します。</p>
+<p>ワクチンの保冷管理を例にします。このシステムには、いくつかの機能があります。通知の送信に問題が出たら、送信だけを止めます。記録の取りまとめは続きます。止めるのは当直の職員です。ベンダーも、始業時刻も待ちません。</p>
+<p>システムを止めた後も、仕事は誰かが仕上げる必要があります。誰が引き受けて、誰が代理するかを決めます。引き受けた人は、最初に何を開くかも知っている必要があります。一度やってみて、初めてかかる時間が分かります。訓練していない代替手順は、ないものと考えます。</p>
+<p>事故のときに、厚い手順書をめくる時間はありません。当直の席に、対応カードを1枚置きます。カードには、システムにどんな機能があるかを書きます。それぞれの止め方と、実行後に何が表示されるかを添えます。連絡先は、役職と連絡の順番で書きます。自分で決めてはいけないことも書きます。情報が足りない所は要追記とし、推測しません。</p>
+<p>11月9日の早朝、当直の職員から電話が入ります。誰も承認していない緊急照会のメールが、送られ続けています。10分たつと、また次の一斉送信です。どの対応にも時間がかかります。何を先にするかは、あなたが決めます。</p>
+<p>誤って送ったら、訂正の連絡を出します。おわびだけでは、受けた人は次に何をすべきか分かりません。最初の一文で、事実を述べます。次に、相手がすべきことと、してはいけないことを伝えます。最後に、次に説明する時期を示します。確認できていない原因は、まだ書きません。</p>
+<p>事故の振り返りで、あの朝も携帯電話は鳴っていたと分かります。しかし前の週は61回鳴り、そのうち58回は対応が不要でした。人を起こす価値があるのは、直ちに対処が必要な通知です。そして、受けた人にできることがある場合です。</p>
+<p>次はあなたの番です。事故の演習には時間の制約があります。普段どおりの反応で進めてください。次に、6つの状況について、人への知らせ方を決めます。選ぶたびに、その結果が示されます。最後に、運用についての3つの問いに答えます。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>段階的な本番化：どの段階にも戻り道を用意する</h3>
+<section data-lab="carry" data-carry="adv-w9"></section>
+<p>テスト環境のデータは夜中に形式が変わりませんし、07:50に催促の電話も来ません。そのため本番化は段階に分け、段階ごとに先へ進む条件と戻る条件を先に書いておきます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>結果を見る人</th><th>次へ進む条件</th><th>戻る条件</th></tr></thead>
+<tbody>
+<tr><td><strong>並行運用</strong><br>9/20～10/29</td><td>システム責任者のみ。人が作る朝の報告は従来どおり</td><td>人が見つけた重要なシグナルを10日連続で見逃さない</td><td>1件でも見逃す</td></tr>
+<tr><td><strong>限定運用</strong><br>11/1～11/26</td><td>当直職員と部長。外部への操作は人が送信</td><td>定刻完成率95%、誤送信0回</td><td>承認のない外部への操作が1回でもある</td></tr>
+<tr><td><strong>全面運用</strong><br>12/1から、審議待ち</td><td>全署の朝の会議</td><td>四半期ごとに再審査</td><td>抜き取り10件中3件が誤りなら当日中に段階を下げる</td></tr>
+</tbody></table></div>
+<h4>「正常」の状態を先に決める</h4>
+<p>サービス目標は、職員が重視することで書きます。たとえば「20営業日のうち少なくとも19日は、08:00までに朝の報告を完成させる」です。許容される1日は、更新と訓練に充てます。使い切ったら変更をいったん止め、安定性を取り戻します。</p>
+<ul>
+    <li><strong>どのツールも単独で停止できる：</strong>メール送信に問題が出ても、シグナルデスク全体を止める必要はありません。</li>
+    <li><strong>停止するのは当直職員：</strong>ベンダーや始業時刻を待つ必要はありません。</li>
+    <li><strong>代替手順は月1回訓練する：</strong>訓練していない代替手順は、ないものと考えます。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 5.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>インシデント対応：11月9日、06:40</h3>
+<p>次の演習には時間の制約があります。どの対応にも時間がかかり、順番が結果を左右します。やり直せますが、1回目は普段どおりの反応で進めることをおすすめします。</p>
+
+<section class="lab" data-lab="incident" data-case="adv-incident"></section>
+
+<h4>順番を書き出して、当直の席に貼る</h4>
+<ol>
+    <li><strong>止める：</strong>問題を起こしている機能を停止する。</li>
+    <li><strong>知らせる：</strong>分かっていること、分からないこと、今していることを3文で。</li>
+    <li><strong>保全する：</strong>ログ、版、設定は、手を付ける前に保存する。</li>
+    <li><strong>原因を調べる：</strong>結果からさかのぼり、最初に誤った箇所を探す。</li>
+    <li><strong>訂正する：</strong>相手に事実、必要な行動の有無、次の説明の時期を伝える。</li>
+    <li><strong>復旧と再テスト：</strong>問題を一度再現し、再発しないと確認してから再開する。</li>
+</ol>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 5.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>アラート設計：鳴ったら必ず出る価値がある</h3>
+<p>事故の振り返りで、あの朝、携帯電話は鳴っていたことが分かりました。ただし前の週には61回鳴り、58回は対応が不要でした。</p>
+
+<section class="lab" data-lab="desk" data-case="adv-alerts"></section>
+
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">インシデント対応カード</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">インシデント</span><span class="recipe-tag">当直</span></div>
+        <div class="recipe-content" id="adv5-runbook">以下のシステム情報を、当直職員用の対応カード1枚にまとめてください。朝6時に初めて遭遇する人でも、そのとおりに動ける内容にします。
+
+【システムと機能】[列挙]
+【各機能を単独で停止する方法】[手順]
+【連絡先】[役職と連絡順。個人の電話番号は書かない]
+【代替手順】[説明]
+
+形式：
+- 1行目は「最初にすること」
+- 1手順は1文。何をするかを明示し、実行後に何が表示されるかを添える
+- 順番は、停止、連絡、保全、原因調査、訂正、復旧
+- 自分で判断してはいけないことと、先に誰に聞くかを示す
+
+全体で600字以内。情報が足りない手順は「要追記」とし、推測で補わないでください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-runbook">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">訂正の連絡</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">対外説明</span><span class="recipe-tag">訂正</span></div>
+        <div class="recipe-content" id="adv5-notice">当方のシステムが、以下の内容を誤って送信しました。当直の責任者の承認後に送る訂正の文案を作ってください。
+
+【誤送信した内容】[貼り付け]
+【宛先】[例：22の県市衛生局]
+【確認できた事実】[列挙]
+【まだ分からないこと】[列挙]
+
+次の順で書いてください。
+1. 最初の一文で事実を述べる。その事態があるのか、ないのか
+2. 受け取った側がすべきこと、しなくてよいこと。すでに行動した場合の対応
+3. 現在の対応状況
+4. 次に説明する時期
+
+400字以内。「ご迷惑をおかけしました」という言葉を説明の代わりにせず、未確認の原因は書かないでください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-notice">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 5.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="adv5-check"></section>
+
+<p>事故の検討会のあと、副署長からさらに大きな依頼がありました。全署で使っているAIをすべて書き出すことです。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module6.html" class="btn btn-success complete-module" style="display: none;">モジュール6へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 上級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv5.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

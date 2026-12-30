@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール3：AIに書かせる分析コード：動くことと、正しいことは別 | 台湾CDC AI活用 上級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 上級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 3年目 上級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="index.html" class="active">上級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">上級コース モジュール3　第5～6週　10/4～10/15</p>
+                <h2>AIに書かせる分析コード：動くことと、正しいことは別</h2>
+                <p>AIはコードを速く書き、たいていは動きます。本当の問題は、あなたのデータにどんな例外があるかをAIが知らないことです。この2週間で、よく読めないコードを審査する方法と、まだ出そろっていない数値の読み方を学びます。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv3">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>コードを審査する</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>ナウキャスティング</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>再現できる分析</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 3.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>3分15秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/adv3.jpg" src="../../video/output/ja/adv3.mp4" aria-label="上級コース モジュール3の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/adv3.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>シグナルデスクの分析で、AIにコードを書いてもらい始めました。AIは速く書きます。できたコードは、たいてい動きます。問題は、あなたのデータの例外をAIが知らないことです。</p>
+<p>例を挙げます。下水の採水記録から、最新の採水を探します。日付が文字として並べられると、9月10日が9月3日より前に来ます。コードは末尾を取るので、9月8日になります。エラーは一度も出ません。</p>
+<p>コードが書けなくても審査はできます。データを一番よく知るのはあなたです。どの列がよく空欄か。どの病院が改称したか。週は何曜日に始まるか。こうした点を1つずつ挙げ、コードのどこで処理しているかを尋ねます。</p>
+<p>コードを開かずにできるテストが5つあります。1つ目は、工程ごとの件数の照合です。2つ目は、数件のデータを用意し、先に答えを出してから実行することです。3つ目は、空欄、重複、否定文、週をまたぐ日付を混ぜることです。4つ目は、県市を1つ抜き、未受信と出るか、ゼロと出るかを見ることです。5つ目は、昨年公表した数値を使って計算し直すことです。</p>
+<p>例えば、ワクチンの低温管理の記録を6件用意します。再送1件と、午前0時をまたぐ温度超過を入れます。まず超過時間を手で計算して、書き留めます。次にコードを実行し、2つの数値を比べます。このデータは残し、コードを直すたびに実行します。</p>
+<p>正しく計算できたら、次は数値の読み方です。これは金曜の夜までに届いた検査の件数です。最後の2日は、大きく減って見えます。しかし、今日起きたことが今日中にすべて届くわけではありません。過去の記録をもとに未着の分を補うと、この週は実は横ばいです。この方法を、ナウキャスティングと呼びます。</p>
+<p>使う前にバックテストをします。過去のデータで、実数が範囲に入る割合が公称どおりかを確かめます。報告方法の変更や連休があると、過去の遅れ方は当てはまらないことがあります。グラフでは、受信分と推定分がひと目で区別できるようにします。</p>
+<p>毎週の分析は、3か月後には別の人が担当するかもしれません。定義と除外条件、コードの版、手計算済みのテストデータを残します。データを取得した時刻と、審査した人も残します。着手の前にAIに仕様を示してもらい、確認してからコードを書かせます。</p>
+<p>次はあなたの番です。まず、平易な説明の付いた12行のコードを審査します。次に、南湾県の受診数が本当に減っているのかを判断します。最後に、分析に関する3問に答えます。始める前に、何と答え合わせするかを決めてください。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>コードの審査：書けなくても審査はできる</h3>
+<section data-lab="carry" data-carry="adv-w5"></section>
+<p>このデータのことは、AIよりあなたのほうがよく知っています。どの列がよく空欄になるか、どの病院が名称を変えたか、週が何曜日から始まるか。審査の要点はこうした点で、文法ではありません。</p>
+
+<section class="lab" data-lab="codereview" data-case="adv-code"></section>
+
+<h4>コードが分からなくてもできる5つのテスト</h4>
+<ol>
+    <li><strong>件数を照合する：</strong>各工程の前後の件数を確かめます。増えても減っても理由が必要です。</li>
+    <li><strong>手計算する：</strong>5～10件のデータを自分で用意し、答えを出してから実行します。</li>
+    <li><strong>変則的なデータを混ぜる：</strong>空欄、重複、否定文、週をまたぐ日付を1件ずつ入れます。</li>
+    <li><strong>県市を1つ抜く：</strong>「未受信」と表示されるか、0と表示されるかを見ます。</li>
+    <li><strong>過去の報告と比べる：</strong>昨年公表した数値を使って再計算します。</li>
+</ol>
+<p>2026年のある研究では、AIエージェントに臨床データを解析させました。コードはすべて実行でき、統計手法の選択も正しかったものの、組み入れ基準の境界や同時に起きた事象の扱いには誤りが残りました。解析計画の出来からは、コードが正しいかどうかを予測できませんでした（<a href="https://www.jmir.org/2026/1/e99597" target="_blank" rel="noopener">JMIR、2026年</a>）。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 3.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>ナウキャスティング：直近の数日は、いつも減っているように見える</h3>
+<p>今日の受診データは、今日のうちにすべて届くわけではありません。届いた分をそのままグラフにすると、最後の数日は必ず下がります。まだ届いていない分を推定して補うことを、ナウキャスティング（nowcasting）と呼びます。</p>
+
+<section class="lab" data-lab="nowcast" data-case="adv-nowcast"></section>
+
+<h4>推定値を使う前に確認する3点</h4>
+<ul>
+    <li><strong>バックテストをしたか：</strong>過去のデータで、実数が範囲に入る割合が公称どおりかを確かめます。</li>
+    <li><strong>遅れ方は変わっていないか：</strong>報告方法、送信時刻、連休によって、過去の傾向は当てはまらなくなります。</li>
+    <li><strong>違いが見て分かるか：</strong>受信済みの分と推定分は、見た目を変えて示します。</li>
+</ul>
+<p>米国CDCも<a href="https://www.cdc.gov/cfa-behind-the-model/php/data-research/nowcasting.html" target="_blank" rel="noopener">ナウキャスティングの手法の解説</a>で、これを行わないと、直近のデータは報告の遅れのためにほぼ必ず減少しているように見えると述べています。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 3.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>再現できる分析：次の担当者が引き継げるように</h3>
+<p>対話でAIに一度だけ分析させるのと、毎週実行する分析とでは、求められる水準がまったく違います。後者は3か月後に別の職員が引き継ぐかもしれません。そのころには、最初にどう依頼したかを誰も覚えていません。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>残すもの</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>分析仕様：定義、分母、除外条件</td><td>コードの正否を判断する比較対象になる</td></tr>
+<tr><td>コードとバージョン</td><td>いつ何を変えたかが分かる</td></tr>
+<tr><td>手計算済みのテストデータ</td><td>修正のたびに再実行できる</td></tr>
+<tr><td>元データの取得時刻</td><td>同じ日の数値でも、取得する時刻で変わる</td></tr>
+<tr><td>審査者と審査意見</td><td>書き手がAIでも、書く側と見る側は分ける</td></tr>
+</tbody></table></div>
+<p>分析コードは承認された環境で実行し、通信と権限を制限します。AIが書いたコードが、素性の分からないパッケージを入れたり、データを外部に送ったりすることもあります。実行前に接続先を確認してください。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">仕様を書いてからコードを書く</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">データ分析</span><span class="recipe-tag">仕様</span></div>
+        <div class="recipe-content" id="adv3-spec">次のデータを分析したいと考えています。まだコードは書かないでください。
+
+【目的】[答えたい問い]
+【列】[名前、意味、取りうる値。実在の個人情報は貼らない]
+【分かっている例外】[例：3病院が名称を変更、週は日曜日始まり]
+
+先に次を示してください。
+1. 分子、分母、期間、地域の定義
+2. 除外するデータと、影響する件数の見込み
+3. 空欄、重複、「否定された」などの文言の扱い方
+4. データを受け取っていない組織の表示方法
+5. 私に確認したいこと
+
+私が確認してから、この仕様に沿ってコードを書いてください。コードは各工程で処理前後の件数を出力してください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-spec">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">テストデータの作成</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">データ分析</span><span class="recipe-tag">検証</span></div>
+        <div class="recipe-content" id="adv3-test">次の仕様に沿って、コードのテストに使う10件の架空データを作ってください。
+
+【仕様】[貼り付け]
+
+条件：
+- 各件に何を試すのかを明記する（空欄、重複、否定文、週をまたぐ日付、データのない組織など）
+- 内容はすべて架空にする
+- 答えは計算せず、私が記入する空欄の列を設ける
+
+あわせて、この10件では試せていない場合を列挙してください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv3-test">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 3.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="adv3-check"></section>
+
+<p>システムの部品はそろいました。10月18日からは、十分に信頼できることを示し、弱点を探します。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module4.html" class="btn btn-success complete-module" style="display: none;">モジュール4へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 上級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv3.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

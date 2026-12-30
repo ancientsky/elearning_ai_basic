@@ -24,7 +24,7 @@ import tts
 HERE = Path(__file__).parent
 OUT = HERE / "output"
 WORK = tts.CACHE
-BASE = [f"module{i}" for i in range(6)] + [f"mid{i}" for i in range(1, 7)]
+BASE = [f"module{i}" for i in range(6)] + [f"{c}{i}" for c in ("mid", "adv") for i in range(1, 7)]
 MODULES = [p + m for p in ("", "en/", "ja/") for m in BASE if (HERE / "modules" / f"{p}{m}.js").exists()]
 LEAD, GAP, HOLD = 0.7, 0.38, 0.75      # 場景開頭、句間、場景結尾的停頓（秒）
 CAP_MAX = 25                           # 單行字幕最多字數
@@ -178,7 +178,7 @@ def encode(mod: str, tl: dict, d: Path) -> None:
     print(f"{mod}.mp4  {tl['duration'] / 60:.1f} 分鐘  {(OUT / f'{mod}.mp4').stat().st_size / 1e6:.1f} MB")
 
 
-PAGE = {"module": "modules/module", "mid": "intermediate/module"}
+PAGE = {"module": "modules/module", "mid": "intermediate/module", "adv": "advanced/module"}
 META = {
     "zh": ("{m} 分 {s:02} 秒，有字幕。旁白為 AI 語音合成", "影片腳本.md", "# 課程影片腳本", "場景"),
     "en": ("{m} min {s:02} s, captioned. Narration is AI-generated speech", "影片腳本.en.md", "# Video scripts", "Scene"),
@@ -207,7 +207,7 @@ def script() -> None:
                         buf.append(c["say"])
                 paras.append(join.join(buf))
                 md.append("")
-            kind, num = re.match(r"(?:\w\w/)?(module|mid)(\d)", m).groups()
+            kind, num = re.match(r"(?:\w\w/)?(module|mid|adv)(\d)", m).groups()
             page = HERE.parent / ("" if lang == "zh" else lang) / f"{PAGE[kind]}{num}.html"
             html = page.read_text(encoding="utf-8")
             body = "".join(f"<p>{x}</p>\n" for x in paras if x)

@@ -20,14 +20,14 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 OUT = Path(__file__).parent / "output"
-# 各語言的字型與固定文字。course：basic 基礎班、mid 中階班
+# 各語言的字型與固定文字。course：basic 基礎班、mid 中階班、adv 進階班
 LANGS = {
     "zh": dict(tag="zh-TW", font="Microsoft JhengHei", note="演習情境，人物、單位與數字皆為虛構", module="模組 {n}", sep="　",
-               basic="AI 應用基礎班", mid="AI 應用中階班", org="疾病管制署", kind="教學投影片", heads=("來源", "AI 草稿")),
+               basic="AI 應用基礎班", mid="AI 應用中階班", adv="AI 應用進階班", org="疾病管制署", kind="教學投影片", heads=("來源", "AI 草稿")),
     "en": dict(tag="en-US", font="Arial", note="Exercise scenario. People, organizations and figures are fictional", module="Module {n}", sep="   ",
-               basic="AI in Practice: Foundation Course", mid="AI in Practice: Intermediate Course", org="Taiwan CDC", kind="Course slides", heads=("Source", "AI draft")),
+               basic="AI in Practice: Foundation Course", mid="AI in Practice: Intermediate Course", adv="AI in Practice: Advanced Course", org="Taiwan CDC", kind="Course slides", heads=("Source", "AI draft")),
     "ja": dict(tag="ja-JP", font="Yu Gothic", note="演習シナリオです。人物・組織・数値はすべて架空です", module="モジュール{n}", sep="　",
-               basic="AI活用 基礎コース", mid="AI活用 中級コース", org="台湾CDC", kind="講義スライド", heads=("情報源", "AIの下書き")),
+               basic="AI活用 基礎コース", mid="AI活用 中級コース", adv="AI活用 上級コース", org="台湾CDC", kind="講義スライド", heads=("情報源", "AIの下書き")),
 }
 
 # 主題色：在 PowerPoint 換佈景主題即可整份換色
@@ -222,8 +222,9 @@ class Deck:
         self.put(sl.shapes.title, re.sub(r"：|: ", "\n", self.title))
         self.put(sl.placeholders[1], hook)
         self.text(sl, L, 0.7, 9, 0.5, f"{self.l[self.course]}{self.l['sep']}{self.module}", 20, WHITE, bold=True)
-        # 日程：基礎班五天，中階班八週（days_on 為本章所在的日期）
-        days = ["10/19", "10/20", "10/21", "10/22", "10/23"] if self.course == "basic" else ["5/3", "5/10", "5/17", "5/24", "5/31", "6/7", "6/14", "6/21"]
+        # 日程：基礎班五天，中階班八週，進階班六個兩週（days_on 為本章所在的日期）
+        days = {"basic": ["10/19", "10/20", "10/21", "10/22", "10/23"], "mid": ["5/3", "5/10", "5/17", "5/24", "5/31", "6/7", "6/14", "6/21"],
+                "adv": ["9/6", "9/20", "10/4", "10/18", "11/1", "11/15"]}[self.course]
         for i, d in enumerate(days):
             on = d in (days_on or re.findall(r"\d+/\d+", self.when))
             s = self.box(sl, L + i * 1.3, 6.3, 1.18, 0.5, RED if on else INK, "日程")
@@ -279,10 +280,16 @@ class Deck:
         st = pr.find(qn("a:tableStyleId"))
         st.text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"          # 無樣式、無格線
         tot = sum(widths)
+        # 換行的列加高，上下才不會貼邊；放不下時維持等高
+        need = [max(self.lines(v.split("\n"), size, CW * x / tot - 0.34) for v, x in zip(row, widths)) * size * 1.12 * 1.3 / 72 + 0.26 for row in rows]
+        hs = [max(rh, n) if n > rh else min(rh, 0.95) for n in need]
+        if sum(hs) + 0.55 > h:
+            spare = h - 0.55 - sum(need)
+            hs = [n + spare / len(rows) for n in need] if spare >= 0 else [rh] * len(rows)
         for i, x in enumerate(widths):
             t.columns[i].width = Emu(int(Inches(CW) * x / tot))
         for r, row in enumerate([head] + rows):
-            t.rows[r].height = Inches(rh if r else 0.55)
+            t.rows[r].height = Inches(hs[r - 1] if r else 0.55)
             for c, v in enumerate(row):
                 cell = t.cell(r, c)
                 cell.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -336,13 +343,14 @@ class Deck:
         cw = CW / len(items)
         for i, (n, lab) in enumerate(items):
             red = i == (hot % len(items))
-            num, unit = re.match(r"([\d,.:%/～~+-]*)(.*)", n).groups()   # 單位縮小
+            num, unit = re.match(r"([\d,.:%/～~+–-]*)(.*)", n).groups()   # 單位縮小
             tb = self.text(sl, L + i * cw, TOP + 0.15, cw - 0.3, 1.5, num or n, 80 if len(num) < 6 else 60, RED if red else TEAL, bold=True, line=1.0)
             if num and unit:
                 self.runs(tb.text_frame.paragraphs[0], unit, 32, RED if red else TEAL, bold=True)
             self.text(sl, L + i * cw, TOP + 1.75, cw - 0.4, 1.2, lab, 20)
         h = self.height([takeaway], 24, CW - 0.6) + 0.5
-        self.panel(sl, L, 5.1, CW, h, "", takeaway, size=24)
+        more = max(self.lines([lab], 20, cw - 0.4) for _, lab in items) - 2      # 說明超過兩行時，結論往下讓
+        self.panel(sl, L, min(5.1 + 0.32 * max(0, more), BOTTOM - h), CW, h, "", takeaway, size=24)
         return sl
 
     def chart(self, title: str, cats: list[str], series: list[tuple[str, list[float]]], comment: list[str], notes: str,
@@ -408,7 +416,7 @@ class Deck:
         return sl
 
     def save(self) -> Path:
-        stem = ("module" if self.course == "basic" else "mid") + str(self.num)
+        stem = {"basic": "module"}.get(self.course, self.course) + str(self.num)
         out = OUT if self.lang == "zh" else OUT / self.lang
         out.mkdir(parents=True, exist_ok=True)
         f = out / (f"{stem}_{self.title.split('：')[0].replace(' ', '')}.pptx" if self.lang == "zh" else f"{stem}.pptx")

@@ -51,7 +51,7 @@ function walk(f, lang, a, b, where, key) {
         return ka.forEach(x => walk(f, lang, a[x], b[x], `${where}.${x}`, x));
     }
     if (typeof a !== 'string') { if (a !== b) say(f, `數值不同 ${where}：${a} / ${b}`); return; }
-    if (FIXED.has(key) || /\.need\.\d+$/.test(where) || (key === 'type' && /\.fields\./.test(where))) { if (a !== b) say(f, `代號被改動 ${where}：${a} / ${b}`); return; }
+    if ((FIXED.has(key) && !/\.(criteria\.\d+|titles)\.bad$/.test(where)) || /\.need\.\d+$/.test(where) || (key === 'type' && /\.fields\./.test(where))) { if (a !== b) say(f, `代號被改動 ${where}：${a} / ${b}`); return; }
     if (key === 're') return;
     if (a.trim() && !b.trim()) return say(f, `譯文空白 ${where}`);
     text(f, lang, a, b, where);
@@ -128,11 +128,11 @@ function ui(lang) {
     if (!exists(f)) return say(f, '缺少檔案');
     const U = load(f).UI;
     const keys = new Set();
-    const src = ['js/main.js', 'js/lab.js', 'js/lab-mid.js', 'certificate.html'].filter(exists);
+    const src = ['js/main.js', 'js/lab.js', 'js/lab-mid.js', 'js/lab-adv.js', 'certificate.html'].filter(exists);
     src.forEach(p => { for (const m of read(p).matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1]); });
     const main = read('js/main.js');
     for (const m of main.matchAll(/(?:title|start): '([^']+)'/g)) keys.add(m[1]);
-    for (const m of main.matchAll(/^\s+(?:verify|data|brief|govern|scope|build|eval): \['([^']+)', '([^']+)'\]/gm)) { keys.add(m[1]); keys.add(m[2]); }
+    for (const m of main.matchAll(/^\s+(?:verify|data|brief|govern|scope|build|eval|design|assure|run): \['([^']+)', '([^']+)'\]/gm)) { keys.add(m[1]); keys.add(m[2]); }
     for (const m of read('certificate.html').matchAll(/(?:course|file|linkedin): '([^']+)'/g)) keys.add(m[1]);
     keys.forEach(k => {
         if (!(k in U)) return say(f, `缺少「${k}」`);
@@ -143,7 +143,7 @@ function ui(lang) {
     Object.keys(U).filter(k => !keys.has(k)).forEach(k => say(f, `多餘的鍵「${k}」`));
 }
 
-const pages = [...ls('.', /\.html$/), ...ls('modules', /\.html$/), ...ls('intermediate', /\.html$/), ...ls('recipes', /\.html$/), ...ls('resources', /\.html$/)];
+const pages = [...ls('.', /\.html$/), ...ls('modules', /\.html$/), ...ls('intermediate', /\.html$/), ...ls('advanced', /\.html$/), ...ls('recipes', /\.html$/), ...ls('resources', /\.html$/)];
 const data = ls('js/cases', /\.js$/);
 const want = f => !only.length || only.some(o => f.includes(o));
 for (const lang of langs) {

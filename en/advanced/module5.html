@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Launch and incident response | Taiwan CDC AI in Practice: Advanced Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Advanced Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 3 Advanced</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="index.html" class="active">Advanced</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Advanced Module 5&emsp;Weeks 9 to 10&emsp;Nov 1 (Mon) to Nov 12 (Fri)</p>
+                <h2>Launch and incident response: keep control when things go wrong</h2>
+                <p>A launch is not a single moment. It is a gradual process of letting go. During these two weeks something does go wrong. You have 110 minutes to deal with it, and then you make sure it cannot happen the same way again.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv5">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Staged launch</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Incident response</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Alert design</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 5.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 17 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/adv5.jpg" src="../../video/output/en/adv5.mp4" aria-label="Briefing video for Advanced Module 5"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/adv5.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>Signal Desk is going on duty. In these two weeks, something will really go wrong. You deal with it, and make sure it cannot happen the same way again.</p>
+<p>In testing, the data is tidy. If something fails, you just run it again. In live operation, a data format may change in the middle of the night. At 7:50 in the morning, someone phones to chase you. And an email that has gone out cannot be taken back. So you launch in stages, letting go one step at a time.</p>
+<p>Signal Desk goes in three steps, with more people seeing its output at each one. First, a parallel run. Only you see the output, and the manual brief continues. Then a limited release. People still send anything that goes outside. Full release comes last, and this step needs a review. For every step, write the conditions for moving on and stepping back before you start.</p>
+<p>Agree on what normal means. Write targets your colleagues care about, such as when the brief is ready. Out of twenty working days, at least nineteen are on time. The one day of leeway is for updates and drills. Once it is used up, stop making changes and restore stability.</p>
+<p>Take a vaccine cold chain example. The system has several functions. If alerts go wrong, turn off sending only. The logs are still compiled. The duty officer turns it off, without waiting for the vendor or for office hours.</p>
+<p>After the system stops, someone still has to get the work done. Decide in advance who takes over, and their deputy. They need to know what to open first. Only by doing it once do you learn how long it takes. Treat a fallback that has never been drilled as no fallback.</p>
+<p>In an incident, there is no time to leaf through a thick manual. Keep a response card at the duty desk. The card lists the functions of the system. How to stop each one, and what the screen shows afterwards. Whom to contact, by job title and in order. And what not to decide alone. Where information is missing, write "to be added". Do not guess.</p>
+<p>Early on November 9, a duty officer calls. The system is sending urgent query letters that no one approved. Ten minutes later, another round goes out. Every action takes time. What to do first is your decision.</p>
+<p>If you send something wrong, send a correction. An apology alone does not tell recipients what to do. State the fact in the first sentence. Then say what they should do and what they should not. Then say when the next update comes. Leave out causes not yet confirmed.</p>
+<p>The incident review found that the phone did ring that morning. But it had rung 61 times the week before, and 58 of those needed no action. An alert worth waking someone for concerns something that needs action now. And the person who gets it can do something about it.</p>
+<p>Now it is your turn. The incident exercise is against the clock, so react as you normally would. Then decide how the system should alert people in six situations. Each choice shows its consequence. Finally, answer three operations questions.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Staged launch: a way back at every step</h3>
+<section data-lab="carry" data-carry="adv-w9"></section>
+<p>Data in a test environment never changes format in the middle of the night, and no one phones at 07:50 to chase you. So launch in stages, and write down in advance the conditions for moving forward and for stepping back at each one.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Who sees the output</th><th>Condition to move on</th><th>Condition to step back</th></tr></thead>
+<tbody>
+<tr><td><strong>Parallel run</strong><br>9/20 to 10/29</td><td>Only the system owner. The manual morning brief continues</td><td>10 days in a row without missing an important signal that people found</td><td>Any one missed</td></tr>
+<tr><td><strong>Limited release</strong><br>11/1 to 11/26</td><td>Duty officers and the chief. People send anything that goes outside</td><td>95% on time, 0 messages sent in error</td><td>Any unapproved external action</td></tr>
+<tr><td><strong>Full release</strong><br>From 12/1, subject to review</td><td>Agency-wide morning meeting</td><td>Reviewed again every quarter</td><td>3 wrong out of 10 spot-checked: step down the same day</td></tr>
+</tbody></table></div>
+<h4>Agree first on what "normal" means</h4>
+<p>Write service targets in terms your colleagues care about. For example: "In every 20 working days, the morning brief is ready by 08:00 on at least 19." The one day of leeway is for updates and drills. Once it is used up, stop making changes and restore stability first.</p>
+<ul>
+    <li><strong>Every tool can be turned off on its own:</strong> if sending email fails, you do not have to shut down all of Signal Desk.</li>
+    <li><strong>Duty officers do the turning off:</strong> no waiting for the vendor or for office hours.</li>
+    <li><strong>Drill the fallback every month:</strong> treat a fallback that has never been drilled as no fallback.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Incident response: Nov 9, 06:40</h3>
+<p>The next exercise is against the clock. Every action takes time, and the order changes the outcome. You can retry, but on the first attempt, react as you normally would.</p>
+
+<section class="lab" data-lab="incident" data-case="adv-incident"></section>
+
+<h4>Write down the order and post it at the duty desk</h4>
+<ol>
+    <li><strong>Contain:</strong> turn off the part that is failing.</li>
+    <li><strong>Report:</strong> three sentences on what you know, what you do not and what you are doing.</li>
+    <li><strong>Preserve:</strong> save logs, versions and settings before changing anything.</li>
+    <li><strong>Investigate:</strong> work back from the result to the first point of failure.</li>
+    <li><strong>Correct:</strong> tell recipients the facts, whether they need to do anything and when you will update them.</li>
+    <li><strong>Roll back and retest:</strong> reproduce the problem once, and turn the function back on only after confirming it no longer happens.</li>
+</ol>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Alert design: every ring worth answering</h3>
+<p>The incident review found that the phone did ring that morning. But it had rung 61 times the week before, and 58 of those needed no action.</p>
+
+<section class="lab" data-lab="desk" data-case="adv-alerts"></section>
+
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Incident response card</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Incident</span><span class="recipe-tag">Duty desk</span></div>
+        <div class="recipe-content" id="adv5-runbook">Turn the system information below into a response card for duty officers. Someone facing this for the first time at six in the morning must be able to follow it.
+
+[System and functions] [list]
+[How to turn off each function on its own] [steps]
+[Contacts] [job titles and order of contact, no personal phone numbers]
+[Fallback procedure] [description]
+
+Format:
+- The first line reads "Do this first"
+- One sentence per step, starting with a verb, followed by what you will see when it is done
+- In this order: stop, report, preserve, investigate, correct, roll back
+- Mark what not to decide alone, and whom to ask first
+
+Keep the whole card under 200 words. For any step with too little information, write "to be added". Do not fill it in yourself.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-runbook">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Correction notice</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">External notice</span><span class="recipe-tag">Correction</span></div>
+        <div class="recipe-content" id="adv5-notice">Our system sent the following content in error. Draft a correction notice to be sent after the duty supervisor approves it.
+
+[Content sent in error] [paste]
+[Recipients] [for example: the Public Health Bureaus of 22 counties and cities]
+[Confirmed facts] [list]
+[Still unknown] [list]
+
+Write in this order:
+1. State the fact in the first sentence: whether the event is real
+2. What recipients need to do and do not need to do, and what those who have already acted should do
+3. Current status
+4. When the next update will come
+
+No more than 150 words. Do not let "we apologize for any inconvenience" stand in for an explanation, and do not give causes that are not yet confirmed.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv5-notice">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 5.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="adv5-check"></section>
+
+<p>After the incident review meeting, the Deputy Director-General gives you a bigger job: list every AI system in use across the agency.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module6.html" class="btn btn-success complete-module" style="display: none;">Go to Module 6</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Advanced Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv5.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

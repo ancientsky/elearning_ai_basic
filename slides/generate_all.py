@@ -4,7 +4,7 @@
 # ///
 """產生投影片：cd slides && uv run generate_all.py [代號 ...]
 
-代號例：module1、mid1、en/module1、ja/mid3。省略時產生全部。
+代號例：module1、mid1、adv1、en/module1、ja/mid3。省略時產生全部。
 PPTX 寫入 output/（英日文在 output/en、output/ja），找得到 LibreOffice（soffice）時一併轉成 PDF：
 中文在 output/pdf/，英日文與 PPTX 同目錄。
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-ALL = [str(f.relative_to(HERE)).replace("generate_", "")[:-3] for d in ("", "en", "ja") for f in sorted((HERE / d).glob("generate_m*.py"))]
+ALL = [str(f.relative_to(HERE)).replace("generate_", "")[:-3] for d in ("", "en", "ja") for f in sorted((HERE / d).glob("generate_[am]*[0-9].py"))]
 
 for key in sys.argv[1:] or ALL:
     lang, _, name = key.rpartition("/")

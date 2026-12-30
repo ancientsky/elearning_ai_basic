@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Tools, context and memory | Taiwan CDC AI in Practice: Advanced Course</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI in Practice: Advanced Course</h1>
+                        <span class="logo-subtitle">Taiwan CDC, Year 3 Advanced</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">Foundation</a></li>
+                        <li><a href="../intermediate/index.html">Intermediate</a></li>
+                        <li><a href="index.html" class="active">Advanced</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">Prompt recipes</a></li>
+                        <li><a href="../resources/links.html">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">Advanced Module 2&emsp;Weeks 3 and 4&emsp;Sep 20 (Mon) to Oct 1 (Fri)</p>
+                <h2>Tools, context and memory: what it sees decides what it can think of</h2>
+                <p>When an agent misjudges, the fault often lies less in the judgment than in what it had in hand. Over these two weeks you decide what goes in, how tools answer it, and what it may remember.</p>
+                <p class="drill-note">Exercise scenario. All counties, organizations, people and figures are fictional.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="Unit navigation">
+                            <h4>Units</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>Context budget</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>Tool design</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>Memory and handoffs</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>Module check</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- Unit 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>Briefing</h3><p data-video-meta>3 min 18 s, captioned. Narration is AI-generated speech</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/en/adv2.jpg" src="../../video/output/en/adv2.mp4" aria-label="Advanced Module 2 briefing video"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/en/adv2.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>Architecture and permissions are settled. Next, what the agent has in hand each morning. When its judgment is wrong, the cause often lies in what it was given.</p>
+<p>These two weeks cover three things. First is context, the content it is given to read. Second are tools. It uses them to look up data and get things done. Third is memory, the notes kept from earlier days. If any one of them is faulty, the judgment goes wrong with it.</p>
+<p>Context is everything the model can read this time. At Signal Desk, the coordinator agent can handle 100 units at once. But loading all six kinds of material takes 222 units. Even if it fit, more content makes the key point easier to miss.</p>
+<p>Treat it as a desk. Put on it only what is needed today. Keep the rest in a labeled cabinet, and fetch it when needed. Criteria, records and past briefs must all show how old they are.</p>
+<p>Take a weekly cold chain summary. Include only this week's temperature excursions. Include only the relevant rules, with their version date. From past reports, include only the last action on the same refrigerator. Keep lists and IDs for everything else, so it can be found when needed.</p>
+<p>Now tools. A person who sees an odd result stops to think. An agent usually carries on. It knows only what the tool tells it. So a tool's name, description and output must all speak clearly for themselves.</p>
+<p>This tool changes a sampling date. Its original description is one line. In the rewrite, the name shows that it changes data, and the scope is stated. Say how it differs from the similar query tool. Agree the date format and the output as well. The test is simple. Would a colleague on their first day understand it?</p>
+<p>When connecting tools, split looking up and changing into two tools. Authorize separately anything that edits data, sends mail or deletes. MCP, a common connection specification, had a major revision in July 2026. Older connectors may not be compatible. Ask the IT contact to confirm the version.</p>
+<p>Memory saves the agent relearning every day, but mistakes stay too. Each note should record who said it, and when. Give an expiry date, and reconfirm after it. Make the scope as specific as possible. And a person must approve it before it takes effect. Written this way, you will later know when to remove it.</p>
+<p>Once notes are written, audit them regularly. First check that each has a source. Then check the expiry date. Expired notes must be reconfirmed. Where two conflict, show both. Do not let the system choose. Any note that makes it disregard a kind of message needs a person to confirm it.</p>
+<p>Now it is your turn. Fit six kinds of material into 100 units, then replay six mornings. Then investigate a case where a tool reported success, but the result was wrong. Finally, answer three questions on tools and memory. On the context bench, change a setting and replay to see which mornings change.</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>Context budget: fitting it in does not mean it gets seen</h3>
+<section data-lab="carry" data-carry="adv-w3"></section>
+<p>Models can read more and more at once, but the fuller the context, the more easily the key point is missed. Treat it as your desk each morning: only what you need today goes on top; the rest stays in the cabinet, clearly labeled.</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-context"></section>
+
+<h4>One principle, applied in three places</h4>
+<ul>
+    <li><strong>Fetch only when needed:</strong> give a list with IDs first, and open the full text when required.</li>
+    <li><strong>Put it away after use:</strong> keep the search process in the log and carry only conclusions and sources to the next step.</li>
+    <li><strong>Date everything:</strong> criteria, memory and past briefs must show how old they are.</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>Tool design: instructions written for an agent</h3>
+<p>A person who sees an odd result stops to think. An agent usually carries on. So the tool itself has to speak clearly.</p>
+
+<section class="lab" data-lab="logread" data-case="adv-tool"></section>
+
+<h4>Six questions for checking a tool</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Good practice</th></tr></thead>
+<tbody>
+<tr><td>Would a new colleague understand the name and description?</td><td>State when to use it, when not to, and how it differs from similar tools</td></tr>
+<tr><td>Does it return what the agent needs?</td><td>Statistics and key points, not the whole raw data set</td></tr>
+<tr><td>Does it say when it did not finish?</td><td>State the total, the number returned and what is missing</td></tr>
+<tr><td>Does an error tell it how to fix things?</td><td>State what was received and what was expected</td></tr>
+<tr><td>What happens if it runs twice?</td><td>Give actions with consequences a fixed ID and execute each ID only once</td></tr>
+<tr><td>Can it do too much?</td><td>Split reading and changing into two tools with separate permissions</td></tr>
+</tbody></table></div>
+<p>These principles draw on <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Anthropic's guide to writing tools</a> (September 2025) and the scenarios in this module. The MCP specification used to connect tools had a major revision in July 2026, and older connectors may not be compatible. Ask the IT contact to confirm the version.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>Memory and handoffs: every note needs a source and an expiry date</h3>
+<p>Memory spares the agent from relearning every day. It also lets one mistake affect every day after. Rules for writing to memory must be stricter than for ordinary logs.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Not like this</th><th>Like this</th></tr></thead>
+<tbody>
+<tr><td>Source</td><td>Low Monday figures in Nanwan County are normal</td><td>Weekend data from Nanwan County arrive about a day late. Source: phone call from the county IT contact, 9/3</td></tr>
+<tr><td>Expiry</td><td>(not stated)</td><td>Expires 10/3; must be reconfirmed after that</td></tr>
+<tr><td>Scope</td><td>No need to report this kind of signal</td><td>Only cases ruled out by laboratory testing; suspected cases not included</td></tr>
+<tr><td>Approval</td><td>Written by the agent on its own</td><td>Takes effect after the system owner approves</td></tr>
+</tbody></table></div>
+<h4>Handoffs between agents</h4>
+<p>When a subagent reports, a bare conclusion leaves the coordinator with no basis, and the whole process buries the point. Four fixed fields are enough: conclusion, source IDs, what was searched for but not found, and what is uncertain. Fixed fields have another benefit: outside content has no place to slip in a request.</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Tool description review</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Tools</span><span class="recipe-tag">Documentation</span></div>
+        <div class="recipe-content" id="adv2-tool">Below are descriptions of tools used by an AI agent. Imagine you are a colleague on your first day who has only these descriptions to work from.
+
+[Tool description] [paste, with name, parameters and return format]
+[Other similar tools] [list names and descriptions]
+
+Answer:
+1. In which situations are you unsure whether to use this one or another
+2. Which parameter you might fill in wrongly, and why
+3. On seeing the output, how you know whether the data are complete
+4. If it fails, whether you know what to do next
+
+Then rewrite the description, at most 120 words per tool. Do not add functions that were not there.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv2-tool">Copy</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">Memory audit</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">Memory</span><span class="recipe-tag">Periodic check</span></div>
+        <div class="recipe-content" id="adv2-memory">Below is the long-term memory an AI system currently holds. Help me audit it. Do not edit it.
+
+[Memory list] [paste]
+[Today's date] [fill in]
+
+Make a table with one row per note:
+1. Whether it has a source
+2. Whether it has an expiry date, and whether that has passed
+3. Whether its scope is stated clearly
+4. Whether it could make the system ignore a real abnormality
+5. Recommendation: keep, add information, or retire
+
+Where two notes contradict each other, show them side by side and do not choose one. Flag for human confirmation every note that tells the system to disregard a kind of message.</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv2-memory">Copy</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>Module check</h3>
+<section class="lab" data-lab="check" data-case="adv2-check"></section>
+
+<p>On October 5 the statistics lead sends over a piece of code written by AI and says it can go straight into the morning brief.</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">Previous unit</button>
+                            <button class="btn btn-primary next-unit">Done, next unit</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">Go to Module 3</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>Self-study platform for AI in Practice: Advanced Course, Taiwan Centers for Disease Control, Ministry of Health and Welfare. Content last verified: December 2026.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/en.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv2.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>

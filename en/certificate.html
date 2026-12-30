@@ -15,7 +15,7 @@
                     <div class="logo-icon">AI</div>
                     <div>
                         <h1>AI in Practice</h1>
-                        <span class="logo-subtitle">Taiwan CDC, Foundation and Intermediate</span>
+                        <span class="logo-subtitle">Taiwan CDC, three courses</span>
                     </div>
                 </div>
                 <button class="mobile-menu-btn">☰</button>
@@ -23,6 +23,7 @@
                     <ul>
                         <li><a href="index.html">Foundation</a></li>
                         <li><a href="intermediate/index.html">Intermediate</a></li>
+                        <li><a href="advanced/index.html">Advanced</a></li>
                         <li><a href="recipes/prompt-recipes.html">Prompt recipes</a></li>
                         <li><a href="resources/links.html">Resources</a></li>
                     </ul>
@@ -34,10 +35,11 @@
             <div class="container">
                 <div class="content-section" style="margin-bottom: 30px;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Certificate of completion</h2>
-                    <p style="color: var(--text-muted);">Complete all modules of a course and score at least 80% on its final assessment to receive a certificate of completion. Each of the two courses has its own certificate.</p>
+                    <p style="color: var(--text-muted);">Complete all modules of a course and score at least 80% on its final assessment to receive a certificate of completion. Each of the three courses has its own certificate.</p>
                     <div class="tabs" style="margin: 18px 0 0;">
                         <a class="tab" href="certificate.html" data-cert-course="basic">Foundation</a>
                         <a class="tab" href="certificate.html?course=mid" data-cert-course="mid">Intermediate</a>
+                        <a class="tab" href="certificate.html?course=adv" data-cert-course="adv">Advanced</a>
                     </div>
                 </div>
 
@@ -116,10 +118,11 @@
     <script src="../js/ui/en.js"></script>
     <script src="../js/main.js"></script>
     <script>
-        var COURSE = /[?&]course=mid(&|$)/.test(location.search) ? 'mid' : 'basic';
+        var COURSE = (/[?&]course=(mid|adv)(&|$)/.exec(location.search) || [0, 'basic'])[1];
         var NAMES = {
             basic: { course: '「AI 應用基礎班」線上自學課程', file: 'AI應用基礎班結業證書', linkedin: 'AI 應用基礎班結業證書' },
-            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' }
+            mid: { course: '「AI 應用中階班」線上自學課程', file: 'AI應用中階班結業證書', linkedin: 'AI 應用中階班結業證書' },
+            adv: { course: '「AI 應用進階班」線上自學課程', file: 'AI應用進階班結業證書', linkedin: 'AI 應用進階班結業證書' }
         }[COURSE];
         var FONT = LANG === 'ja' ? '"Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif'
             : LANG === 'en' ? '"Segoe UI", Arial, "Microsoft JhengHei", sans-serif' : '"Microsoft JhengHei", sans-serif';
@@ -131,7 +134,7 @@
         // Check eligibility on load (must wait for DOMContentLoaded so loadProgress() runs first)
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('[data-cert-course="' + COURSE + '"]').classList.add('active');
-            if (COURSE === 'mid') document.getElementById('cert-back').href = 'intermediate/index.html';
+            if (COURSE !== 'basic') document.getElementById('cert-back').href = { mid: 'intermediate', adv: 'advanced' }[COURSE] + '/index.html';
             var details = CDC_Learning.isCertificateEligible(COURSE).details;
             var score = { c: details.examScore.correct, t: details.examScore.total, p: details.examScore.percentage };
 

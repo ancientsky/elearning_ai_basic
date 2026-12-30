@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モジュール2：ツール、コンテキスト、記憶：見えるものが、考えられることを決める | 台湾CDC AI活用 上級コース</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/lab.css">
+</head>
+<body data-course="adv">
+    <div class="page-wrapper">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <div>
+                        <h1>AI活用 上級コース</h1>
+                        <span class="logo-subtitle">台湾CDC 3年目 上級コース</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html">基礎コース</a></li>
+                        <li><a href="../intermediate/index.html">中級コース</a></li>
+                        <li><a href="index.html" class="active">上級コース</a></li>
+                        <li><a href="../recipes/prompt-recipes.html">プロンプト集</a></li>
+                        <li><a href="../resources/links.html">学習リソース</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="chapter-head">
+            <div class="container">
+                <p class="when">上級コース モジュール2　第3～4週　9/20～10/1</p>
+                <h2>ツール、コンテキスト、記憶：見えるものが、考えられることを決める</h2>
+                <p>エージェントが判断を誤ったとき、原因は判断そのものではなく、その時点で手元に何があったかにあることが少なくありません。この2週間で、何を入れるか、ツールがどう応答するか、何を記憶してよいかを決めます。</p>
+                <p class="drill-note">演習シナリオです。県市、組織、登場人物、数値はすべて架空です。</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="container">
+                <div class="module-layout" data-module="adv2">
+                    <aside class="module-sidebar">
+                        <nav class="module-nav" aria-label="ユニット一覧">
+                            <h4>ユニット一覧</h4>
+                            <ul class="module-nav-list">
+                            <li class="module-nav-item">
+                                <a href="#u1" class="module-nav-link active" data-unit="0"><span class="nav-step-number">1</span>コンテキストの予算</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u2" class="module-nav-link" data-unit="1"><span class="nav-step-number">2</span>ツールの設計</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u3" class="module-nav-link" data-unit="2"><span class="nav-step-number">3</span>記憶と引き継ぎ</a>
+                            </li>
+                            <li class="module-nav-item">
+                                <a href="#u4" class="module-nav-link" data-unit="3"><span class="nav-step-number">4</span>モジュール確認</a>
+                            </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <div class="module-content">
+                    <!-- ユニット 2.1 -->
+                    <div class="unit-container active" data-unit-index="0">
+                        <div class="content-section">
+<figure class="briefing">
+    <figcaption><h3>事前ブリーフィング</h3><p data-video-meta>3分51秒、字幕付き。ナレーションはAI音声合成</p></figcaption>
+    <video controls preload="none" playsinline poster="../../video/output/ja/adv2.jpg" src="../../video/output/ja/adv2.mp4" aria-label="上級コース モジュール2の事前ブリーフィング動画"></video>
+    <div class="briefing-more">
+        <a href="../../slides/output/ja/adv2.pdf" target="_blank" rel="noopener">スライドPDF</a>
+        <details><summary>動画の文字起こし</summary><div class="transcript"><!-- transcript -->
+<p>構成と権限は決まりました。次は、エージェントが毎朝受け取るものを見ます。判断を誤る原因は、受け取ったものにあることがよくあります。</p>
+<p>この2週間は3つを扱います。1つ目はコンテキスト、つまり読ませる内容です。2つ目はツールです。エージェントはツールで調べ、操作します。3つ目は記憶、前の日までに残したメモです。どれか1つに問題があれば、判断も偏ります。</p>
+<p>コンテキストとは、モデルが今回読めるすべての内容です。シグナルデスクの調整役が一度に処理できるのは、100枠です。ところが6種類の資料を全部入れると、222枠になります。入りきる場合でも、多いほど要点は見落とされやすくなります。</p>
+<p>コンテキストは机だと考えてください。机には今日使うものだけを置きます。ほかはラベルを付けて棚にしまい、必要なときに取り出します。基準、記録、過去の報告は、新旧が分かるようにします。</p>
+<p>例えばワクチン温度管理の週次まとめです。記録は今週の逸脱の時間帯だけ置きます。規定は関係する条文だけを、版の日付を付けて置きます。過去の週報は、同じ冷蔵庫の前回の対応だけを置きます。ほかは一覧と番号を残します。そうすれば後で取り出せます。</p>
+<p>次はツールです。人は妙な結果を見ると、立ち止まって考えます。エージェントはたいてい先へ進みます。知るのはツールが伝えたことだけです。ですから名前も説明も返り値も、ツール自身がはっきり伝える必要があります。</p>
+<p>これは採水日を変えるツールです。元の説明は1行しかありません。書き直すと、名前でデータを変えると分かり、変更の範囲も明確になります。似た照会ツールとの違いも書きます。日付の形式と返り値も、先に決めておきます。基準は単純です。着任初日の同僚が読んで分かるかどうかです。</p>
+<p>接続するときは、照会と変更を別のツールに分けます。変更、送信、削除ができるツールには、権限を別に与えます。よく使われる接続仕様のMCPは、2026年7月に大きく改訂されました。古いコネクタは互換性がない場合があります。情報システム担当にバージョンを確認します。</p>
+<p>記憶があれば毎日学び直さずに済みますが、誤りも残り続けます。1件ごとに、誰がいつ言ったことかを書きます。いつまで有効かを決め、期限が来たら再確認します。適用範囲は、具体的であるほどよいです。そして、人が承認してから有効にします。こう書いておけば、いつ外すべきかが後で分かります。</p>
+<p>書いた後も定期的に棚卸しします。まず情報源があるかを見ます。期限切れのものは、再確認します。2件が矛盾する場合は並べて示し、エージェントには選ばせません。特定の情報を無視させる記憶は、必ず人が確認します。</p>
+<p>ここからはあなたの番です。100枠に6種類を配分し、6日分の朝を再現します。次に、ツールが成功と返したのに結果が誤っていたログを調べます。最後に、ツールと記憶の3つの問いに答えます。設定を変えて再現し直すと、どの日の結果が変わるかを確かめられます。</p>
+<!-- /transcript --></div></details>
+    </div>
+</figure>
+<h3>コンテキストの予算：入ることと、目に留まることは別</h3>
+<section data-lab="carry" data-carry="adv-w3"></section>
+<p>モデルが一度に読める量は増え続けていますが、詰め込むほど要点は見落とされやすくなります。コンテキストは毎朝の机だと考えてください。机には今日使うものだけを置き、ほかはラベルを付けて棚にしまいます。</p>
+
+<section class="lab" data-lab="allocate" data-case="adv-context"></section>
+
+<h4>同じ原則を3か所に使う</h4>
+<ul>
+    <li><strong>使うときに取り出す：</strong>まず一覧と番号を渡し、必要なときに全文を開きます。</li>
+    <li><strong>使い終えたら片付ける：</strong>検索の過程は記録に残し、次の工程には結論と出典だけを渡します。</li>
+    <li><strong>すべてに日付を付ける：</strong>判断基準も記憶も過去の朝の報告も、新旧が分かるようにします。</li>
+</ul>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.2 -->
+                    <div class="unit-container" data-unit-index="1">
+                        <div class="content-section">
+<h3>ツールの設計：エージェントが読む説明書</h3>
+<p>人は妙な結果を見れば立ち止まって考えますが、エージェントはたいていそのまま先へ進みます。そのため、ツールの側がはっきり伝える必要があります。</p>
+
+<section class="lab" data-lab="logread" data-case="adv-tool"></section>
+
+<h4>ツールを点検する6つの問い</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>問い</th><th>望ましい作り方</th></tr></thead>
+<tbody>
+<tr><td>名前と説明は、新任の職員にも分かるか</td><td>いつ使い、いつ使わないか、似たツールとどこが違うかを書く</td></tr>
+<tr><td>返すのは必要な情報か</td><td>生データ一式ではなく、統計と要点を返す</td></tr>
+<tr><td>やり切れなかったときに知らせるか</td><td>全件数、返した件数、欠けているものを書く</td></tr>
+<tr><td>エラー時に直し方を伝えるか</td><td>何を受け取り、本来何であるべきかを示す</td></tr>
+<tr><td>繰り返し実行するとどうなるか</td><td>影響が生じる操作には固定の番号を振り、同じ番号は一度だけ実行する</td></tr>
+<tr><td>できることが多すぎないか</td><td>照会と変更を別のツールに分け、権限も別に与える</td></tr>
+</tbody></table></div>
+<p>これらの原則は、<a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Anthropicのツール作成ガイド</a>（2025年9月）と本モジュールの事例をもとに整理しました。ツール接続に使うMCPの仕様は2026年7月に大きく改訂され、古いコネクタには互換性がない場合があります。情報システム担当にバージョンを確認してください。</p>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.3 -->
+                    <div class="unit-container" data-unit-index="2">
+                        <div class="content-section">
+<h3>記憶と引き継ぎ：1件ごとに情報源と期限を付ける</h3>
+<p>記憶があれば、エージェントは毎日学び直さずに済みます。その反面、1つの誤りがその後の毎日に影響します。記憶への書き込みには、通常の記録より厳しい規則が必要です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>避けたい書き方</th><th>望ましい書き方</th></tr></thead>
+<tbody>
+<tr><td>情報源</td><td>南湾県の月曜の数値が低いのは正常</td><td>南湾県は週末のデータが約1日遅れる。情報源：南湾県の情報システム担当、9/3の電話</td></tr>
+<tr><td>期限</td><td>（記載なし）</td><td>10/3まで有効。期限後は再確認する</td></tr>
+<tr><td>適用範囲</td><td>この種のシグナルは報告不要</td><td>検査で否定された例に限る。疑い例は含まない</td></tr>
+<tr><td>承認</td><td>エージェントが自分で書き込む</td><td>システム責任者の承認後に有効になる</td></tr>
+</tbody></table></div>
+<h4>エージェント間の引き継ぎ方</h4>
+<p>サブエージェントが結論だけを返すと、調整役には根拠がありません。過程をすべて返すと、要点が埋もれます。項目は4つに固定すれば足ります。結論、出典番号、調べたが見つからなかったこと、不確かな点です。項目を固定すると、外部の内容が要求を紛れ込ませる場所がなくなるという利点もあります。</p>
+<div class="recipe-grid">
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">ツール説明の点検</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">ツール</span><span class="recipe-tag">説明文書</span></div>
+        <div class="recipe-content" id="adv2-tool">以下はAIエージェントが使うツールの説明です。あなたは着任初日の職員で、この説明だけを頼りに使い方を決めるものとします。
+
+【ツールの説明】[貼り付け。名前、パラメータ、返り値の形式を含む]
+【ほかの似たツール】[名前と説明を列挙]
+
+次に答えてください。
+1. これと別のツールのどちらを使うか迷うのは、どんな場合か
+2. 入力を誤りそうなパラメータはどれか、その理由
+3. 返り値を見て、データが全部そろっているかをどう判断するか
+4. 失敗したとき、次に何をすべきか分かるか
+
+そのうえで、この説明を書き直してください。ツール1つにつき120字以内とし、もともとない機能は加えないでください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv2-tool">コピー</button></div>
+</div>
+<div class="recipe-card">
+    <div class="recipe-header"><span class="recipe-title">記憶の棚卸し</span></div>
+    <div class="recipe-body">
+        <div class="recipe-tags"><span class="recipe-tag">記憶</span><span class="recipe-tag">定期点検</span></div>
+        <div class="recipe-content" id="adv2-memory">以下はAIシステムが現在保存している長期記憶です。棚卸しを手伝ってください。直接の修正はしないでください。
+
+【記憶の一覧】[貼り付け]
+【今日の日付】[入力]
+
+記憶1件につき1行の表にしてください。
+1. 情報源があるか
+2. 有効期限があるか、期限切れか
+3. 適用範囲が明確に書かれているか
+4. 本当の異常をシステムが見過ごす原因になるか
+5. 提案：残す、情報を補う、使用を停止する
+
+2件が矛盾する場合は並べて示し、自分でどちらかを選ばないでください。ある種の情報を「対応不要」とさせる記憶は、すべて人の確認が必要なものとして挙げてください。</div>
+    </div>
+    <div class="recipe-footer"><button class="btn btn-copy btn-sm" data-copy-target="adv2-memory">コピー</button></div>
+</div>
+</div>
+                        </div>
+                    </div>
+
+                    <!-- ユニット 2.4 -->
+                    <div class="unit-container" data-unit-index="3">
+                        <div class="content-section">
+<h3>モジュール確認</h3>
+<section class="lab" data-lab="check" data-case="adv2-check"></section>
+
+<p>10月5日、統計担当からAIが書いたコードが届きました。朝の報告にそのまま使えるとのことです。</p>
+                        </div>
+                    </div>
+
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary prev-unit" style="display: none;">前のユニット</button>
+                            <button class="btn btn-primary next-unit">完了して次へ</button>
+                            <a href="module3.html" class="btn btn-success complete-module" style="display: none;">モジュール3へ進む</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>衛生福利部疾病管制署（台湾CDC）AI活用 上級コース オンライン自習プラットフォーム。内容確認日：2026年12月。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/ui/ja.js"></script>
+    <script src="../../js/main.js"></script>
+    <script src="../js/cases/adv2.js"></script>
+    <script src="../../js/lab.js"></script>
+    <script src="../../js/lab-mid.js"></script>
+    <script src="../../js/lab-adv.js"></script>
+</body>
+</html>
