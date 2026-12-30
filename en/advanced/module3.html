@@ -68,11 +68,21 @@
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>Briefing</h3><p data-video-meta>Captioned. Narration is AI-generated speech</p></figcaption>
+    <figcaption><h3>Briefing</h3><p data-video-meta>2 min 39 s, captioned. Narration is AI-generated speech</p></figcaption>
     <video controls preload="none" playsinline poster="../../video/output/en/adv3.jpg" src="../../video/output/en/adv3.mp4" aria-label="Advanced Module 3 briefing video"></video>
     <div class="briefing-more">
         <a href="../../slides/output/en/adv3.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript --><!-- /transcript --></div></details>
+        <details><summary>Video transcript</summary><div class="transcript"><!-- transcript -->
+<p>AI has started writing the analysis code for Signal Desk. It writes fast, and most of what it writes runs. The problem is that it does not know the exceptions in your data.</p>
+<p>For example, you want the latest sample in a wastewater sampling record. If dates are sorted as text, September 10 comes before September 3. The program takes the last row and gets September 8. No error message ever appears.</p>
+<p>You can review without writing code, because you know this data better than the AI. Which fields are often blank, which hospital was renamed, what day the week starts. Take these one by one to the program and ask: where is this handled?</p>
+<p>Five tests need no look at the code. First, count records before and after each step. Second, prepare a few records, work out the answer, then run the program. Third, add a blank, a duplicate, a negation and a date across a week boundary. Fourth, remove one county. Does it show not received, or zero? Fifth, recalculate figures published last year.</p>
+<p>Take vaccine cold chain records. Make six, with one resent upload and one excursion past midnight. First work out the excursion hours by hand and write them down. Then run the program and compare the two numbers. Keep this small data set, and rerun it after every change.</p>
+<p>Correct code is not enough; you must also read the numbers. These are tests received by Friday night. The last two days look like a clear drop. But not everything that happens today arrives today. Fill in the missing part using past records, and the week is actually flat. This method is called nowcasting.</p>
+<p>Back-test first. On past data, do actual figures fall in the range as often as claimed? A new reporting method or a long holiday can break past delay patterns. On the chart, received and estimated figures must be told apart at a glance.</p>
+<p>An analysis run every week may change hands in three months. Keep the definitions, exclusions, code versions and hand-worked test data. Also record when the data were pulled, and who reviewed it. Before starting, have the AI list the specification. It writes code after you confirm.</p>
+<p>Now it is your turn. First review twelve lines of code, each with a plain explanation. Then judge whether visits in Nanwan County are really falling. Last, answer three analysis questions. Before you start, decide what you will check the answer against.</p>
+<!-- /transcript --></div></details>
     </div>
 </figure>
 <h3>Reviewing code: you can do it without being able to write it</h3>

@@ -68,11 +68,21 @@
                     <div class="unit-container active" data-unit-index="0">
                         <div class="content-section">
 <figure class="briefing">
-    <figcaption><h3>行前簡報</h3><p data-video-meta>有字幕。旁白為 AI 語音合成</p></figcaption>
+    <figcaption><h3>行前簡報</h3><p data-video-meta>2 分 33 秒，有字幕。旁白為 AI 語音合成</p></figcaption>
     <video controls preload="none" playsinline poster="../video/output/adv4.jpg" src="../video/output/adv4.mp4" aria-label="進階班模組 4 行前簡報影片"></video>
     <div class="briefing-more">
         <a href="../slides/output/pdf/adv4_評測與紅隊.pdf" target="_blank" rel="noopener">投影片 PDF</a>
         <details><summary>影片文字稿</summary><div class="transcript"><!-- transcript -->
+<p>訊號台的各個部分都有了。上線之前，要證明它夠可靠，還要找出它的弱點。</p>
+<p>代理會自己決定步驟，同一題跑兩次，結果可能不一樣。假設每次做對的機會是九成。要連續八次都對，只剩大約四成三。</p>
+<p>平均一樣是九成，樣子可以很不同。一套的錯，全部集中在同一題。另一套的錯，散在八題裡。每天早上自己跑的工作，要把每一題打開來看。</p>
+<p>還要看它怎麼得到答案。這份送餐名單，數字是對的。打開執行紀錄來看。它打開了不該看的病歷欄位。它還寫已經核對過名冊，紀錄裡卻沒有這個動作。</p>
+<p>能寫成規則的，交給程式檢查。需要讀懂意思的，可以請 AI 當評審，但要先和人工評過的一批比對。兩邊意見不同的，和每週隨機抽出的幾份，由人看。</p>
+<p>紅隊演練是站在對方的角度，找出系統會怎麼被利用。只測自己負責的系統，在隔離的環境裡做，事先取得同意。</p>
+<p>做法是從外部內容進入開始，一路畫到造成後果。每個箭頭都問一次能不能切斷。信件只提供資料，不能指定動作。房號和入住名冊對不上，就停下來。訂單要人看過差異，才送出。</p>
+<p>有一項研究重新測試了十二種防禦方法。它們原本都說攔截率很高。換成針對性調整的攻擊，多數被突破的比率超過九成。比較可靠的做法是假設它會被騙，然後讓它被騙了也做不到。</p>
+<p>時間和人力有限，可能有弱點留著。要寫清楚會發生什麼事。誰會受影響。發生時怎麼發現，怎麼停下來。什麼時候處理，由誰負責。沒有測到的部分，也要單獨列出來。</p>
+<p>接下來換你。先比較三個版本，決定哪一版上線。再看五次執行軌跡，決定要不要放行。然後在隔離環境測試訊號台，選三項來修。最後回答三個問題。</p>
 <!-- /transcript --></div></details>
     </div>
 </figure>
